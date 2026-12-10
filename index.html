@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>音圓亂價監控</title>
+<style>
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang TC","Microsoft JhengHei",sans-serif;margin:0;background:#f6f7f9;color:#1a1a1a}
+header{background:#111;color:#fff;padding:28px 20px}
+header h1{margin:0;font-size:26px} header p{opacity:.8;margin:6px 0 0}
+main{max-width:960px;margin:0 auto;padding:20px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}
+.card{background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:16px}
+.card b{font-size:28px} .card span{color:#666;font-size:13px}
+.bad{color:#dc2626}.ok{color:#059669}
+.item{background:#fff;border:1px solid #e5e7eb;border-left:5px solid #dc2626;border-radius:12px;padding:16px;margin:12px 0}
+.item.ok{border-left-color:#059669}
+.item h3{margin:0 0 6px} .item p{margin:4px 0;color:#444}
+a{color:#2563eb;word-break:break-all}
+.note{background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:12px;font-size:14px}
+@media(max-width:640px){.cards{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><h1>音圓亂價監控</h1><p>每天 09:00 / 15:00 / 21:00 自動檢查 · 低於最低可賣價就推 LINE</p></header>
+<main>
+<div class="note">範例版：前 3 筆違規是模擬資料，用來展示格式。正式版由 GitHub Actions 每天自動更新 data/violations.json。</div>
+<div class="cards">
+<div class="card"><span>檢查商品</span><br><b id="total">—</b></div>
+<div class="card"><span>違規筆數</span><br><b class="bad" id="bad">—</b></div>
+<div class="card"><span>最後檢查</span><br><b style="font-size:16px" id="time">—</b></div>
+</div>
+<h2>違規清單</h2>
+<div id="list">載入中…</div>
+<h2>檢查正常</h2>
+<div id="oklist"></div>
+</main>
+<script>
+fetch('data/violations.json').then(r=>r.json()).then(d=>{
+ document.getElementById('total').textContent=d.summary.total_checked;
+ document.getElementById('bad').textContent=d.summary.violations;
+ document.getElementById('time').textContent=d.generated_at.replace('T',' ').slice(0,16);
+ document.getElementById('list').innerHTML=d.violations.map(v=>`
+  <div class="item"><h3>🚨 ${v.product_name}</h3>
+  <p>平台：${v.platform} ｜ 賣家：${v.seller}</p>
+  <p>查到 <b class="bad">$${v.price.toLocaleString()}</b>，最低可賣 $${v.min_price.toLocaleString()}，低了 $${Math.abs(v.diff).toLocaleString()}（${v.diff_percent}%）</p>
+  <p>發現：${v.found_at.replace('T',' ').slice(0,16)}</p>
+  <p><a href="${v.url}" target="_blank" rel="noopener">開啟商品連結 →</a></p></div>`).join('')||'目前沒有違規';
+ document.getElementById('oklist').innerHTML=d.checked_ok.map(v=>`
+  <div class="item ok"><h3>✓ ${v.product_name}</h3><p>${v.platform} · $${v.price.toLocaleString()} · <a href="${v.url}" target="_blank" rel="noopener">連結</a></p></div>`).join('');
+}).catch(()=>{document.getElementById('list').textContent='讀不到 data/violations.json，請確認檔案已上傳。'});
+</script>
+</body>
+</html>
