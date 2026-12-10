@@ -37,6 +37,7 @@ jobs:
         run: python line_push.py
 
       - name: 把結果寫回 repo（儀表板才看得到）
+        if: always()
         run: |
           git config user.name "price-bot"
           git config user.email "bot@users.noreply.github.com"
