@@ -1,119 +1,1012 @@
 {
-  "generated_at": "2026-12-10T23:21:44+08:00",
+  "generated_at": "2026-12-11T05:18:11+08:00",
   "summary": {
     "total_checked": 10,
-    "violations": 0,
+    "violations": 13,
     "platforms_checked": [
-      "momo"
+      "momo",
+      "yahoo",
+      "shopee",
+      "coupang"
     ],
     "platform_status": {
-      "momo": "blocked"
+      "yahoo": "ok",
+      "momo": "blocked",
+      "shopee": "ok",
+      "coupang": "blocked"
     },
-    "note": "momo 已實作；shopee / pchome / yahoo / ruten 尚未實作。"
+    "note": "momo：Playwright；Yahoo：requests+JSON-LD；蝦皮/酷澎：指定商品連結+Playwright；pchome / ruten 尚未實作。"
   },
-  "violations": [],
+  "violations": [
+    {
+      "product_id": "PARTY7000-full",
+      "product_name": "PARTY7000 旗艦版 移動攜帶式點歌機 大全配",
+      "platform": "Yahoo購物",
+      "seller": "Yahoo購物中心",
+      "price": 68875,
+      "min_price": 69000,
+      "official_price": 79900,
+      "diff": -125,
+      "diff_percent": -0.2,
+      "url": "https://tw.buy.yahoo.com/gdsale/音圓S2001-PARTY-7000-豪華全配A版-4TB硬碟-手提攜帶式機種-卡拉OK點歌專業型伴-11716208.html",
+      "found_at": "2026-12-11T05:12:53+08:00",
+      "status": "violation",
+      "note": "Yahoo 版名為推測對照（豪華全配≈大全配、標準全配≈標配），請點連結人工確認"
+    },
+    {
+      "product_id": "PARTY7000-full",
+      "product_name": "PARTY7000 旗艦版 移動攜帶式點歌機 大全配",
+      "platform": "Yahoo購物",
+      "seller": "Yahoo購物中心",
+      "price": 67640,
+      "min_price": 69000,
+      "official_price": 79900,
+      "diff": -1360,
+      "diff_percent": -2.0,
+      "url": "https://tw.buy.yahoo.com/gdsale/音圓S2001-PARTY-7000-豪華全配B版-4TB硬碟-手提攜帶式機種-卡拉OK點歌專業型伴-11716171.html",
+      "found_at": "2026-12-11T05:12:53+08:00",
+      "status": "violation",
+      "note": "Yahoo 版名為推測對照（豪華全配≈大全配、標準全配≈標配），請點連結人工確認"
+    },
+    {
+      "product_id": "PARTY7000-std",
+      "product_name": "PARTY7000 旗艦版 移動攜帶式點歌機 標配組",
+      "platform": "Yahoo購物",
+      "seller": "Yahoo購物中心",
+      "price": 58900,
+      "min_price": 62000,
+      "official_price": 73800,
+      "diff": -3100,
+      "diff_percent": -5.0,
+      "url": "https://tw.buy.yahoo.com/gdsale/音圓S2001-PARTY-7000-標準全配-4TB硬碟-手提攜帶式機種-卡拉OK點歌專業型伴唱機-11716247.html",
+      "found_at": "2026-12-11T05:12:57+08:00",
+      "status": "violation",
+      "note": "Yahoo 版名為推測對照（豪華全配≈大全配、標準全配≈標配），請點連結人工確認"
+    },
+    {
+      "product_id": "N2-800-full",
+      "product_name": "N2-800 經典款 行動式卡拉OK伴唱機 大全配組",
+      "platform": "Yahoo購物",
+      "seller": "Yahoo購物中心",
+      "price": 58950,
+      "min_price": 64200,
+      "official_price": 76200,
+      "diff": -5250,
+      "diff_percent": -8.2,
+      "url": "https://tw.buy.yahoo.com/gdsale/音圓S2001-N2-800-豪華全配A版-4TB硬碟-手提攜帶式機種-卡拉OK點歌專業型伴唱機-搭-11716230.html",
+      "found_at": "2026-12-11T05:13:02+08:00",
+      "status": "violation",
+      "note": "Yahoo 版名為推測對照（豪華全配≈大全配、標準全配≈標配），請點連結人工確認"
+    },
+    {
+      "product_id": "N2-800-full",
+      "product_name": "N2-800 經典款 行動式卡拉OK伴唱機 大全配組",
+      "platform": "Yahoo購物",
+      "seller": "Yahoo購物中心",
+      "price": 57780,
+      "min_price": 64200,
+      "official_price": 76200,
+      "diff": -6420,
+      "diff_percent": -10.0,
+      "url": "https://tw.buy.yahoo.com/gdsale/音圓S2001-N2-800-豪華全配B版-4TB硬碟-手提攜帶式機種-卡拉OK點歌專業型伴唱機-搭-11716213.html",
+      "found_at": "2026-12-11T05:13:02+08:00",
+      "status": "violation",
+      "note": "Yahoo 版名為推測對照（豪華全配≈大全配、標準全配≈標配），請點連結人工確認"
+    },
+    {
+      "product_id": "N2-800-std",
+      "product_name": "N2-800 經典款 行動式卡拉OK伴唱機 標配組",
+      "platform": "Yahoo購物",
+      "seller": "Yahoo購物中心",
+      "price": 49500,
+      "min_price": 55000,
+      "official_price": 58800,
+      "diff": -5500,
+      "diff_percent": -10.0,
+      "url": "https://tw.buy.yahoo.com/gdsale/音圓S2001-N2-800-標準全配-4TB硬碟-手提攜帶式機種-卡拉OK點歌專業型伴唱機-搭配經-11716215.html",
+      "found_at": "2026-12-11T05:13:06+08:00",
+      "status": "violation",
+      "note": "Yahoo 版名為推測對照（豪華全配≈大全配、標準全配≈標配），請點連結人工確認"
+    },
+    {
+      "product_id": "S2001-STAR55-single",
+      "product_name": "S2001 STAR-55 鏡面美型錄音錄影卡拉OK點歌伴唱機 單機",
+      "platform": "Yahoo購物",
+      "seller": "Yahoo購物中心",
+      "price": 48355,
+      "min_price": 50900,
+      "official_price": 53900,
+      "diff": -2545,
+      "diff_percent": -5.0,
+      "url": "https://tw.buy.yahoo.com/gdsale/音圓S2001-STAR-55-4TB硬碟旗艦型機種-鏡面美型卡拉OK點歌專業型伴唱機-26cm小巧-11716180.html",
+      "found_at": "2026-12-11T05:13:09+08:00",
+      "status": "violation",
+      "note": "標題無 variant 字樣，依無觸控/無全配推定為單機版，請點連結人工確認"
+    },
+    {
+      "product_id": "S2001-STAR55-touch",
+      "product_name": "S2001 STAR-55 鏡面美型卡拉OK點歌伴唱機 含觸控螢幕",
+      "platform": "Yahoo購物",
+      "seller": "Yahoo購物中心",
+      "price": 55946,
+      "min_price": 58890,
+      "official_price": 67000,
+      "diff": -2944,
+      "diff_percent": -5.0,
+      "url": "https://tw.buy.yahoo.com/gdsale/音圓S2001-STAR-55-4TB硬碟旗艦型機種-含大型點歌觸控螢幕-落地長支架-卡拉OK點歌專-11716227.html",
+      "found_at": "2026-12-11T05:13:15+08:00",
+      "status": "violation",
+      "note": "Yahoo 版名為推測對照（豪華全配≈大全配、標準全配≈標配），請點連結人工確認"
+    },
+    {
+      "product_id": "S2001-STAR55-touch",
+      "product_name": "S2001 STAR-55 鏡面美型卡拉OK點歌伴唱機 含觸控螢幕",
+      "platform": "Yahoo購物",
+      "seller": "Yahoo購物中心",
+      "price": 55946,
+      "min_price": 58890,
+      "official_price": 67000,
+      "diff": -2944,
+      "diff_percent": -5.0,
+      "url": "https://tw.buy.yahoo.com/gdsale/音圓S2001-STAR-55-4TB硬碟旗艦型機種-含大型點歌觸控螢幕-桌上型短支架-卡拉OK點歌-11716246.html",
+      "found_at": "2026-12-11T05:13:15+08:00",
+      "status": "violation",
+      "note": "Yahoo 版名為推測對照（豪華全配≈大全配、標準全配≈標配），請點連結人工確認"
+    },
+    {
+      "product_id": "S2001-P268",
+      "product_name": "S-2001 P-268 2TB 迷你型伴唱點歌機",
+      "platform": "Yahoo購物",
+      "seller": "Yahoo購物中心",
+      "price": 38475,
+      "min_price": 40500,
+      "official_price": 42000,
+      "diff": -2025,
+      "diff_percent": -5.0,
+      "url": "https://tw.buy.yahoo.com/gdsale/音圓S2001-P-268-2TB硬碟迷你型機種-卡拉OK點歌專業型伴唱機-簡譜-網頁APP-You-11716240.html",
+      "found_at": "2026-12-11T05:13:23+08:00",
+      "status": "violation",
+      "note": "Yahoo 版名為推測對照（豪華全配≈大全配、標準全配≈標配），請點連結人工確認"
+    },
+    {
+      "product_id": "STAR15",
+      "product_name": "STAR-15 專業型伴唱機 點歌機",
+      "platform": "Yahoo購物",
+      "seller": "Yahoo購物中心",
+      "price": 37905,
+      "min_price": 39900,
+      "official_price": 44900,
+      "diff": -1995,
+      "diff_percent": -5.0,
+      "url": "https://tw.buy.yahoo.com/gdsale/音圓S2001-STAR-15-4TB硬碟超值型機種-鏡面美型卡拉OK點歌專業型伴唱機-26cm小巧-11716178.html",
+      "found_at": "2026-12-11T05:13:28+08:00",
+      "status": "violation",
+      "note": "標題無 variant 字樣，依無觸控推定為無觸控版，請點連結人工確認"
+    },
+    {
+      "product_id": "S2001-STAR15-touch",
+      "product_name": "S2001 STAR-15 鏡面美型卡拉OK點歌伴唱機 含觸控螢幕",
+      "platform": "Yahoo購物",
+      "seller": "Yahoo購物中心",
+      "price": 42655,
+      "min_price": 44900,
+      "official_price": 47890,
+      "diff": -2245,
+      "diff_percent": -5.0,
+      "url": "https://tw.buy.yahoo.com/gdsale/音圓S2001-STAR-15-4TB硬碟超值型機種-含大型點歌觸控螢幕-點歌唱歌不干擾-桌上型短支-11716334.html",
+      "found_at": "2026-12-11T05:13:32+08:00",
+      "status": "violation",
+      "note": "Yahoo 版名為推測對照（豪華全配≈大全配、標準全配≈標配），請點連結人工確認"
+    },
+    {
+      "product_id": "S2001-STAR15-touch",
+      "product_name": "S2001 STAR-15 鏡面美型卡拉OK點歌伴唱機 含觸控螢幕",
+      "platform": "Yahoo購物",
+      "seller": "Yahoo購物中心",
+      "price": 42655,
+      "min_price": 44900,
+      "official_price": 47890,
+      "diff": -2245,
+      "diff_percent": -5.0,
+      "url": "https://tw.buy.yahoo.com/gdsale/音圓S2001-STAR-15-4TB硬碟超值型機種-含大型點歌觸控螢幕-點歌唱歌不干擾-落地長支架-11716176.html",
+      "found_at": "2026-12-11T05:13:32+08:00",
+      "status": "violation",
+      "note": "Yahoo 版名為推測對照（豪華全配≈大全配、標準全配≈標配），請點連結人工確認"
+    }
+  ],
   "checked_ok": [],
-  "skipped": [],
+  "skipped": [
+    {
+      "product_id": "PARTY7000-full",
+      "platform": "yahoo",
+      "title": "音圓S2001 PARTY-7000 超值全配 4TB硬碟 手提攜帶式機種 卡拉OK點歌專業型伴唱機 專為台灣唱腔量身打造的音響系統/音響設備",
+      "price": 61560,
+      "url": "https://tw.buy.yahoo.com/gdsale/音圓S2001-PARTY-7000-超值全配-4TB硬碟-手提攜帶式機種-卡拉OK點歌專業型伴唱機-11716245.html",
+      "reason": "版名無法確定對應 variant（超值全配），需人工判斷"
+    },
+    {
+      "product_id": "PARTY7000-full",
+      "platform": "yahoo",
+      "title": "音圓S2001 PARTY-7000 無敵全配 4TB硬碟 手提攜帶式機種 卡拉OK點歌專業型伴唱機+JSONG J-711無線麥克風/音響設備",
+      "price": 71725,
+      "url": "https://tw.buy.yahoo.com/gdsale/音圓S2001-PARTY-7000-無敵全配-4TB硬碟-手提攜帶式機種-卡拉OK點歌專業型伴唱機-11716209.html",
+      "reason": "組合包（含「無敵全配」）"
+    },
+    {
+      "product_id": "PARTY7000-full",
+      "platform": "yahoo",
+      "title": "音圓S2001 PARTY-7000 無敵全配 4TB硬碟 手提攜帶式機種 卡拉OK點歌專業型伴唱機+KONEKO M-99無線麥克風/音響設備",
+      "price": 72675,
+      "url": "https://tw.buy.yahoo.com/gdsale/音圓S2001-PARTY-7000-無敵全配-4TB硬碟-手提攜帶式機種-卡拉OK點歌專業型伴唱機-11716217.html",
+      "reason": "組合包（含「無敵全配」）"
+    },
+    {
+      "product_id": "PARTY7000-full",
+      "platform": "yahoo",
+      "title": "音圓S2001 PARTY-7000 標準全配 4TB硬碟 手提攜帶式機種 卡拉OK點歌專業型伴唱機 專為台灣唱腔量身打造的音響系統/音響設備",
+      "price": 58900,
+      "url": "https://tw.buy.yahoo.com/gdsale/音圓S2001-PARTY-7000-標準全配-4TB硬碟-手提攜帶式機種-卡拉OK點歌專業型伴唱機-11716247.html",
+      "reason": "屬於別的 variant（含「標準全配」）"
+    },
+    {
+      "product_id": "PARTY7000-full",
+      "platform": "yahoo",
+      "title": "音圓S2001 PARTY-7000 無敵全配 4TB硬碟 手提攜帶式機種 卡拉OK點歌專業型伴唱機+JBL PARTYBOX 2.4G無線麥克風/音響設備",
+      "price": 74575,
+      "url": "https://tw.buy.yahoo.com/gdsale/音圓S2001-PARTY-7000-無敵全配-4TB硬碟-手提攜帶式機種-卡拉OK點歌專業型伴唱機-11716211.html",
+      "reason": "組合包（含「無敵全配」）"
+    },
+    {
+      "product_id": "PARTY7000-full",
+      "platform": "yahoo",
+      "title": "音圓S2001 PARTY-7000 無敵全配 4TB硬碟 手提攜帶式機種 卡拉OK點歌專業型伴唱機+BMB WH-210高音質無線麥克風/音響設備",
+      "price": 74575,
+      "url": "https://tw.buy.yahoo.com/gdsale/音圓S2001-PARTY-7000-無敵全配-4TB硬碟-手提攜帶式機種-卡拉OK點歌專業型伴唱機-11716212.html",
+      "reason": "組合包（含「無敵全配」）"
+    },
+    {
+      "product_id": "PARTY7000-full",
+      "platform": "yahoo",
+      "title": "音圓S2001 PARTY-7000 無敵全配 4TB硬碟 手提攜帶式機種 卡拉OK點歌專業型伴唱機+JBL WIRELESS MIC UHF無線麥克風/音響設備",
+      "price": 72675,
+      "url": "https://tw.buy.yahoo.com/gdsale/音圓S2001-PARTY-7000-無敵全配-4TB硬碟-手提攜帶式機種-卡拉OK點歌專業型伴唱機-11716214.html",
+      "reason": "組合包（含「無敵全配」）"
+    },
+    {
+      "product_id": "N2-800-full",
+      "platform": "yahoo",
+      "title": "音圓S2001 N2-800 無敵全配 4TB硬碟 手提攜帶式機種 卡拉OK點歌專業型伴唱機+JBL PARTYBOX 2.4G無線麥克風/音響設備",
+      "price": 64350,
+      "url": "https://tw.buy.yahoo.com/gdsale/音圓S2001-N2-800-無敵全配-4TB硬碟-手提攜帶式機種-卡拉OK點歌專業型伴唱機-JBL-11716235.html",
+      "reason": "組合包（含「無敵全配」）"
+    },
+    {
+      "product_id": "N2-800-full",
+      "platform": "yahoo",
+      "title": "音圓S2001 N2-800 無敵全配 4TB硬碟 手提攜帶式機種 卡拉OK點歌專業型伴唱機+KONEKO M-99無線麥克風/音響設備",
+      "price": 62550,
+      "url": "https://tw.buy.yahoo.com/gdsale/音圓S2001-N2-800-無敵全配-4TB硬碟-手提攜帶式機種-卡拉OK點歌專業型伴唱機-KON-11716233.html",
+      "reason": "組合包（含「無敵全配」）"
+    },
+    {
+      "product_id": "N2-800-full",
+      "platform": "yahoo",
+      "title": "音圓S2001 N2-800 標準全配 4TB硬碟 手提攜帶式機種 卡拉OK點歌專業型伴唱機 搭配經典N2平台操作/音響設備",
+      "price": 49500,
+      "url": "https://tw.buy.yahoo.com/gdsale/音圓S2001-N2-800-標準全配-4TB硬碟-手提攜帶式機種-卡拉OK點歌專業型伴唱機-搭配經-11716215.html",
+      "reason": "屬於別的 variant（含「標準全配」）"
+    },
+    {
+      "product_id": "N2-800-full",
+      "platform": "yahoo",
+      "title": "音圓S2001 N2-800 無敵全配 4TB硬碟 手提攜帶式機種 卡拉OK點歌專業型伴唱機+JBL WIRELESS MIC UHF無線麥克風/音響設備",
+      "price": 62550,
+      "url": "https://tw.buy.yahoo.com/gdsale/音圓S2001-N2-800-無敵全配-4TB硬碟-手提攜帶式機種-卡拉OK點歌專業型伴唱機-JBL-11716231.html",
+      "reason": "組合包（含「無敵全配」）"
+    },
+    {
+      "product_id": "N2-800-full",
+      "platform": "yahoo",
+      "title": "音圓S2001 N2-800 無敵全配 4TB硬碟 手提攜帶式機種 卡拉OK點歌專業型伴唱機+JSONG J-711無線麥克風/音響設備",
+      "price": 61650,
+      "url": "https://tw.buy.yahoo.com/gdsale/音圓S2001-N2-800-無敵全配-4TB硬碟-手提攜帶式機種-卡拉OK點歌專業型伴唱機-JSO-11716237.html",
+      "reason": "組合包（含「無敵全配」）"
+    },
+    {
+      "product_id": "N2-800-full",
+      "platform": "yahoo",
+      "title": "音圓S2001 N2-800 無敵全配 4TB硬碟 手提攜帶式機種 卡拉OK點歌專業型伴唱機+BMB WH-210無線麥克風/音響設備",
+      "price": 64350,
+      "url": "https://tw.buy.yahoo.com/gdsale/音圓S2001-N2-800-無敵全配-4TB硬碟-手提攜帶式機種-卡拉OK點歌專業型伴唱機-BMB-11716238.html",
+      "reason": "組合包（含「無敵全配」）"
+    },
+    {
+      "product_id": "N2-800-full",
+      "platform": "yahoo",
+      "title": "音圓S2001 N2-800 超值全配 4TB硬碟 手提攜帶式機種 卡拉OK點歌專業型伴唱機 搭配經典N2平台操作/音響設備",
+      "price": 52020,
+      "url": "https://tw.buy.yahoo.com/gdsale/音圓S2001-N2-800-超值全配-4TB硬碟-手提攜帶式機種-卡拉OK點歌專業型伴唱機-搭配經-11716216.html",
+      "reason": "版名無法確定對應 variant（超值全配），需人工判斷"
+    },
+    {
+      "product_id": "S2001-STAR55-single",
+      "platform": "yahoo",
+      "title": "音圓S2001 STAR-55 4TB硬碟旗艦型機種+含大型點歌觸控螢幕(落地長支架)卡拉OK點歌專業型伴唱機/音響設備",
+      "price": 55946,
+      "url": "https://tw.buy.yahoo.com/gdsale/音圓S2001-STAR-55-4TB硬碟旗艦型機種-含大型點歌觸控螢幕-落地長支架-卡拉OK點歌專-11716227.html",
+      "reason": "屬於別的 variant（含「觸控」）"
+    },
+    {
+      "product_id": "S2001-STAR55-single",
+      "platform": "yahoo",
+      "title": "音圓S2001 STAR-55 4TB硬碟旗艦型機種+含大型點歌觸控螢幕(桌上型短支架)卡拉OK點歌專業型伴唱機/音響設備",
+      "price": 55946,
+      "url": "https://tw.buy.yahoo.com/gdsale/音圓S2001-STAR-55-4TB硬碟旗艦型機種-含大型點歌觸控螢幕-桌上型短支架-卡拉OK點歌-11716246.html",
+      "reason": "屬於別的 variant（含「觸控」）"
+    },
+    {
+      "product_id": "N2-350-single",
+      "platform": "yahoo",
+      "title": "音圓S2001 PARTY-7000 豪華全配A版 4TB硬碟 手提攜帶式機種 卡拉OK點歌專業型伴唱機 專為台灣唱腔量身打造的音響系統/音響設備",
+      "price": 68875,
+      "url": "https://tw.buy.yahoo.com/gdsale/音圓S2001-PARTY-7000-豪華全配A版-4TB硬碟-手提攜帶式機種-卡拉OK點歌專業型伴-11716208.html",
+      "reason": "型號不符"
+    },
+    {
+      "product_id": "N2-350-single",
+      "platform": "yahoo",
+      "title": "音圓S2001 PARTY-7000 超值全配 4TB硬碟 手提攜帶式機種 卡拉OK點歌專業型伴唱機 專為台灣唱腔量身打造的音響系統/音響設備",
+      "price": 61560,
+      "url": "https://tw.buy.yahoo.com/gdsale/音圓S2001-PARTY-7000-超值全配-4TB硬碟-手提攜帶式機種-卡拉OK點歌專業型伴唱機-11716245.html",
+      "reason": "型號不符"
+    },
+    {
+      "product_id": "N2-350-single",
+      "platform": "yahoo",
+      "title": "音圓S2001 N2-800 標準全配 4TB硬碟 手提攜帶式機種 卡拉OK點歌專業型伴唱機 搭配經典N2平台操作/音響設備",
+      "price": 49500,
+      "url": "https://tw.buy.yahoo.com/gdsale/音圓S2001-N2-800-標準全配-4TB硬碟-手提攜帶式機種-卡拉OK點歌專業型伴唱機-搭配經-11716215.html",
+      "reason": "型號不符"
+    },
+    {
+      "product_id": "N2-350-single",
+      "platform": "yahoo",
+      "title": "音圓S2001 PARTY-7000 無敵全配 4TB硬碟 手提攜帶式機種 卡拉OK點歌專業型伴唱機+JBL PARTYBOX 2.4G無線麥克風/音響設備",
+      "price": 74575,
+      "url": "https://tw.buy.yahoo.com/gdsale/音圓S2001-PARTY-7000-無敵全配-4TB硬碟-手提攜帶式機種-卡拉OK點歌專業型伴唱機-11716211.html",
+      "reason": "型號不符"
+    },
+    {
+      "product_id": "N2-350-single",
+      "platform": "yahoo",
+      "title": "音圓S2001 PARTY-7000 無敵全配 4TB硬碟 手提攜帶式機種 卡拉OK點歌專業型伴唱機+JBL WIRELESS MIC UHF無線麥克風/音響設備",
+      "price": 72675,
+      "url": "https://tw.buy.yahoo.com/gdsale/音圓S2001-PARTY-7000-無敵全配-4TB硬碟-手提攜帶式機種-卡拉OK點歌專業型伴唱機-11716214.html",
+      "reason": "型號不符"
+    },
+    {
+      "product_id": "N2-350-single",
+      "platform": "yahoo",
+      "title": "音圓S2001 PARTY-7000 無敵全配 4TB硬碟 手提攜帶式機種 卡拉OK點歌專業型伴唱機+KONEKO M-99無線麥克風/音響設備",
+      "price": 72675,
+      "url": "https://tw.buy.yahoo.com/gdsale/音圓S2001-PARTY-7000-無敵全配-4TB硬碟-手提攜帶式機種-卡拉OK點歌專業型伴唱機-11716217.html",
+      "reason": "型號不符"
+    },
+    {
+      "product_id": "N2-350-single",
+      "platform": "yahoo",
+      "title": "音圓S2001 N2-800 無敵全配 4TB硬碟 手提攜帶式機種 卡拉OK點歌專業型伴唱機+JBL PARTYBOX 2.4G無線麥克風/音響設備",
+      "price": 64350,
+      "url": "https://tw.buy.yahoo.com/gdsale/音圓S2001-N2-800-無敵全配-4TB硬碟-手提攜帶式機種-卡拉OK點歌專業型伴唱機-JBL-11716235.html",
+      "reason": "型號不符"
+    },
+    {
+      "product_id": "N2-350-single",
+      "platform": "yahoo",
+      "title": "音圓S2001 N2-800 豪華全配A版 4TB硬碟 手提攜帶式機種 卡拉OK點歌專業型伴唱機 搭配經典N2平台操作/音響設備",
+      "price": 58950,
+      "url": "https://tw.buy.yahoo.com/gdsale/音圓S2001-N2-800-豪華全配A版-4TB硬碟-手提攜帶式機種-卡拉OK點歌專業型伴唱機-搭-11716230.html",
+      "reason": "型號不符"
+    },
+    {
+      "product_id": "N2-350-single",
+      "platform": "yahoo",
+      "title": "音圓S2001 PARTY-7000 無敵全配 4TB硬碟 手提攜帶式機種 卡拉OK點歌專業型伴唱機+JSONG J-711無線麥克風/音響設備",
+      "price": 71725,
+      "url": "https://tw.buy.yahoo.com/gdsale/音圓S2001-PARTY-7000-無敵全配-4TB硬碟-手提攜帶式機種-卡拉OK點歌專業型伴唱機-11716209.html",
+      "reason": "型號不符"
+    },
+    {
+      "product_id": "N2-350-single",
+      "platform": "yahoo",
+      "title": "音圓S2001 PARTY-7000 無敵全配 4TB硬碟 手提攜帶式機種 卡拉OK點歌專業型伴唱機+BMB WH-210高音質無線麥克風/音響設備",
+      "price": 74575,
+      "url": "https://tw.buy.yahoo.com/gdsale/音圓S2001-PARTY-7000-無敵全配-4TB硬碟-手提攜帶式機種-卡拉OK點歌專業型伴唱機-11716212.html",
+      "reason": "型號不符"
+    },
+    {
+      "product_id": "N2-350-single",
+      "platform": "yahoo",
+      "title": "音圓S2001 PARTY-7000 豪華全配B版 4TB硬碟 手提攜帶式機種 卡拉OK點歌專業型伴唱機 專為台灣唱腔量身打造的音響系統/音響設備",
+      "price": 67640,
+      "url": "https://tw.buy.yahoo.com/gdsale/音圓S2001-PARTY-7000-豪華全配B版-4TB硬碟-手提攜帶式機種-卡拉OK點歌專業型伴-11716171.html",
+      "reason": "型號不符"
+    },
+    {
+      "product_id": "N2-350-single",
+      "platform": "yahoo",
+      "title": "音圓S2001 PARTY-7000 標準全配 4TB硬碟 手提攜帶式機種 卡拉OK點歌專業型伴唱機 專為台灣唱腔量身打造的音響系統/音響設備",
+      "price": 58900,
+      "url": "https://tw.buy.yahoo.com/gdsale/音圓S2001-PARTY-7000-標準全配-4TB硬碟-手提攜帶式機種-卡拉OK點歌專業型伴唱機-11716247.html",
+      "reason": "型號不符"
+    },
+    {
+      "product_id": "N2-350-single",
+      "platform": "yahoo",
+      "title": "音圓S2001 N2-800 無敵全配 4TB硬碟 手提攜帶式機種 卡拉OK點歌專業型伴唱機+KONEKO M-99無線麥克風/音響設備",
+      "price": 62550,
+      "url": "https://tw.buy.yahoo.com/gdsale/音圓S2001-N2-800-無敵全配-4TB硬碟-手提攜帶式機種-卡拉OK點歌專業型伴唱機-KON-11716233.html",
+      "reason": "型號不符"
+    },
+    {
+      "product_id": "N2-350-single",
+      "platform": "yahoo",
+      "title": "音圓S2001 N2-800 豪華全配B版 4TB硬碟 手提攜帶式機種 卡拉OK點歌專業型伴唱機 搭配經典N2平台操作/音響設備",
+      "price": 57780,
+      "url": "https://tw.buy.yahoo.com/gdsale/音圓S2001-N2-800-豪華全配B版-4TB硬碟-手提攜帶式機種-卡拉OK點歌專業型伴唱機-搭-11716213.html",
+      "reason": "型號不符"
+    },
+    {
+      "product_id": "N2-350-single",
+      "platform": "yahoo",
+      "title": "音圓S2001 N2-800 無敵全配 4TB硬碟 手提攜帶式機種 卡拉OK點歌專業型伴唱機+JSONG J-711無線麥克風/音響設備",
+      "price": 61650,
+      "url": "https://tw.buy.yahoo.com/gdsale/音圓S2001-N2-800-無敵全配-4TB硬碟-手提攜帶式機種-卡拉OK點歌專業型伴唱機-JSO-11716237.html",
+      "reason": "型號不符"
+    },
+    {
+      "product_id": "N2-350-single",
+      "platform": "yahoo",
+      "title": "音圓S2001 N2-800 無敵全配 4TB硬碟 手提攜帶式機種 卡拉OK點歌專業型伴唱機+BMB WH-210無線麥克風/音響設備",
+      "price": 64350,
+      "url": "https://tw.buy.yahoo.com/gdsale/音圓S2001-N2-800-無敵全配-4TB硬碟-手提攜帶式機種-卡拉OK點歌專業型伴唱機-BMB-11716238.html",
+      "reason": "型號不符"
+    },
+    {
+      "product_id": "N2-350-single",
+      "platform": "yahoo",
+      "title": "音圓S2001 N2-800 超值全配 4TB硬碟 手提攜帶式機種 卡拉OK點歌專業型伴唱機 搭配經典N2平台操作/音響設備",
+      "price": 52020,
+      "url": "https://tw.buy.yahoo.com/gdsale/音圓S2001-N2-800-超值全配-4TB硬碟-手提攜帶式機種-卡拉OK點歌專業型伴唱機-搭配經-11716216.html",
+      "reason": "型號不符"
+    },
+    {
+      "product_id": "N2-350-single",
+      "platform": "yahoo",
+      "title": "音圓S2001 N2-800 無敵全配 4TB硬碟 手提攜帶式機種 卡拉OK點歌專業型伴唱機+JBL WIRELESS MIC UHF無線麥克風/音響設備",
+      "price": 62550,
+      "url": "https://tw.buy.yahoo.com/gdsale/音圓S2001-N2-800-無敵全配-4TB硬碟-手提攜帶式機種-卡拉OK點歌專業型伴唱機-JBL-11716231.html",
+      "reason": "型號不符"
+    },
+    {
+      "product_id": "N2-350-single",
+      "platform": "yahoo",
+      "title": "音圓 超值一起購最划算 P-268 迷你型點歌機+BMB WH-210 攜帶式無線麥克風",
+      "price": 43554,
+      "url": "https://tw.buy.yahoo.com/gdsale/音圓-超值一起購最划算-P-268-迷你型點歌機B-11717232.html",
+      "reason": "型號不符"
+    },
+    {
+      "product_id": "N2-350-single",
+      "platform": "yahoo",
+      "title": "音圓 超值一起購最划算 P-268 迷你型點歌機+MIPRO ACT-5814A 電容音頭無線麥克風",
+      "price": 60539,
+      "url": "https://tw.buy.yahoo.com/gdsale/音圓-超值一起購最划算-P-268-迷你型點歌機M-11717238.html",
+      "reason": "型號不符"
+    },
+    {
+      "product_id": "S2001-P268",
+      "platform": "yahoo",
+      "title": "音圓S2001 P-268 4TB硬碟迷你型機種 卡拉OK點歌專業型伴唱機 簡譜 網頁APP YouTube點歌/音響設備",
+      "price": 40375,
+      "url": "https://tw.buy.yahoo.com/gdsale/音圓S2001-P-268-4TB硬碟迷你型機種-卡拉OK點歌專業型伴唱機-簡譜-網頁APP-You-11716241.html",
+      "reason": "屬於別的 variant（含「4TB」）"
+    },
+    {
+      "product_id": "STAR15",
+      "platform": "yahoo",
+      "title": "音圓S2001 STAR-15 4TB硬碟超值型機種+含大型點歌觸控螢幕 點歌唱歌不干擾(桌上型短支架)卡拉OK點歌專業型伴唱機/音響設備",
+      "price": 42655,
+      "url": "https://tw.buy.yahoo.com/gdsale/音圓S2001-STAR-15-4TB硬碟超值型機種-含大型點歌觸控螢幕-點歌唱歌不干擾-桌上型短支-11716334.html",
+      "reason": "屬於別的 variant（含「觸控」）"
+    },
+    {
+      "product_id": "STAR15",
+      "platform": "yahoo",
+      "title": "音圓S2001 STAR-15 4TB硬碟超值型機種+含大型點歌觸控螢幕 點歌唱歌不干擾(落地長支架)卡拉OK點歌專業型伴唱機/音響設備",
+      "price": 42655,
+      "url": "https://tw.buy.yahoo.com/gdsale/音圓S2001-STAR-15-4TB硬碟超值型機種-含大型點歌觸控螢幕-點歌唱歌不干擾-落地長支架-11716176.html",
+      "reason": "屬於別的 variant（含「觸控」）"
+    },
+    {
+      "product_id": "STAR15",
+      "platform": "yahoo",
+      "title": "音圓 超值一起購最划算STAR-15點歌機+POISE U-10無線麥克風",
+      "price": 39833,
+      "url": "https://tw.buy.yahoo.com/gdsale/音圓-超值一起購最划算STAR-15點歌機POIS-11717070.html",
+      "reason": "組合包（含「一起購」）"
+    },
+    {
+      "product_id": "STAR15",
+      "platform": "yahoo",
+      "title": "音圓 超值一起購最划算STAR-15點歌機+JBL VM-200無線麥克風",
+      "price": 46568,
+      "url": "https://tw.buy.yahoo.com/gdsale/音圓-超值一起購最划算STAR-15點歌機JBL-11717071.html",
+      "reason": "組合包（含「一起購」）"
+    },
+    {
+      "product_id": "STAR15",
+      "platform": "yahoo",
+      "title": "音圓 超值一起購最划算STAR-15點歌機+KONEKO M-99攜帶式無線麥克風",
+      "price": 39841,
+      "url": "https://tw.buy.yahoo.com/gdsale/音圓-超值一起購最划算STAR-15點歌機KONE-11717073.html",
+      "reason": "組合包（含「一起購」）"
+    },
+    {
+      "product_id": "STAR15",
+      "platform": "yahoo",
+      "title": "音圓 超值一起購最划算STAR-15點歌機+BMB WH-210 攜帶式無線麥克風",
+      "price": 43001,
+      "url": "https://tw.buy.yahoo.com/gdsale/音圓-超值一起購最划算STAR-15點歌機BMB-11716934.html",
+      "reason": "組合包（含「一起購」）"
+    },
+    {
+      "product_id": "STAR15",
+      "platform": "yahoo",
+      "title": "音圓 超值一起購最划算STAR-15點歌機+MIPRO ACT-3500 電容音頭無線麥克風",
+      "price": 54644,
+      "url": "https://tw.buy.yahoo.com/gdsale/音圓-超值一起購最划算STAR-15點歌機MIPR-11716926.html",
+      "reason": "組合包（含「一起購」）"
+    },
+    {
+      "product_id": "STAR15",
+      "platform": "yahoo",
+      "title": "音圓 超值一起購最划算STAR-15點歌機+JBL VM-300無線麥克風",
+      "price": 46568,
+      "url": "https://tw.buy.yahoo.com/gdsale/音圓-超值一起購最划算STAR-15點歌機JBL-11717076.html",
+      "reason": "組合包（含「一起購」）"
+    },
+    {
+      "product_id": "STAR15",
+      "platform": "yahoo",
+      "title": "音圓 超值一起購最划算STAR-15點歌機+JCT J-8100 定頻無線麥克風",
+      "price": 40393,
+      "url": "https://tw.buy.yahoo.com/gdsale/音圓-超值一起購最划算STAR-15點歌機JCT-11716937.html",
+      "reason": "組合包（含「一起購」）"
+    },
+    {
+      "product_id": "STAR15",
+      "platform": "yahoo",
+      "title": "音圓 超值一起購最划算STAR-15點歌機+JCT J-9953 200頻無線麥克風",
+      "price": 46568,
+      "url": "https://tw.buy.yahoo.com/gdsale/音圓-超值一起購最划算STAR-15點歌機JCT-11717075.html",
+      "reason": "組合包（含「一起購」）"
+    },
+    {
+      "product_id": "STAR15",
+      "platform": "yahoo",
+      "title": "音圓 超值一起購最划算STAR-15點歌機+MIPRO ACT-880 電容音頭無線麥克風",
+      "price": 48531,
+      "url": "https://tw.buy.yahoo.com/gdsale/音圓-超值一起購最划算STAR-15點歌機MIPR-11716929.html",
+      "reason": "組合包（含「一起購」）"
+    },
+    {
+      "product_id": "STAR15",
+      "platform": "yahoo",
+      "title": "音圓 超值一起購最划算STAR-15點歌機+MIPRO ACT-2402 電容音頭無線麥克風",
+      "price": 48531,
+      "url": "https://tw.buy.yahoo.com/gdsale/音圓-超值一起購最划算STAR-15點歌機MIPR-11716932.html",
+      "reason": "組合包（含「一起購」）"
+    },
+    {
+      "product_id": "STAR15",
+      "platform": "yahoo",
+      "title": "音圓 超值一起購最划算STAR-15點歌機+JBL 2.4G攜帶式無線麥克風",
+      "price": 42116,
+      "url": "https://tw.buy.yahoo.com/gdsale/音圓-超值一起購最划算STAR-15點歌機JBL-11717072.html",
+      "reason": "組合包（含「一起購」）"
+    },
+    {
+      "product_id": "STAR15",
+      "platform": "yahoo",
+      "title": "音圓 超值一起購最划算STAR-15點歌機+YAKO AD-300U 低嘯叫無線麥克風",
+      "price": 46635,
+      "url": "https://tw.buy.yahoo.com/gdsale/音圓-超值一起購最划算STAR-15點歌機YAKO-11716933.html",
+      "reason": "組合包（含「一起購」）"
+    },
+    {
+      "product_id": "STAR15",
+      "platform": "yahoo",
+      "title": "音圓 超值一起購最划算STAR-15點歌機+金嗓GVM-100 攜帶式無線麥克風",
+      "price": 40378,
+      "url": "https://tw.buy.yahoo.com/gdsale/音圓-超值一起購最划算STAR-15點歌機金嗓GV-11716936.html",
+      "reason": "組合包（含「一起購」）"
+    },
+    {
+      "product_id": "STAR15",
+      "platform": "yahoo",
+      "title": "音圓 超值一起購最划算STAR-15點歌機+YAKO AD-100X2 內建EQ模式無線麥克風",
+      "price": 46635,
+      "url": "https://tw.buy.yahoo.com/gdsale/音圓-超值一起購最划算STAR-15點歌機YAKO-11716924.html",
+      "reason": "組合包（含「一起購」）"
+    },
+    {
+      "product_id": "STAR15",
+      "platform": "yahoo",
+      "title": "音圓 超值一起購最划算STAR-15點歌機+J-SONG J-768II 獨立音量無線麥克風",
+      "price": 44502,
+      "url": "https://tw.buy.yahoo.com/gdsale/音圓-超值一起購最划算STAR-15點歌機J-SO-11717077.html",
+      "reason": "組合包（含「一起購」）"
+    },
+    {
+      "product_id": "STAR15",
+      "platform": "yahoo",
+      "title": "音圓 超值一起購最划算STAR-15點歌機+MIPRO ACT-312pro 電容音頭無線麥克風",
+      "price": 48136,
+      "url": "https://tw.buy.yahoo.com/gdsale/音圓-超值一起購最划算STAR-15點歌機MIPR-11716927.html",
+      "reason": "組合包（含「一起購」）"
+    },
+    {
+      "product_id": "STAR15",
+      "platform": "yahoo",
+      "title": "音圓 超值一起購最划算STAR-15點歌機+MIPRO ACT-NEW3 電容音頭無線麥克風",
+      "price": 48531,
+      "url": "https://tw.buy.yahoo.com/gdsale/音圓-超值一起購最划算STAR-15點歌機MIPR-11716930.html",
+      "reason": "組合包（含「一起購」）"
+    }
+  ],
   "errors": [
     {
+      "product_id": "N2-350-single",
+      "platform": "yahoo",
+      "stage": "no_match",
+      "error": "搜尋結果無符合 variant 的商品（Yahoo 可能無上架此型號）"
+    },
+    {
       "product_id": "PARTY7000-full",
+      "platform": "momo",
       "stage": "search",
       "error": "被 Akamai 擋下（Access Denied），HTTP 403"
     },
     {
       "product_id": "PARTY7000-full",
+      "platform": "momo",
       "stage": "official_page",
       "error": "官方商品頁 HTTP 403"
     },
     {
       "product_id": "PARTY7000-std",
+      "platform": "momo",
       "stage": "search",
       "error": "被 Akamai 擋下（Access Denied），HTTP 403"
     },
     {
       "product_id": "PARTY7000-std",
+      "platform": "momo",
       "stage": "official_page",
       "error": "官方商品頁 HTTP 403"
     },
     {
       "product_id": "N2-800-full",
+      "platform": "momo",
       "stage": "search",
       "error": "被 Akamai 擋下（Access Denied），HTTP 403"
     },
     {
       "product_id": "N2-800-full",
+      "platform": "momo",
       "stage": "official_page",
       "error": "官方商品頁 HTTP 403"
     },
     {
       "product_id": "N2-800-std",
+      "platform": "momo",
       "stage": "search",
       "error": "被 Akamai 擋下（Access Denied），HTTP 403"
     },
     {
       "product_id": "N2-800-std",
+      "platform": "momo",
       "stage": "official_page",
       "error": "官方商品頁 HTTP 403"
     },
     {
       "product_id": "S2001-STAR55-single",
+      "platform": "momo",
       "stage": "search",
       "error": "被 Akamai 擋下（Access Denied），HTTP 403"
     },
     {
       "product_id": "S2001-STAR55-single",
+      "platform": "momo",
       "stage": "official_page",
       "error": "官方商品頁 HTTP 403"
     },
     {
       "product_id": "S2001-STAR55-touch",
+      "platform": "momo",
       "stage": "search",
       "error": "被 Akamai 擋下（Access Denied），HTTP 403"
     },
     {
       "product_id": "S2001-STAR55-touch",
+      "platform": "momo",
       "stage": "official_page",
       "error": "官方商品頁 HTTP 403"
     },
     {
       "product_id": "N2-350-single",
+      "platform": "momo",
       "stage": "search",
       "error": "被 Akamai 擋下（Access Denied），HTTP 403"
     },
     {
       "product_id": "N2-350-single",
+      "platform": "momo",
       "stage": "official_page",
       "error": "官方商品頁 HTTP 403"
     },
     {
       "product_id": "S2001-P268",
+      "platform": "momo",
       "stage": "search",
       "error": "被 Akamai 擋下（Access Denied），HTTP 403"
     },
     {
       "product_id": "S2001-P268",
+      "platform": "momo",
       "stage": "official_page",
       "error": "官方商品頁 HTTP 403"
     },
     {
       "product_id": "STAR15",
+      "platform": "momo",
       "stage": "search",
       "error": "被 Akamai 擋下（Access Denied），HTTP 403"
     },
     {
       "product_id": "STAR15",
+      "platform": "momo",
       "stage": "official_page",
       "error": "官方商品頁 HTTP 403"
     },
     {
       "product_id": "S2001-STAR15-touch",
+      "platform": "momo",
       "stage": "search",
       "error": "被 Akamai 擋下（Access Denied），HTTP 403"
     },
     {
       "product_id": "S2001-STAR15-touch",
+      "platform": "momo",
       "stage": "official_page",
       "error": "官方商品頁 HTTP 403"
+    },
+    {
+      "product_id": "PARTY7000-full",
+      "platform": "shopee",
+      "stage": "product_page",
+      "url": "https://shopee.tw/product/184241286/24634185324",
+      "error": "商品頁無價格（可能被擋或版面改變）"
+    },
+    {
+      "product_id": "PARTY7000-full",
+      "platform": "shopee",
+      "stage": "product_page",
+      "url": "https://shopee.tw/音圓-S-2001-PARTY-7000-攜帶式卡拉OK-全配大優惠-i.27260332.25033593116",
+      "error": "商品頁無價格（可能被擋或版面改變）"
+    },
+    {
+      "product_id": "PARTY7000-full",
+      "platform": "shopee",
+      "stage": "product_page",
+      "url": "https://shopee.tw/【免運】音圓PARTY-7000-原廠鍵盤-外出背袋-腳架-歌本二本-超值優惠價-i.733454215.29666309151",
+      "error": "商品頁無價格（可能被擋或版面改變）"
+    },
+    {
+      "product_id": "PARTY7000-full",
+      "platform": "shopee",
+      "stage": "product_page",
+      "url": "https://shopee.tw/😀可議價🔥音圓-可攜式伴唱機PARTY7000-YAKO-SUB-880藍芽喇叭-原廠戶外包-腳架豪華組合-i.49390241.43820520013",
+      "error": "商品頁無價格（可能被擋或版面改變）"
+    },
+    {
+      "product_id": "PARTY7000-full",
+      "platform": "shopee",
+      "stage": "product_page",
+      "url": "https://shopee.tw/【泉聲音響】★★音圓-S-2001-PARTY-7000-攜帶式卡拉OK伴唱機內含2支無線麥克風-4TB硬碟-i.3049181.27655109209",
+      "error": "商品頁無價格（可能被擋或版面改變）"
+    },
+    {
+      "product_id": "PARTY7000-full",
+      "platform": "shopee",
+      "stage": "product_page",
+      "url": "https://shopee.tw/音圓攜帶式卡拉OK-PARTY-7000-含二支麥克風~-i.4001012.27205002039",
+      "error": "商品頁無價格（可能被擋或版面改變）"
+    },
+    {
+      "product_id": "PARTY7000-full",
+      "platform": "shopee",
+      "stage": "product_page",
+      "url": "https://shopee.tw/😀音圓-PARTY7000-攜帶式點歌機狂歡派對組-超值全配-YAKO-SUB-880藍芽喇叭-狂歡派對組-i.1734696039.48866989237",
+      "error": "商品頁無價格（可能被擋或版面改變）"
+    },
+    {
+      "product_id": "PARTY7000-full",
+      "platform": "shopee",
+      "stage": "product_page",
+      "url": "https://shopee.tw/ZonGer-榮哥音響Inyuan音圓Party7000行動伴唱點歌機-N5系列-含雙手持無線麥克風觸控螢幕4T硬碟-i.268872327.55312586207",
+      "error": "商品頁無價格（可能被擋或版面改變）"
+    },
+    {
+      "product_id": "PARTY7000-full",
+      "platform": "shopee",
+      "stage": "product_page",
+      "url": "https://shopee.tw/狂歡派對組-音圓-PARTY7000-JBL-PartyBox-STAGE320-可攜式伴唱點歌機-擴音喇叭-音響設備-i.836257355.29410182084",
+      "error": "商品頁無價格（可能被擋或版面改變）"
+    },
+    {
+      "product_id": "PARTY7000-std",
+      "platform": "shopee",
+      "stage": "product_page",
+      "url": "https://shopee.tw/😀音圓PARTY-7000-行動點歌機標配附2隻無線麥克風🎤-4T硬碟-原廠戶外背包-腳架腳架包-i.1734696039.44561769269",
+      "error": "商品頁無價格（可能被擋或版面改變）"
+    },
+    {
+      "product_id": "PARTY7000-std",
+      "platform": "shopee",
+      "stage": "product_page",
+      "url": "https://shopee.tw/【音圓】PARTY-7000-攜帶式手提伴唱機-標配4TB硬碟-無線麥克風2支-行動KTV點歌機-i.28028019.49421928455",
+      "error": "商品頁無價格（可能被擋或版面改變）"
+    },
+    {
+      "product_id": "N2-800-full",
+      "platform": "shopee",
+      "stage": "not_covered",
+      "error": "未設定 shopee_urls，尚未收錄指定賣場連結"
+    },
+    {
+      "product_id": "N2-800-std",
+      "platform": "shopee",
+      "stage": "product_page",
+      "url": "https://shopee.tw/桃園【大旺音響】音圓-N2-800-手提伴唱機-標配版-i.184241286.27731008203",
+      "error": "商品頁無價格（可能被擋或版面改變）"
+    },
+    {
+      "product_id": "N2-800-std",
+      "platform": "shopee",
+      "stage": "product_page",
+      "url": "https://shopee.tw/桃園【大旺音響】音圓-N2-800-手提伴唱機-標配豪華版-i.184241286.26831121286",
+      "error": "商品頁無價格（可能被擋或版面改變）"
+    },
+    {
+      "product_id": "N2-800-std",
+      "platform": "shopee",
+      "stage": "product_page",
+      "url": "https://shopee.tw/【免運🔥現貨】【Inyuan音圓】N2-800-行動式卡拉OK伴唱機-i.465291.46659390884",
+      "error": "商品頁無價格（可能被擋或版面改變）"
+    },
+    {
+      "product_id": "S2001-STAR55-single",
+      "platform": "shopee",
+      "stage": "not_covered",
+      "error": "未設定 shopee_urls，尚未收錄指定賣場連結"
+    },
+    {
+      "product_id": "S2001-STAR55-touch",
+      "platform": "shopee",
+      "stage": "not_covered",
+      "error": "未設定 shopee_urls，尚未收錄指定賣場連結"
+    },
+    {
+      "product_id": "N2-350-single",
+      "platform": "shopee",
+      "stage": "not_covered",
+      "error": "未設定 shopee_urls，尚未收錄指定賣場連結"
+    },
+    {
+      "product_id": "S2001-P268",
+      "platform": "shopee",
+      "stage": "not_covered",
+      "error": "未設定 shopee_urls，尚未收錄指定賣場連結"
+    },
+    {
+      "product_id": "STAR15",
+      "platform": "shopee",
+      "stage": "not_covered",
+      "error": "未設定 shopee_urls，尚未收錄指定賣場連結"
+    },
+    {
+      "product_id": "S2001-STAR15-touch",
+      "platform": "shopee",
+      "stage": "not_covered",
+      "error": "未設定 shopee_urls，尚未收錄指定賣場連結"
+    },
+    {
+      "product_id": "PARTY7000-full",
+      "platform": "coupang",
+      "stage": "product_page",
+      "url": "https://www.tw.coupang.com/products/%E9%9F%B3%E5%9C%93-PARTY-7000-%E7%A7%BB%E5%8B%95%E6%94%9C%E5%B8%B6%E5%BC%8F%E9%BB%9E%E6%AD%8C%E6%A9%9F-%E5%85%A8%E9%85%8D%E7%89%88-%28%E7%84%A1%E7%B7%9A%E9%BA%A5%E5%85%8B%E9%A2%A8*2-4TB%E7%A1%AC%E7%A2%9F-%E9%8B%B0%E9%9B%BB%E6%B1%A0*1-%E8%85%B3%E6%9E%B6-%E7%84%A1%E7%B7%9A%E9%BB%9E%E6%AD%8C%E9%8D%B5%E7%9B%A4%29-567841170358273?itemId=567841170358274&vendorItemId=567841170358272&sourceType=CATEGORY&categoryId=549894",
+      "error": "商品頁 HTTP 403"
+    },
+    {
+      "product_id": "PARTY7000-full",
+      "platform": "coupang",
+      "stage": "product_page",
+      "url": "https://www.tw.coupang.com/products/inyuan-PARTY-7000-%E5%8F%B0%E7%81%A3K%E6%AD%8C%E9%9F%B3%E9%9F%BF%E7%B3%BB%E7%B5%B1%EF%BC%8C11.6%E5%90%8B%E8%A7%B8%E6%8E%A7%E8%9E%A2%E5%B9%95%EF%BC%8C40CH%E7%84%A1%E7%B7%9A%E9%BA%A5%E5%85%8B%E9%A2%A8%EF%BC%8C%E9%9B%B2%E7%AB%AF%E6%AD%8C%E6%9B%B2%E4%B8%8B%E8%BC%89%EF%BC%8CAI%E8%AA%9E%E9%9F%B3%E5%8A%A9%E7%90%86%EF%BC%8CMIPI%E5%AF%A6%E6%B3%81%E8%83%8C%E6%99%AF-602380047466502?itemId=602380047466503&vendorItemId=602380043255829&sourceType=CATEGORY&categoryId=549908",
+      "error": "商品頁 HTTP 403"
+    },
+    {
+      "product_id": "PARTY7000-full",
+      "platform": "coupang",
+      "stage": "product_page",
+      "url": "https://www.tw.coupang.com/products/%E9%9F%B3%E5%9C%93-PARTY-7000-%E7%A7%BB%E5%8B%95%E9%BB%9E%E6%AD%8C%E6%A9%9F-%E5%85%A8%E9%85%8D%E8%B1%AA%E8%8F%AF%E7%89%88-%28%E5%90%AB%E5%8F%B2%E5%AF%86%E6%96%AF%E8%97%8D%E8%8A%BD%E9%9F%B3%E9%9F%BF-%E7%84%A1%E7%B7%9A%E9%BA%A5%E5%85%8B%E9%A2%A8%29-%E6%A1%83%E5%9C%92%E5%A4%A7%E6%97%BA%E9%9F%B3%E9%9F%BF-553049294618625?itemId=553049294602240&vendorItemId=553049294618624&sourceType=CATEGORY&categoryId=549894",
+      "error": "商品頁 HTTP 403"
+    },
+    {
+      "product_id": "PARTY7000-std",
+      "platform": "coupang",
+      "stage": "not_covered",
+      "error": "未設定 coupang_urls，尚未收錄指定賣場連結"
+    },
+    {
+      "product_id": "N2-800-full",
+      "platform": "coupang",
+      "stage": "not_covered",
+      "error": "未設定 coupang_urls，尚未收錄指定賣場連結"
+    },
+    {
+      "product_id": "N2-800-std",
+      "platform": "coupang",
+      "stage": "product_page",
+      "url": "https://www.tw.coupang.com/products/%E9%9F%B3%E5%9C%93-N2-800-%E6%89%8B%E6%8F%90%E4%BC%B4%E5%94%B1%E6%A9%9F%EF%BC%8C%E7%84%A1%E7%B7%9A%E8%97%8D%E7%89%99%E9%80%A3%E6%8E%A5%EF%BC%8C%E8%A7%B8%E6%8E%A7%E8%9E%A2%E5%B9%95%E6%93%8D%E4%BD%9C%EF%BC%8C%E8%BC%95%E5%B7%A7%E4%BE%BF%E6%94%9C%E8%A8%AD%E8%A8%88%EF%BC%8C%E9%9A%A8%E6%99%82%E9%9A%A8%E5%9C%B0%E6%AD%A1%E5%94%B1%E3%80%82-553045641363456?itemId=553045624586240&vendorItemId=553045620326400&sourceType=CATEGORY&categoryId=549894",
+      "error": "商品頁 HTTP 403"
+    },
+    {
+      "product_id": "S2001-STAR55-single",
+      "platform": "coupang",
+      "stage": "not_covered",
+      "error": "未設定 coupang_urls，尚未收錄指定賣場連結"
+    },
+    {
+      "product_id": "S2001-STAR55-touch",
+      "platform": "coupang",
+      "stage": "not_covered",
+      "error": "未設定 coupang_urls，尚未收錄指定賣場連結"
+    },
+    {
+      "product_id": "N2-350-single",
+      "platform": "coupang",
+      "stage": "not_covered",
+      "error": "未設定 coupang_urls，尚未收錄指定賣場連結"
+    },
+    {
+      "product_id": "S2001-P268",
+      "platform": "coupang",
+      "stage": "not_covered",
+      "error": "未設定 coupang_urls，尚未收錄指定賣場連結"
+    },
+    {
+      "product_id": "STAR15",
+      "platform": "coupang",
+      "stage": "not_covered",
+      "error": "未設定 coupang_urls，尚未收錄指定賣場連結"
+    },
+    {
+      "product_id": "S2001-STAR15-touch",
+      "platform": "coupang",
+      "stage": "not_covered",
+      "error": "未設定 coupang_urls，尚未收錄指定賣場連結"
     }
   ]
 }
