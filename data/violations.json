@@ -1,157 +1,119 @@
 {
-  "generated_at": "2026-12-10T23:00:52+08:00",
+  "generated_at": "2026-12-10T23:21:44+08:00",
   "summary": {
     "total_checked": 10,
     "violations": 0,
     "platforms_checked": [
-      "shopee",
-      "momo",
-      "pchome",
-      "yahoo",
-      "ruten"
-    ]
+      "momo"
+    ],
+    "platform_status": {
+      "momo": "blocked"
+    },
+    "note": "momo 已實作；shopee / pchome / yahoo / ruten 尚未實作。"
   },
   "violations": [],
-  "checked_ok": [
+  "checked_ok": [],
+  "skipped": [],
+  "errors": [
     {
       "product_id": "PARTY7000-full",
-      "product_name": "PARTY7000 旗艦版 移動攜帶式點歌機 大全配",
-      "platform": "momo購物網",
-      "seller": "官方賣場",
-      "price": 69000,
-      "min_price": 69000,
-      "official_price": 79900,
-      "diff": 0,
-      "diff_percent": 0.0,
-      "url": "https://www.momoshop.com.tw/product/15921195",
-      "found_at": "2026-12-10T23:00:37+08:00",
-      "status": "ok"
+      "stage": "search",
+      "error": "被 Akamai 擋下（Access Denied），HTTP 403"
+    },
+    {
+      "product_id": "PARTY7000-full",
+      "stage": "official_page",
+      "error": "官方商品頁 HTTP 403"
     },
     {
       "product_id": "PARTY7000-std",
-      "product_name": "PARTY7000 旗艦版 移動攜帶式點歌機 標配組",
-      "platform": "momo購物網",
-      "seller": "官方賣場",
-      "price": 62000,
-      "min_price": 62000,
-      "official_price": 73800,
-      "diff": 0,
-      "diff_percent": 0.0,
-      "url": "https://www.momoshop.com.tw/product/15921194",
-      "found_at": "2026-12-10T23:00:39+08:00",
-      "status": "ok"
+      "stage": "search",
+      "error": "被 Akamai 擋下（Access Denied），HTTP 403"
+    },
+    {
+      "product_id": "PARTY7000-std",
+      "stage": "official_page",
+      "error": "官方商品頁 HTTP 403"
     },
     {
       "product_id": "N2-800-full",
-      "product_name": "N2-800 經典款 行動式卡拉OK伴唱機 大全配組",
-      "platform": "momo購物網",
-      "seller": "官方賣場",
-      "price": 64200,
-      "min_price": 64200,
-      "official_price": 76200,
-      "diff": 0,
-      "diff_percent": 0.0,
-      "url": "https://www.momoshop.com.tw/product/15921192",
-      "found_at": "2026-12-10T23:00:40+08:00",
-      "status": "ok"
+      "stage": "search",
+      "error": "被 Akamai 擋下（Access Denied），HTTP 403"
+    },
+    {
+      "product_id": "N2-800-full",
+      "stage": "official_page",
+      "error": "官方商品頁 HTTP 403"
     },
     {
       "product_id": "N2-800-std",
-      "product_name": "N2-800 經典款 行動式卡拉OK伴唱機 標配組",
-      "platform": "momo購物網",
-      "seller": "官方賣場",
-      "price": 55000,
-      "min_price": 55000,
-      "official_price": 58800,
-      "diff": 0,
-      "diff_percent": 0.0,
-      "url": "https://www.momoshop.com.tw/product/15921193",
-      "found_at": "2026-12-10T23:00:41+08:00",
-      "status": "ok"
+      "stage": "search",
+      "error": "被 Akamai 擋下（Access Denied），HTTP 403"
+    },
+    {
+      "product_id": "N2-800-std",
+      "stage": "official_page",
+      "error": "官方商品頁 HTTP 403"
     },
     {
       "product_id": "S2001-STAR55-single",
-      "product_name": "S2001 STAR-55 鏡面美型錄音錄影卡拉OK點歌伴唱機 單機",
-      "platform": "momo購物網",
-      "seller": "官方賣場",
-      "price": 50900,
-      "min_price": 50900,
-      "official_price": 53900,
-      "diff": 0,
-      "diff_percent": 0.0,
-      "url": "https://www.momoshop.com.tw/product/11202520",
-      "found_at": "2026-12-10T23:00:43+08:00",
-      "status": "ok"
+      "stage": "search",
+      "error": "被 Akamai 擋下（Access Denied），HTTP 403"
+    },
+    {
+      "product_id": "S2001-STAR55-single",
+      "stage": "official_page",
+      "error": "官方商品頁 HTTP 403"
     },
     {
       "product_id": "S2001-STAR55-touch",
-      "product_name": "S2001 STAR-55 鏡面美型卡拉OK點歌伴唱機 含觸控螢幕",
-      "platform": "momo購物網",
-      "seller": "官方賣場",
-      "price": 58890,
-      "min_price": 58890,
-      "official_price": 67000,
-      "diff": 0,
-      "diff_percent": 0.0,
-      "url": "https://www.momoshop.com.tw/product/14227550",
-      "found_at": "2026-12-10T23:00:45+08:00",
-      "status": "ok"
+      "stage": "search",
+      "error": "被 Akamai 擋下（Access Denied），HTTP 403"
+    },
+    {
+      "product_id": "S2001-STAR55-touch",
+      "stage": "official_page",
+      "error": "官方商品頁 HTTP 403"
     },
     {
       "product_id": "N2-350-single",
-      "product_name": "N2-350 薄型機身 YouTube點歌卡拉OK點歌伴唱機 單機",
-      "platform": "momo購物網",
-      "seller": "官方賣場",
-      "price": 47500,
-      "min_price": 47500,
-      "official_price": 47900,
-      "diff": 0,
-      "diff_percent": 0.0,
-      "url": "https://www.momoshop.com.tw/product/14655031",
-      "found_at": "2026-12-10T23:00:46+08:00",
-      "status": "ok"
+      "stage": "search",
+      "error": "被 Akamai 擋下（Access Denied），HTTP 403"
+    },
+    {
+      "product_id": "N2-350-single",
+      "stage": "official_page",
+      "error": "官方商品頁 HTTP 403"
     },
     {
       "product_id": "S2001-P268",
-      "product_name": "S-2001 P-268 2TB 迷你型伴唱點歌機",
-      "platform": "momo購物網",
-      "seller": "官方賣場",
-      "price": 40500,
-      "min_price": 40500,
-      "official_price": 42000,
-      "diff": 0,
-      "diff_percent": 0.0,
-      "url": "https://www.momoshop.com.tw/product/12823562",
-      "found_at": "2026-12-10T23:00:47+08:00",
-      "status": "ok"
+      "stage": "search",
+      "error": "被 Akamai 擋下（Access Denied），HTTP 403"
+    },
+    {
+      "product_id": "S2001-P268",
+      "stage": "official_page",
+      "error": "官方商品頁 HTTP 403"
     },
     {
       "product_id": "STAR15",
-      "product_name": "STAR-15 專業型伴唱機 點歌機",
-      "platform": "momo購物網",
-      "seller": "官方賣場",
-      "price": 39900,
-      "min_price": 39900,
-      "official_price": 44900,
-      "diff": 0,
-      "diff_percent": 0.0,
-      "url": "https://www.momoshop.com.tw/product/15921196",
-      "found_at": "2026-12-10T23:00:49+08:00",
-      "status": "ok"
+      "stage": "search",
+      "error": "被 Akamai 擋下（Access Denied），HTTP 403"
+    },
+    {
+      "product_id": "STAR15",
+      "stage": "official_page",
+      "error": "官方商品頁 HTTP 403"
     },
     {
       "product_id": "S2001-STAR15-touch",
-      "product_name": "S2001 STAR-15 鏡面美型卡拉OK點歌伴唱機 含觸控螢幕",
-      "platform": "momo購物網",
-      "seller": "官方賣場",
-      "price": 44900,
-      "min_price": 44900,
-      "official_price": 47890,
-      "diff": 0,
-      "diff_percent": 0.0,
-      "url": "https://www.momoshop.com.tw/product/14163239",
-      "found_at": "2026-12-10T23:00:51+08:00",
-      "status": "ok"
+      "stage": "search",
+      "error": "被 Akamai 擋下（Access Denied），HTTP 403"
+    },
+    {
+      "product_id": "S2001-STAR15-touch",
+      "stage": "official_page",
+      "error": "官方商品頁 HTTP 403"
     }
   ]
 }
