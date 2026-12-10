@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-11T05:18:11+08:00",
+  "generated_at": "2026-12-11T05:54:56+08:00",
   "summary": {
     "total_checked": 10,
     "violations": 13,
@@ -29,7 +29,7 @@
       "diff": -125,
       "diff_percent": -0.2,
       "url": "https://tw.buy.yahoo.com/gdsale/音圓S2001-PARTY-7000-豪華全配A版-4TB硬碟-手提攜帶式機種-卡拉OK點歌專業型伴-11716208.html",
-      "found_at": "2026-12-11T05:12:53+08:00",
+      "found_at": "2026-12-11T05:49:43+08:00",
       "status": "violation",
       "note": "Yahoo 版名為推測對照（豪華全配≈大全配、標準全配≈標配），請點連結人工確認"
     },
@@ -44,7 +44,7 @@
       "diff": -1360,
       "diff_percent": -2.0,
       "url": "https://tw.buy.yahoo.com/gdsale/音圓S2001-PARTY-7000-豪華全配B版-4TB硬碟-手提攜帶式機種-卡拉OK點歌專業型伴-11716171.html",
-      "found_at": "2026-12-11T05:12:53+08:00",
+      "found_at": "2026-12-11T05:49:43+08:00",
       "status": "violation",
       "note": "Yahoo 版名為推測對照（豪華全配≈大全配、標準全配≈標配），請點連結人工確認"
     },
@@ -59,7 +59,7 @@
       "diff": -3100,
       "diff_percent": -5.0,
       "url": "https://tw.buy.yahoo.com/gdsale/音圓S2001-PARTY-7000-標準全配-4TB硬碟-手提攜帶式機種-卡拉OK點歌專業型伴唱機-11716247.html",
-      "found_at": "2026-12-11T05:12:57+08:00",
+      "found_at": "2026-12-11T05:49:47+08:00",
       "status": "violation",
       "note": "Yahoo 版名為推測對照（豪華全配≈大全配、標準全配≈標配），請點連結人工確認"
     },
@@ -74,7 +74,7 @@
       "diff": -5250,
       "diff_percent": -8.2,
       "url": "https://tw.buy.yahoo.com/gdsale/音圓S2001-N2-800-豪華全配A版-4TB硬碟-手提攜帶式機種-卡拉OK點歌專業型伴唱機-搭-11716230.html",
-      "found_at": "2026-12-11T05:13:02+08:00",
+      "found_at": "2026-12-11T05:49:51+08:00",
       "status": "violation",
       "note": "Yahoo 版名為推測對照（豪華全配≈大全配、標準全配≈標配），請點連結人工確認"
     },
@@ -89,7 +89,7 @@
       "diff": -6420,
       "diff_percent": -10.0,
       "url": "https://tw.buy.yahoo.com/gdsale/音圓S2001-N2-800-豪華全配B版-4TB硬碟-手提攜帶式機種-卡拉OK點歌專業型伴唱機-搭-11716213.html",
-      "found_at": "2026-12-11T05:13:02+08:00",
+      "found_at": "2026-12-11T05:49:51+08:00",
       "status": "violation",
       "note": "Yahoo 版名為推測對照（豪華全配≈大全配、標準全配≈標配），請點連結人工確認"
     },
@@ -104,7 +104,7 @@
       "diff": -5500,
       "diff_percent": -10.0,
       "url": "https://tw.buy.yahoo.com/gdsale/音圓S2001-N2-800-標準全配-4TB硬碟-手提攜帶式機種-卡拉OK點歌專業型伴唱機-搭配經-11716215.html",
-      "found_at": "2026-12-11T05:13:06+08:00",
+      "found_at": "2026-12-11T05:49:55+08:00",
       "status": "violation",
       "note": "Yahoo 版名為推測對照（豪華全配≈大全配、標準全配≈標配），請點連結人工確認"
     },
@@ -119,7 +119,7 @@
       "diff": -2545,
       "diff_percent": -5.0,
       "url": "https://tw.buy.yahoo.com/gdsale/音圓S2001-STAR-55-4TB硬碟旗艦型機種-鏡面美型卡拉OK點歌專業型伴唱機-26cm小巧-11716180.html",
-      "found_at": "2026-12-11T05:13:09+08:00",
+      "found_at": "2026-12-11T05:49:59+08:00",
       "status": "violation",
       "note": "標題無 variant 字樣，依無觸控/無全配推定為單機版，請點連結人工確認"
     },
@@ -134,7 +134,7 @@
       "diff": -2944,
       "diff_percent": -5.0,
       "url": "https://tw.buy.yahoo.com/gdsale/音圓S2001-STAR-55-4TB硬碟旗艦型機種-含大型點歌觸控螢幕-落地長支架-卡拉OK點歌專-11716227.html",
-      "found_at": "2026-12-11T05:13:15+08:00",
+      "found_at": "2026-12-11T05:50:04+08:00",
       "status": "violation",
       "note": "Yahoo 版名為推測對照（豪華全配≈大全配、標準全配≈標配），請點連結人工確認"
     },
@@ -149,7 +149,7 @@
       "diff": -2944,
       "diff_percent": -5.0,
       "url": "https://tw.buy.yahoo.com/gdsale/音圓S2001-STAR-55-4TB硬碟旗艦型機種-含大型點歌觸控螢幕-桌上型短支架-卡拉OK點歌-11716246.html",
-      "found_at": "2026-12-11T05:13:15+08:00",
+      "found_at": "2026-12-11T05:50:04+08:00",
       "status": "violation",
       "note": "Yahoo 版名為推測對照（豪華全配≈大全配、標準全配≈標配），請點連結人工確認"
     },
@@ -164,7 +164,7 @@
       "diff": -2025,
       "diff_percent": -5.0,
       "url": "https://tw.buy.yahoo.com/gdsale/音圓S2001-P-268-2TB硬碟迷你型機種-卡拉OK點歌專業型伴唱機-簡譜-網頁APP-You-11716240.html",
-      "found_at": "2026-12-11T05:13:23+08:00",
+      "found_at": "2026-12-11T05:50:12+08:00",
       "status": "violation",
       "note": "Yahoo 版名為推測對照（豪華全配≈大全配、標準全配≈標配），請點連結人工確認"
     },
@@ -179,7 +179,7 @@
       "diff": -1995,
       "diff_percent": -5.0,
       "url": "https://tw.buy.yahoo.com/gdsale/音圓S2001-STAR-15-4TB硬碟超值型機種-鏡面美型卡拉OK點歌專業型伴唱機-26cm小巧-11716178.html",
-      "found_at": "2026-12-11T05:13:28+08:00",
+      "found_at": "2026-12-11T05:50:16+08:00",
       "status": "violation",
       "note": "標題無 variant 字樣，依無觸控推定為無觸控版，請點連結人工確認"
     },
@@ -194,7 +194,7 @@
       "diff": -2245,
       "diff_percent": -5.0,
       "url": "https://tw.buy.yahoo.com/gdsale/音圓S2001-STAR-15-4TB硬碟超值型機種-含大型點歌觸控螢幕-點歌唱歌不干擾-桌上型短支-11716334.html",
-      "found_at": "2026-12-11T05:13:32+08:00",
+      "found_at": "2026-12-11T05:50:20+08:00",
       "status": "violation",
       "note": "Yahoo 版名為推測對照（豪華全配≈大全配、標準全配≈標配），請點連結人工確認"
     },
@@ -209,7 +209,7 @@
       "diff": -2245,
       "diff_percent": -5.0,
       "url": "https://tw.buy.yahoo.com/gdsale/音圓S2001-STAR-15-4TB硬碟超值型機種-含大型點歌觸控螢幕-點歌唱歌不干擾-落地長支架-11716176.html",
-      "found_at": "2026-12-11T05:13:32+08:00",
+      "found_at": "2026-12-11T05:50:20+08:00",
       "status": "violation",
       "note": "Yahoo 版名為推測對照（豪華全配≈大全配、標準全配≈標配），請點連結人工確認"
     }
@@ -451,9 +451,9 @@
     {
       "product_id": "N2-350-single",
       "platform": "yahoo",
-      "title": "音圓S2001 N2-800 豪華全配B版 4TB硬碟 手提攜帶式機種 卡拉OK點歌專業型伴唱機 搭配經典N2平台操作/音響設備",
-      "price": 57780,
-      "url": "https://tw.buy.yahoo.com/gdsale/音圓S2001-N2-800-豪華全配B版-4TB硬碟-手提攜帶式機種-卡拉OK點歌專業型伴唱機-搭-11716213.html",
+      "title": "音圓S2001 N2-800 無敵全配 4TB硬碟 手提攜帶式機種 卡拉OK點歌專業型伴唱機+BMB WH-210無線麥克風/音響設備",
+      "price": 64350,
+      "url": "https://tw.buy.yahoo.com/gdsale/音圓S2001-N2-800-無敵全配-4TB硬碟-手提攜帶式機種-卡拉OK點歌專業型伴唱機-BMB-11716238.html",
       "reason": "型號不符"
     },
     {
@@ -467,9 +467,9 @@
     {
       "product_id": "N2-350-single",
       "platform": "yahoo",
-      "title": "音圓S2001 N2-800 無敵全配 4TB硬碟 手提攜帶式機種 卡拉OK點歌專業型伴唱機+BMB WH-210無線麥克風/音響設備",
-      "price": 64350,
-      "url": "https://tw.buy.yahoo.com/gdsale/音圓S2001-N2-800-無敵全配-4TB硬碟-手提攜帶式機種-卡拉OK點歌專業型伴唱機-BMB-11716238.html",
+      "title": "音圓S2001 N2-800 豪華全配B版 4TB硬碟 手提攜帶式機種 卡拉OK點歌專業型伴唱機 搭配經典N2平台操作/音響設備",
+      "price": 57780,
+      "url": "https://tw.buy.yahoo.com/gdsale/音圓S2001-N2-800-豪華全配B版-4TB硬碟-手提攜帶式機種-卡拉OK點歌專業型伴唱機-搭-11716213.html",
       "reason": "型號不符"
     },
     {
