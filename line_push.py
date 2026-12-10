@@ -9,7 +9,7 @@ GitHub Secrets 要設：
 LINE_CHANNEL_ACCESS_TOKEN
 LINE_TARGET_ID # 你的 userId（個人）或 groupId（群組）
 """
-import json, os, urllib.request
+import json, os, sys, urllib.error, urllib.request
 from pathlib import Path
 
 BASE = Path(__file__).parent
@@ -48,16 +48,30 @@ def push(text, token, target_id):
         "Content-Type": "application/json",
         "Authorization": f"Bearer {token}",
     })
-    with urllib.request.urlopen(req, timeout=15) as r:
-        return r.status
+    try:
+        with urllib.request.urlopen(req, timeout=15) as r:
+            return r.status
+    except urllib.error.HTTPError as e:
+        # LINE 回傳的 JSON 裡有真正原因，一定要印出來，否則只看到 400
+        try:
+            detail = e.read().decode("utf-8", errors="replace")
+        except Exception:
+            detail = "(無法讀取錯誤內容)"
+        print(f"LINE API 錯誤：HTTP {e.code}，回傳內容：{detail}")
+        raise
 
 def main():
-    token = os.environ.get("LINE_CHANNEL_ACCESS_TOKEN", "")
-    target = os.environ.get("LINE_TARGET_ID", "")
+    token = os.environ.get("LINE_CHANNEL_ACCESS_TOKEN", "").strip()
+    target = os.environ.get("LINE_TARGET_ID", "").strip()
     if not token or not target:
         print("未設定 LINE_CHANNEL_ACCESS_TOKEN / LINE_TARGET_ID，先跳過推播。")
         print("本機測試：設好這兩個環境變數再跑一次。")
         return
+
+    # 只印目標開頭與長度，不印完整值（GitHub log 也會遮罩 Secret）
+    print(f"推播目標檢查：開頭={target[:1]}，長度={len(target)}，Token 長度={len(token)}")
+    if target[:1] not in ("U", "C", "R"):
+        print("警告：LINE_TARGET_ID 應該是 U 開頭的 userId（個人）、C 開頭的 groupId（群組）或 R 開頭的 roomId，請檢查 Secret 是否貼成 @ 開頭的基本 ID 或其他值。")
 
     if not DATA.exists():
         print("找不到 data/violations.json，先跑 python scraper.py")
@@ -66,19 +80,30 @@ def main():
     data = json.loads(DATA.read_text(encoding="utf-8"))
     seen = load_seen()
     new_count = 0
+    fail_count = 0
+    violations = data.get("violations", [])
+    print(f"待推播違規共 {len(violations)} 筆，已推過 {len(seen)} 筆")
 
-    for v in data.get("violations", []):
+    for i, v in enumerate(violations, start=1):
         # 用 商品+平台+價格+連結 當作唯一鍵，避免同一筆重複推
         key = f"{v['product_id']}|{v['platform']}|{v['price']}|{v['url']}"
         if key in seen:
             continue
-        status = push(format_message(v), token, target)
+        print(f"正在推播第 {i}/{len(violations)} 筆：{v['product_name']} {v['platform']} ${v['price']:,}")
+        try:
+            status = push(format_message(v), token, target)
+        except Exception as e:
+            print(f"推播失敗第 {i} 筆：{v['product_name']} {v['platform']}，原因：{e}，繼續推下一筆")
+            fail_count += 1
+            continue
         print(f"已推播 {v['product_name']} {v['platform']} ${v['price']:,} -> HTTP {status}")
         seen.add(key)
         new_count += 1
 
     save_seen(seen)
-    print(f"完成：本次新推播 {new_count} 則")
+    print(f"完成：本次新推播 {new_count} 則，失敗 {fail_count} 則")
+    if fail_count:
+        sys.exit(1)
 
 if __name__ == "__main__":
     main()
