@@ -1,1 +1,157 @@
-{"checked_ok":[{"found_at":"2026-12-10T15:02:00+08:00","min_price":69000,"platform":"momo購物網","price":69000,"product_id":"PARTY7000-full","product_name":"PARTY7000 旗艦版 大全配","status":"ok","url":"https://www.momoshop.com.tw/product/15921195"},{"found_at":"2026-12-10T15:02:00+08:00","min_price":47500,"platform":"momo購物網","price":47500,"product_id":"N2-350-single","product_name":"N2-350 薄型機身點歌伴唱機 單機","status":"ok","url":"https://www.momoshop.com.tw/product/14655031"}],"generated_at":"2026-12-10T21:19:00+08:00","note":"範例資料：前 3 筆是模擬的違規範例，用來展示 LINE 訊息和儀表板長相；後面 momo 的價格是 2026-12-10 實際查到的公開價，皆未違規。正式上線後，這個檔案會由 GitHub Actions 每次檢查後自動覆寫。","summary":{"platforms_checked":["shopee","momo","pchome"],"total_checked":10,"violations":3},"violations":[{"diff":-10200,"diff_percent":-14.8,"found_at":"2026-12-10T15:02:00+08:00","is_sample":true,"min_price":69000,"official_price":79900,"platform":"蝦皮購物","price":58800,"product_id":"PARTY7000-full","product_name":"PARTY7000 旗艦版 移動攜帶式點歌機 大全配","seller":"範例賣家 A（模擬）","status":"violation","url":"https://shopee.tw/search?keyword=%E9%9F%B3%E5%9C%93%20PARTY7000"},{"diff":-4300,"diff_percent":-6.7,"found_at":"2026-12-10T15:02:00+08:00","is_sample":true,"min_price":64200,"official_price":76200,"platform":"蝦皮購物","price":59900,"product_id":"N2-800-full","product_name":"N2-800 經典款 行動式卡拉OK伴唱機 大全配組","seller":"範例賣家 B（模擬）","status":"violation","url":"https://shopee.tw/search?keyword=%E9%9F%B3%E5%9C%93%20N2-800"},{"diff":-6890,"diff_percent":-11.7,"found_at":"2026-12-10T09:05:00+08:00","is_sample":true,"min_price":58890,"official_price":67000,"platform":"PChome 24h","price":52000,"product_id":"S2001-STAR55-touch","product_name":"S2001 STAR-55 鏡面美型卡拉OK點歌伴唱機 含觸控螢幕","seller":"範例賣家 C（模擬）","status":"violation","url":"https://ecshweb.pchome.com.tw/search/v3.3/?q=%E9%9F%B3%E5%9C%93%20STAR-55"}]}
+{
+  "generated_at": "2026-12-10T23:00:52+08:00",
+  "summary": {
+    "total_checked": 10,
+    "violations": 0,
+    "platforms_checked": [
+      "shopee",
+      "momo",
+      "pchome",
+      "yahoo",
+      "ruten"
+    ]
+  },
+  "violations": [],
+  "checked_ok": [
+    {
+      "product_id": "PARTY7000-full",
+      "product_name": "PARTY7000 旗艦版 移動攜帶式點歌機 大全配",
+      "platform": "momo購物網",
+      "seller": "官方賣場",
+      "price": 69000,
+      "min_price": 69000,
+      "official_price": 79900,
+      "diff": 0,
+      "diff_percent": 0.0,
+      "url": "https://www.momoshop.com.tw/product/15921195",
+      "found_at": "2026-12-10T23:00:37+08:00",
+      "status": "ok"
+    },
+    {
+      "product_id": "PARTY7000-std",
+      "product_name": "PARTY7000 旗艦版 移動攜帶式點歌機 標配組",
+      "platform": "momo購物網",
+      "seller": "官方賣場",
+      "price": 62000,
+      "min_price": 62000,
+      "official_price": 73800,
+      "diff": 0,
+      "diff_percent": 0.0,
+      "url": "https://www.momoshop.com.tw/product/15921194",
+      "found_at": "2026-12-10T23:00:39+08:00",
+      "status": "ok"
+    },
+    {
+      "product_id": "N2-800-full",
+      "product_name": "N2-800 經典款 行動式卡拉OK伴唱機 大全配組",
+      "platform": "momo購物網",
+      "seller": "官方賣場",
+      "price": 64200,
+      "min_price": 64200,
+      "official_price": 76200,
+      "diff": 0,
+      "diff_percent": 0.0,
+      "url": "https://www.momoshop.com.tw/product/15921192",
+      "found_at": "2026-12-10T23:00:40+08:00",
+      "status": "ok"
+    },
+    {
+      "product_id": "N2-800-std",
+      "product_name": "N2-800 經典款 行動式卡拉OK伴唱機 標配組",
+      "platform": "momo購物網",
+      "seller": "官方賣場",
+      "price": 55000,
+      "min_price": 55000,
+      "official_price": 58800,
+      "diff": 0,
+      "diff_percent": 0.0,
+      "url": "https://www.momoshop.com.tw/product/15921193",
+      "found_at": "2026-12-10T23:00:41+08:00",
+      "status": "ok"
+    },
+    {
+      "product_id": "S2001-STAR55-single",
+      "product_name": "S2001 STAR-55 鏡面美型錄音錄影卡拉OK點歌伴唱機 單機",
+      "platform": "momo購物網",
+      "seller": "官方賣場",
+      "price": 50900,
+      "min_price": 50900,
+      "official_price": 53900,
+      "diff": 0,
+      "diff_percent": 0.0,
+      "url": "https://www.momoshop.com.tw/product/11202520",
+      "found_at": "2026-12-10T23:00:43+08:00",
+      "status": "ok"
+    },
+    {
+      "product_id": "S2001-STAR55-touch",
+      "product_name": "S2001 STAR-55 鏡面美型卡拉OK點歌伴唱機 含觸控螢幕",
+      "platform": "momo購物網",
+      "seller": "官方賣場",
+      "price": 58890,
+      "min_price": 58890,
+      "official_price": 67000,
+      "diff": 0,
+      "diff_percent": 0.0,
+      "url": "https://www.momoshop.com.tw/product/14227550",
+      "found_at": "2026-12-10T23:00:45+08:00",
+      "status": "ok"
+    },
+    {
+      "product_id": "N2-350-single",
+      "product_name": "N2-350 薄型機身 YouTube點歌卡拉OK點歌伴唱機 單機",
+      "platform": "momo購物網",
+      "seller": "官方賣場",
+      "price": 47500,
+      "min_price": 47500,
+      "official_price": 47900,
+      "diff": 0,
+      "diff_percent": 0.0,
+      "url": "https://www.momoshop.com.tw/product/14655031",
+      "found_at": "2026-12-10T23:00:46+08:00",
+      "status": "ok"
+    },
+    {
+      "product_id": "S2001-P268",
+      "product_name": "S-2001 P-268 2TB 迷你型伴唱點歌機",
+      "platform": "momo購物網",
+      "seller": "官方賣場",
+      "price": 40500,
+      "min_price": 40500,
+      "official_price": 42000,
+      "diff": 0,
+      "diff_percent": 0.0,
+      "url": "https://www.momoshop.com.tw/product/12823562",
+      "found_at": "2026-12-10T23:00:47+08:00",
+      "status": "ok"
+    },
+    {
+      "product_id": "STAR15",
+      "product_name": "STAR-15 專業型伴唱機 點歌機",
+      "platform": "momo購物網",
+      "seller": "官方賣場",
+      "price": 39900,
+      "min_price": 39900,
+      "official_price": 44900,
+      "diff": 0,
+      "diff_percent": 0.0,
+      "url": "https://www.momoshop.com.tw/product/15921196",
+      "found_at": "2026-12-10T23:00:49+08:00",
+      "status": "ok"
+    },
+    {
+      "product_id": "S2001-STAR15-touch",
+      "product_name": "S2001 STAR-15 鏡面美型卡拉OK點歌伴唱機 含觸控螢幕",
+      "platform": "momo購物網",
+      "seller": "官方賣場",
+      "price": 44900,
+      "min_price": 44900,
+      "official_price": 47890,
+      "diff": 0,
+      "diff_percent": 0.0,
+      "url": "https://www.momoshop.com.tw/product/14163239",
+      "found_at": "2026-12-10T23:00:51+08:00",
+      "status": "ok"
+    }
+  ]
+}
