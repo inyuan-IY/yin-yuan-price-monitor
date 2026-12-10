@@ -1,8 +1,8 @@
-# 音圓亂價監控 — momo 真實抓取版
+# 音圓亂價監控 — momo / Yahoo / 蝦皮 / 酷澎抓取版
 
-針對音圓產品，去 momo 搜尋，低於最低可賣價就判定違規，自動推 LINE 給你，並附上商品連結。網頁儀表板用 GitHub Pages 呈現。
+針對音圓產品，去 momo、Yahoo、蝦皮、酷澎搜尋，低於最低可賣價就判定違規，自動推 LINE 給你，並附上商品連結。網頁儀表板用 GitHub Pages 呈現。
 
-> 提醒：`products.json` 裡的 `min_price` 是範例門檻（取自 momo 促銷價），`data/violations.json` 前 3 筆是模擬違規，用來展示 LINE 訊息長相。正式用之前，請先改成你真正的最低價。蝦皮、PChome、Yahoo、露天尚未實作，`scraper.py` 不會去抓，不要誤認已監控。
+> 提醒：`products.json` 裡的 `min_price` 是範例門檻（取自 momo 促銷價），`data/violations.json` 前 3 筆是模擬違規，用來展示 LINE 訊息長相。正式用之前，請先改成你真正的最低價。PChome、露天尚未實作，`scraper.py` 不會去抓，不要誤認已監控。
 
 ## 架構
 
@@ -24,7 +24,7 @@ GitHub Pages（index.html）
 | 檔案 | 用途 |
 |---|---|
 | `products.json` | 產品清單：型號、 variant、官方價、最低價、關鍵字 |
-| `scraper.py` | momo 真實抓取：Playwright 開搜尋頁、variant 比對、比價、寫 violations.json |
+| `scraper.py` | momo（Playwright 搜尋）、Yahoo（requests + JSON-LD 搜尋）、蝦皮/酷澎（指定商品連結 + Playwright）、variant 比對、比價、寫 violations.json |
 | `line_push.py` | LINE Messaging API 推播，只推新違規，避免重複洗版 |
 | `.github/workflows/monitor.yml` | 排程設定 |
 | `data/violations.json` | 每次檢查的結果，儀表板就是讀這個 |
@@ -100,20 +100,80 @@ python scraper.py --test-fixture /tmp/momo_fixture.json --products PARTY7000-ful
 variant 正確排除（包含一個 68,352 元的 JBL 組合包，若只比型號會誤報為違規）；
 另以一筆假設的 58,800 元大全配驗證違規流程，`line_push.py` 訊息格式正確。
 
+## Yahoo 抓取方式（2026-12-10 實測，真的抓得到）
+
+1. **不用瀏覽器**：`requests` 直接抓 `https://tw.buy.yahoo.com/search/product?p=...`
+   就回 HTTP 200（舊的 `tw.search.buy.yahoo.com` 已回 404，不要再用）。
+   搜尋頁有 JSON-LD 結構化資料，每筆含 name / price / url / seller（Yahoo購物中心）。
+   JSON-LD 只含搜尋結果前 9-20 筆，超過就看不到。
+2. **版名對照是推測的**：Yahoo 賣家不寫「大全配/標配」，寫「豪華全配/標準全配/
+   超值全配/無敵全配」。程式假設豪華全配 ≈ 大全配、標準全配 ≈ 標配；
+   「超值全配」無法確定對應哪個 variant，一律 skipped 人工判斷；
+   「無敵全配」在實測中永遠是「+麥克風/喇叭」的組合包，直接排除。
+   單機/無觸控版標題常完全不寫 variant，程式用「無觸控、無全配字樣」推定，
+   違規記錄會加 `note` 提醒人工確認。**Yahoo 抓到的違規，第一次請務必點連結
+   人工確認版名對不對，再去處理。**
+3. **實測結果（2026-12-10 當天真實 Yahoo 資料，10 項產品全測）**：
+   違規 13 筆，正常 0 筆。PARTY7000 豪華全配A 68,875、豪華全配B 67,640、
+   標準全配 58,900；N2-800 豪華全配A 58,950、豪華全配B 57,780、標準全配
+   49,500；STAR-55 單機 48,355、含觸控 55,946；P-268 2TB 38,475；
+   STAR-15 單機 37,905、含觸控 42,655（以上價格皆低於範例門檻）。
+   N2-350 在 Yahoo 查無上架，記為錯誤而非違規。組合包與別的 variant
+   共排除 109 筆，包含 20 筆無敵全配、17 筆「超值一起購」組合包。
+
+### 只跑 Yahoo（本機可直接驗證，不用瀏覽器）
+```bash
+python scraper.py --platforms yahoo --products PARTY7000-full,N2-800-full --out /tmp/yahoo_live.json
+```
+2026-12-10 實測：4 項產品跑出 6 筆違規，`platform_status: yahoo=ok`，
+`line_push.py` 訊息格式驗證正確。
+
+## 蝦皮抓取方式（2026-12-10 實測：搜尋被擋，改用指定連結）
+
+1. **搜尋走不通**：`api/v4/search/search_items` 回 403 error 90309999，
+   先開首頁拿 cookie 也一樣；搜尋頁 HTML 是空殼，完全無商品資料。
+   所以蝦皮不做全站搜尋，改用 `products.json` 的 `shopee_urls` 指定賣場。
+2. **指定連結怎麼抓**：Playwright 開商品頁讀 JSON-LD（Product.offers.price）。
+   搜尋引擎爬蟲拿得到同一頁的 JSON-LD，實測大旺音響 PARTY-7000 全配版
+   70,500 元有完整 JSON-LD。價格區間（例如 $62,000 - $71,500）的多規格賣場
+   無法對應單一 variant，改列 skipped，不硬判。
+3. **已收錄的連結**：PARTY7000 大全配 9 個（大旺、泉聲、榮哥音響等）、
+   標配 2 個、N2-800 標配 3 個，共 14 個，寫在 `products.json`。
+   其餘產品（N2-800 大全配、STAR-55、STAR-15、P-268、N2-350）尚未收錄，
+   會在 `errors` 留 `not_covered` 記錄。新賣家出現時，請把商品連結加進
+   `products.json` 的 `shopee_urls` 即可，不用改程式。
+4. **本機測試**：用搜尋結果的真實標題/價格測比對邏輯，
+   全配大優惠 66,000 元判違規、標配 61,000 元判違規、標配 65,000 元判正常，
+   組合包（YAKO、JBL、派對組）正確排除。Playwright 開商品頁本身在本機
+   沙箱測不了（proxy 擋 Chromium），要以上傳後 Actions 結果為準。
+
+## 酷澎抓取方式（2026-12-10 實測：搜尋被擋，改用指定連結）
+
+1. **搜尋走不通**：搜尋頁、商品頁、API 用 curl/requests 全部回 403 Akamai，
+   和 momo 同一個防護。改用 `products.json` 的 `coupang_urls` 指定商品連結，
+   Playwright 開商品頁讀第一個 `$` 金額（商品頁第一個 $ 金額就是售價，
+   搜尋引擎快取頁實測：全配版 $66,000，賣家大旺國際股份有限公司）。
+2. **已收錄的連結**：PARTY7000 全配版 3 個、N2-800 標配 1 個，共 4 個。
+   酷澎 Playwright 在 Actions 上能不能過 Akamai 尚未驗證，第一次跑請看
+   `platform_status` 是 `ok` 還是 `blocked`。若也被擋，替代方案是付費
+   第三方抓取服務（Apify / Bright Data 等）。
+3. **本機測試**：用搜尋結果的真實標題/價格測比對邏輯，全配版 66,000 元判違規，
+   無 variant 字樣的 59,000 元正確排除（不硬判），含史密斯藍芽音響的
+   87,000 元組合包正確排除。
+
 ## 已知限制，老實先說
 
-- **Playwright 能不能過 momo 的 Akamai，尚未驗證**：curl / requests / node
-  fetch 直接拿都是 HTTP 403；本機沙箱連 Playwright 的 Chromium 都會被
-  egress proxy 擋（`ERR_TUNNEL_CONNECTION_FAILED`，連 example.com 也一樣），
-  所以本機無法驗證。GitHub Actions 跑者是直接上網、沒有沙箱 proxy，
-  Playwright 是不用付費第三方服務的前提下最有機會成功的做法，但要以上傳後
-  第一次 Actions 執行結果為準——看 `platform_status` 是 `ok` 還是 `blocked`。
-  若 Actions 也被擋，替代方案：改抓官方商品頁清單、或用搜尋頁公開資料、
-  或接 Apify / Bright Data 等付費第三方服務。
-- **蝦皮、PChome、Yahoo、露天尚未實作**：`scraper.py` 只抓 momo，其他平台
-  只有搜尋連結模板與註解。蝦皮最難抓，對未登入訪客不顯示關鍵字搜尋結果。
-- **momo 有防爬蟲**：抓太頻繁會被擋，每天只跑 3 次、每次搜尋間隨機延遲
-  3-8 秒，不要改成每 10 分鐘。
+- **momo 仍被擋**：GitHub Actions Run #2（2026-12-10 23:22）證實，
+  Playwright 在 Actions 上也被 Akamai 擋 403，`platform_status=momo:blocked`、
+  錯誤 20 筆。本機沙箱連 Playwright 的 Chromium 都會被 egress proxy 擋
+  （`ERR_TUNNEL_CONNECTION_FAILED`，連 example.com 也一樣），所以本機
+  無法驗證任何 Playwright 路徑。
+- **Yahoo 是目前唯一本機驗證過、且不需要瀏覽器就能抓的平台**，但版名對照
+  是推測的，違規請人工確認；JSON-LD 只含前 9-20 筆搜尋結果。
+- **蝦皮、酷澎只抓指定連結**：新賣家不會自動被發現，要人工加連結；
+  Playwright 在 Actions 上能否通過兩站的防護尚未驗證。
+- **PChome、露天尚未實作**。
+- **抓太頻繁會被擋**：每天只跑 3 次、每次請求間隨機延遲，不要改成每 10 分鐘。
 - **官方價等於範例門檻**：`min_price` 是取自 momo 促銷價設的，所以官方品
   本身永遠不會違規；真正的違規要等第三方賣家或官方降價才會出現。請改成
   你真正的最低價再正式用。
@@ -124,8 +184,9 @@ variant 正確排除（包含一個 68,352 元的 JBL 組合包，若只比型�
 
 ## 下一步可以再做的
 
-- 上傳後跑一次 Actions，看 `platform_status` 是 `ok` 還是 `blocked`
-- 把蝦皮、PChome 接上（蝦皮需指定賣場連結或官方 API）
+- 上傳後跑一次 Actions，看各平台 `platform_status` 是 `ok` 還是 `blocked`
+  （Yahoo 預期是 ok；momo 已知是 blocked；蝦皮/酷澎待驗證）
+- 把 PChome、露天接上；幫蝦皮/酷澎還沒收錄的產品補指定連結
 - 違規加上截圖存證
 - 儀表板加上「已處理 / 忽略」按鈕
 - 同一個賣家多次違規，LINE 合併成一則，不要一筆一則
