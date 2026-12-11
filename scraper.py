@@ -28,6 +28,11 @@
 是不同商品；組合包與賣家自創版名一律排除，改列進輸出 JSON 的 skipped，
 方便人工複核，不會誤報也不會默默丟掉。
 
+下單再折規則（陳秋 2026-12-11 決定）：momo「下單再折」算違規，
+比價用折後實付價（例：58,000 x 91折 = 52,780，低於標配最低 55,000 即違規）。
+官方商品本身是最低價基準，平台給它的下單再折不計，避免每個官方品
+都因平台折扣被誤判；非官方賣家才用折後價比。
+
 遵守各站 robots 與使用條款：每天只跑 3 次（Actions cron），每次請求間
 隨機延遲，不要高頻轟炸。被擋時不重試硬闖，改寫 platform_status=blocked。
 
@@ -249,6 +254,40 @@ def parse_price(card_text: str):
     return int(m.group(1).replace(",", "")) if m else None
 
 
+def parse_post_order_discount(card_text: str):
+    """從卡片文字抓「下單再折」折扣率，回傳 0.9 / 0.91 這類小數，沒找到回 None。
+
+    規則（陳秋 2026-12-11 決定）：下單再折算違規，比價用折後實付價。
+    只認「下單再折」附近的折扣，例如「滿1件享91折（下單再折）」-> 0.91、
+    「滿1件享9折」-> 0.9。單獨出現的「9折」若無「下單再折」字樣不認，
+    避免把「限時折後價」等已折價誤算兩次。
+    """
+    if not card_text or "下單再折" not in card_text:
+        return None
+    # 找「享91折」「享9折」這類寫法
+    m = re.search(r"享\s*(\d{1,2}(?:\.\d+)?)\s*折", card_text)
+    if not m:
+        m = re.search(r"(\d{1,2}(?:\.\d+)?)\s*折", card_text)
+    if not m:
+        return None
+    v = float(m.group(1))
+    if v < 1 or v >= 100:
+        return None
+    rate = v / 10 if v < 10 else v / 100
+    return rate if 0.5 <= rate < 1 else None
+
+
+def effective_price(list_price: int, card_text: str):
+    """回傳 (比價用價格, 折扣率, 折後價說明)。無下單再折時比價用價格就是原價。"""
+    rate = parse_post_order_discount(card_text or "")
+    if rate is None:
+        return list_price, None, ""
+    discounted = int(round(list_price * rate))
+    # 9折顯示「9折」，91折顯示「91折」
+    label = f"{rate * 10:g}" if float(rate * 10).is_integer() else f"{rate * 100:g}"
+    return discounted, rate, f"下單再折{label}折，折後 ${discounted:,}"
+
+
 def check_one(product, platform, price, seller, url, note=""):
     min_price = product["min_price"]
     row = {
@@ -428,9 +467,14 @@ def search_momo_playwright(page, keyword):
         price = parse_price(item.get("card_text") or "")
         if not title or price is None:
             continue
+        # 下單再折算違規：比價用折後價，list_price 保留原促銷價備查
+        eff_price, rate, disc_note = effective_price(price, item.get("card_text") or "")
         listings.append({
             "title": title.split("\n")[0][:120],
-            "price": price,
+            "price": eff_price,
+            "list_price": price,
+            "discount_rate": rate,
+            "discount_note": disc_note,
             "url": f"https://www.momoshop.com.tw/product/{item['code']}",
         })
     status = "ok" if listings else "empty"
@@ -601,9 +645,20 @@ def run_momo_playwright(page, products):
                                 "url": item["url"], "reason": reason})
                 continue
             matched_any = True
-            row = check_one(product, MOMO_PLATFORM, item["price"], MOMO_PLATFORM, item["url"])
+            # 官方商品本身是最低價基準，平台給它的下單再折不算賣家違規，
+            # 否則每個官方品都會因平台折扣被誤判；非官方賣家才用折後價比。
+            is_official = item["url"] == product.get("official_url")
+            price = item.get("list_price", item["price"]) if is_official else item["price"]
+            note = "" if is_official else item.get("discount_note", "")
+            if is_official and item.get("discount_rate"):
+                note = f"官方品不計下單再折（原折後 ${item['price']:,}）"
+            row = check_one(product, MOMO_PLATFORM, price, MOMO_PLATFORM, item["url"], note=note)
+            if item.get("list_price") is not None:
+                row["list_price"] = item["list_price"]
+            if item.get("discount_rate"):
+                row["discount_rate"] = item["discount_rate"]
             (violations if row["status"] == "violation" else checked_ok).append(row)
-            print(f"  {'違規' if row['status'] == 'violation' else '正常'}：{item['title'][:40]} ${item['price']:,}")
+            print(f"  {'違規' if row['status'] == 'violation' else '正常'}：{item['title'][:40]} ${price:,}{' ' + note if note else ''}")
         if listings and not matched_any:
             print("  （搜尋結果皆非同 variant，已列入 skipped）")
         time.sleep(random.uniform(3, 8))
