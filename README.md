@@ -1,13 +1,13 @@
-# 音圓亂價監控 — momo / Yahoo / 蝦皮 / 酷澎抓取版
+# 音圓亂價監控 — momo / Yahoo / 蝦皮 / 酷澎 / PChome / 露天抓取版
 
-針對音圓產品，去 momo、Yahoo、蝦皮、酷澎搜尋，低於最低可賣價就判定違規，自動推 LINE 給你，並附上商品連結。網頁儀表板用 GitHub Pages 呈現。
+針對音圓產品，去 momo、Yahoo、蝦皮、酷澎、PChome、露天搜尋，低於最低可賣價就判定違規，自動推 LINE 給你，並附上商品連結。網頁儀表板用 GitHub Pages 呈現。
 
-> 提醒：`products.json` 裡的 `min_price` 是範例門檻（取自 momo 促銷價），`data/violations.json` 前 3 筆是模擬違規，用來展示 LINE 訊息長相。正式用之前，請先改成你真正的最低價。PChome、露天尚未實作，`scraper.py` 不會去抓，不要誤認已監控。
+> 提醒：`products.json` 裡的 `min_price` 是範例門檻（取自 momo 促銷價），`data/violations.json` 前 3 筆是模擬違規，用來展示 LINE 訊息長相。正式用之前，請先改成你真正的最低價。
 
 ## 架構
 
 ```
-GitHub Actions（每天 09:00 / 15:00 / 21:00 台灣時間）
+GitHub Actions（每天 09:00 / 14:00 台灣時間）
 → scraper.py 檢查各平台
 → 寫出 data/violations.json
 → line_push.py 只有「新違規」才推 LINE
@@ -24,7 +24,7 @@ GitHub Pages（index.html）
 | 檔案 | 用途 |
 |---|---|
 | `products.json` | 產品清單：型號、 variant、官方價、最低價、關鍵字 |
-| `scraper.py` | momo（Playwright 搜尋）、Yahoo（requests + JSON-LD 搜尋）、蝦皮/酷澎（指定商品連結 + Playwright）、variant 比對、比價、寫 violations.json |
+| `scraper.py` | momo（Playwright 搜尋）、Yahoo（requests + JSON-LD 搜尋）、蝦皮/酷澎（指定商品連結 + Playwright）、PChome（requests + 搜尋 API）、露天（requests + rtapi 兩段式）、variant 比對、比價、寫 violations.json |
 | `line_push.py` | LINE Messaging API 推播，只推新違規，避免重複洗版 |
 | `.github/workflows/monitor.yml` | 排程設定 |
 | `data/violations.json` | 每次檢查的結果，儀表板就是讀這個 |
@@ -161,6 +161,77 @@ python scraper.py --platforms yahoo --products PARTY7000-full,N2-800-full --out 
    無 variant 字樣的 59,000 元正確排除（不硬判），含史密斯藍芽音響的
    87,000 元組合包正確排除。
 
+## PChome 抓取方式（2026-12-11 實測，真的抓得到，不用瀏覽器）
+
+1. **搜尋 API**：`requests` 直接打
+   `https://ecshweb.pchome.com.tw/search/v3.3/all/results?q=...&page=1&sort=sale/dc`
+   就回 HTTP 200 JSON，`prods[]` 每筆含 `Id` / `name` / `price` / `originPrice` /
+   `isPChome`。商品頁是 `https://24h.pchome.com.tw/prod/<Id>`。
+   注意：`ecshweb.../search/v3.3/?q=...` 直接開會 301 轉到 24h 搜尋頁，
+   一定要打 `/all/results` 這個端點。只抓前 2 頁（每頁 20 筆）。
+2. **賣家欄位**：搜尋 API 的 `author` 欄位都是空的，賣家名拿不到，
+   `seller` 統一寫「PChome 24h」，這是平台限制。
+3. **版名對照是推測的**：PChome 標題幾乎不寫「大全配/標配」，寫「豪華全配/
+   標準全配/超值全配」或什麼都不寫。程式假設豪華全配 ≈ 大全配、
+   標準全配 ≈ 標配；「超值全配」和只有「全配」二字的無法確定對應哪個
+   variant，一律 skipped 人工判斷。單機版標題常完全不寫 variant，
+   程式用「無 variant 字樣且無觸控」推定為單機版，違規記錄會加 `note`
+   提醒人工確認。**PChome 抓到的違規，第一次請務必點連結人工確認版名
+   對不對，再去處理。**
+4. **實測結果（2026-12-11 當天真實 PChome 資料，10 項產品全測，
+   只跑 PChome）**：違規 0 筆，正常 6 筆。PARTY7000、N2-800 兩款的
+   大全配/標配在 PChome 全部無法判定（標題不寫 variant、又多是組合包），
+   記為錯誤而非違規；P-268 在 PChome 搜尋 API 前 40 筆沒有一筆是 P-268，
+   搜尋不到，也記為錯誤。STAR-55 單機 50,900、含觸控 58,890；
+   N2-350 單機 47,500；STAR-15 單機 39,900、含觸控 44,900，皆等於範例門檻。
+5. **本機測試**：用當天真實 PChome 資料做的 fixture，
+   ```bash
+   python scraper.py --test-fixture /tmp/pr_fixture.json --platforms pchome,ruten --out /tmp/out_pr.json
+   ```
+   PChome 部分：違規 0 筆，正常 6 筆，組合包／別的 variant 正確排除
+   （包含 N2-350 的「+ NaGaSaKi 擴音組合」與「MIDI+KTV」功能分隔的區分）。
+
+## 露天抓取方式（2026-12-11 實測，真的抓得到，不用瀏覽器）
+
+1. **搜尋頁走不通，改打 rtapi**：`find.ruten.com.tw` 搜尋頁是 JS 頁，
+   `requests` 抓不到（連線直接斷掉）。改用兩段式 API，都是 HTTP 200 JSON：
+   (1) `GET https://rtapi.ruten.com.tw/api/search/v3/index.php/core/prod?q=...&type=direct&sort=prc/ac&limit=30`
+   先拿商品 Id 清單（只有 Id，無名無價）；(2) `GET https://rtapi.ruten.com.tw/api/prod/v2/index.php/prod?id=<Id1,Id2,...>`
+   一次帶多個 Id，拿 `ProdName` / `PriceRange` / `SellerId`。
+   搜尋用價格升冪（`prc/ac`）：低價品先出現，較容易抓到違規；
+   用預設排名（`rnk/dc`）的話，前 20 筆常被高價組合包佔滿，單機版根本排不進來。
+2. **賣家名**：`GET https://rtapi.ruten.com.tw/api/seller/v2/index.php/seller?id=<SellerId1,SellerId2,...>`
+   一次帶多個 SellerId，拿 `StoreName`（沒有再用 `UserNick`）。
+   只對比對通過的商品才查賣家名，避免每筆都多一次請求。
+3. **價格區間**：`PriceRange` 有兩個不同值（例如 `[55000, 62000]`）代表
+   多規格賣場，無法對應單一 variant，改列 skipped，不硬判。
+4. **很多是 PChome 的跨站上架**：露天賣家 `2979196`（店名「PC24h購物 露天旗艦店」）
+   就是 PChome 24h 在露天的店，商品與 PChome 高度重複是正常的，
+   兩站分開比價、分別推播，不要誤以為是兩個不同賣家。
+5. **版名對照與 PChome 相同**（豪華全配 ≈ 大全配、標準全配 ≈ 標配，
+   超值全配／只有「全配」二字的一律 skipped，單機版用無 variant 字樣推定，
+   違規加 `note` 提醒人工確認）。另外露天賣家常寫「N2-150…另有N2-350」
+   這種一個賣場賣多款的標題，程式只認標題裡第一個出現的型號，
+   後面提到的型號不拿來比價（實測曾把 N2-150 的 37,000 誤判成 N2-350
+   違規，已修掉）。
+6. **實測結果（2026-12-11 當天真實露天資料，10 項產品全測，只跑露天）**：
+   違規 5 筆，正常 18 筆（與 PChome 合併跑時露天部分為違規 5、正常 18；
+   兩站合併：違規 5、正常 24、排除 400、錯誤 5，`platform_status` 兩站皆 `ok`）。
+   5 筆違規全部是露天，全部帶「標題無 variant 字樣，依無觸控推定為單機版」
+   的 `note`，**請先點連結人工確認再處理**：
+   STAR-55 單機 49,900（仕洋音響，低於範例門檻 50,900）；
+   N2-350 單機 44,500 x3（chiung2006、麇囷音響、roots123）、46,900（樂府音響），
+   皆低於範例門檻 47,500。PARTY7000、N2-800 兩款在露天也全部無法判定
+   （標題不寫 variant 或皆為組合包），STAR-15 單機在露天有 39,900 正常品。
+
+### 只跑 PChome / 露天（本機可直接驗證，不用瀏覽器）
+```bash
+python scraper.py --platforms pchome,ruten --out /tmp/out_pr_live.json
+```
+2026-12-11 實測：兩站 `platform_status` 皆為 `ok`，違規 5 筆、正常 24 筆、
+排除 400 筆、錯誤 5 筆（5 筆錯誤全是 PChome：PARTY7000 大全配/標配、
+N2-800 大全配/標配、P-268 搜尋無符合 variant 的商品）。
+
 ## 已知限制，老實先說
 
 - **momo 仍被擋**：GitHub Actions Run #2（2026-12-10 23:22）證實，
@@ -168,11 +239,19 @@ python scraper.py --platforms yahoo --products PARTY7000-full,N2-800-full --out 
   錯誤 20 筆。本機沙箱連 Playwright 的 Chromium 都會被 egress proxy 擋
   （`ERR_TUNNEL_CONNECTION_FAILED`，連 example.com 也一樣），所以本機
   無法驗證任何 Playwright 路徑。
-- **Yahoo 是目前唯一本機驗證過、且不需要瀏覽器就能抓的平台**，但版名對照
-  是推測的，違規請人工確認；JSON-LD 只含前 9-20 筆搜尋結果。
+- **Yahoo、PChome、露天是目前本機驗證過、且不需要瀏覽器就能抓的平台**，
+  但三站的版名對照都是推測的，違規請人工確認；Yahoo 的 JSON-LD 只含
+  前 9-20 筆搜尋結果，PChome 只抓前 2 頁，露天只抓價格最低的前 30 筆。
 - **蝦皮、酷澎只抓指定連結**：新賣家不會自動被發現，要人工加連結；
   Playwright 在 Actions 上能否通過兩站的防護尚未驗證。
-- **PChome、露天尚未實作**。
+- **PChome / 露天對 PARTY7000、N2-800 幾乎抓不到可判定的商品**：
+  兩站標題常不寫大全配/標配，PChome 前 40 筆裡 PARTY7000、N2-800 全部
+  無法判定，P-268 在 PChome 搜尋 API 根本搜尋不到（前 40 筆沒有一筆是
+  P-268）。這兩款要監控的話，目前只能靠 Yahoo / 蝦皮指定連結，
+  或等用戶確認版名對照（例如 PChome 的「語音操作點播+連網APP點播」
+  62,000 是不是就是標配）。
+- **露天很多是 PChome 的跨站上架**：同一商品會在兩站各推一次（若兩站
+  都違規），LINE 會收到兩則，這是預期行為，不是重複 bug。
 - **抓太頻繁會被擋**：每天只跑 3 次、每次請求間隨機延遲，不要改成每 10 分鐘。
 - **官方價等於範例門檻**：`min_price` 是取自 momo 促銷價設的，所以官方品
   本身永遠不會違規；真正的違規要等第三方賣家或官方降價才會出現。請改成
@@ -186,7 +265,8 @@ python scraper.py --platforms yahoo --products PARTY7000-full,N2-800-full --out 
 
 - 上傳後跑一次 Actions，看各平台 `platform_status` 是 `ok` 還是 `blocked`
   （Yahoo 預期是 ok；momo 已知是 blocked；蝦皮/酷澎待驗證）
-- 把 PChome、露天接上；幫蝦皮/酷澎還沒收錄的產品補指定連結
+- 幫蝦皮/酷澎還沒收錄的產品補指定連結；幫 PChome 的 PARTY7000、N2-800、
+  P-268 補指定商品連結（搜尋 API 抓不到這三款可判定的商品）
 - 違規加上截圖存證
 - 儀表板加上「已處理 / 忽略」按鈕
 - 同一個賣家多次違規，LINE 合併成一則，不要一筆一則
