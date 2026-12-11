@@ -1,5 +1,5 @@
 """
-音圓亂價監控 - momo / Yahoo / 蝦皮 / 酷澎抓取版
+音圓亂價監控 - momo / Yahoo / 蝦皮 / 酷澎 / PChome / 露天抓取版
 讀 products.json -> 各平台搜尋/抓取 -> 比對 min_price
 -> 寫出 data/violations.json（格式與 line_push.py 相容）
 
@@ -23,6 +23,16 @@
    Playwright 開商品頁讀第一個 $ 金額取價（商品頁第一個 $ 金額就是售價）。
    Playwright 在 Actions 上能不能過 Akamai 尚未驗證，第一次跑請看
    platform_status 是 ok 還是 blocked。
+5. PChome：requests 直接抓搜尋 API 就通（HTTP 200），見 search_pchome_requests。
+   搜尋 API 回 JSON，每筆含 name / price / Id，商品頁 https://24h.pchome.com.tw/prod/<Id>。
+   搜尋 API 不給賣家名，seller 統一寫「PChome 24h」。PChome 標題常不寫
+   大全配/標配，無法區分的標題一律 skipped（見 variant_match_pr）。
+6. 露天：requests 抓 rtapi 搜尋 API 先拿商品 Id（只有 Id，無名無價），
+   再用 prod API 一次帶多個 Id 拿 ProdName / PriceRange / SellerId，
+   賣家名用 seller API 一次帶多個 SellerId 查 StoreName/UserNick。
+   搜尋用價格升冪（prc/ac），低價品先出現，較容易抓到違規。
+   露天很多是 PChome 24h 的跨站上架（SellerId 2979196），與 PChome
+   重複是正常的，兩站分開比價、分別推播。
 
 只比 variant，不只比型號。同一型號的大全配 / 標配 / 單機 / 含觸控
 是不同商品；組合包與賣家自創版名一律排除，改列進輸出 JSON 的 skipped，
@@ -39,6 +49,7 @@
 本機測試（不用真的連各站，只測比對邏輯）：
   python scraper.py --test-fixture /tmp/yahoo_fixture.json --platforms yahoo --out /tmp/out.json
   python scraper.py --test-fixture /tmp/tracked_fixture.json --platforms shopee,coupang --out /tmp/out2.json
+  python scraper.py --test-fixture /tmp/pr_fixture.json --platforms pchome,ruten --out /tmp/out_pr.json
 fixture 格式：{"yahoo": {product_id: [listings]}, "shopee": {...}, ...}，
 listing: {"title": ..., "price": 69000, "url": "...", "seller": "..."}。
 
@@ -66,6 +77,8 @@ MOMO_PLATFORM = "momo購物網"
 YAHOO_PLATFORM = "Yahoo購物"
 SHOPEE_PLATFORM = "蝦皮購物"
 COUPANG_PLATFORM = "酷澎"
+PCHOME_PLATFORM = "PChome 24h"
+RUTEN_PLATFORM = "露天拍賣"
 
 SEARCH_URLS = {
     # momo：已實作（Playwright）。搜尋頁 + 官方商品頁都可能被 Akamai 擋。
@@ -76,10 +89,15 @@ SEARCH_URLS = {
     "shopee": "https://shopee.tw/search?keyword={kw}",   # 搜尋未實作：API 403、搜尋頁空殼
     # 酷澎：搜尋/API 被 Akamai 擋，改用指定商品連結（見 products.json coupang_urls）。
     "coupang": "https://www.tw.coupang.com/search?q={kw}",  # 搜尋未實作：403
-    # 以下平台尚未實作，留模板與註解，scraper 不會去抓，不要誤認已監控：
-    "pchome": "https://ecshweb.pchome.com.tw/search/v3.3/?q={kw}",  # 未實作
-    "ruten": "https://find.ruten.com.tw/search?q={kw}",              # 未實作
+    # PChome：已實作（requests + 搜尋 API）。注意搜尋網址 ecshweb.../search/v3.3/
+    # 直接開會 301 轉到 24h 搜尋頁；要打的是 /search/v3.3/all/results?q=...&page=1&sort=sale/dc。
+    "pchome": "https://ecshweb.pchome.com.tw/search/v3.3/all/results?q={kw}&page=1&sort=sale/dc",
+    # 露天：已實作（requests + rtapi 兩段式）。搜尋頁 find.ruten.com.tw 是 JS 頁，
+    # requests 抓不到；要打 rtapi 搜尋 API 先拿 Id，再用 prod API 拿名稱/價格。
+    "ruten": "https://rtapi.ruten.com.tw/api/search/v3/index.php/core/prod?q={kw}&type=direct&sort=prc/ac&limit=30",
 }
+RUTEN_PROD_API = "https://rtapi.ruten.com.tw/api/prod/v2/index.php/prod"
+RUTEN_SELLER_API = "https://rtapi.ruten.com.tw/api/seller/v2/index.php/seller"
 
 # ---- variant 比對規則（momo 用）：每項產品 (require 至少含一個, forbid 一個都不能含) ----
 VARIANT_RULES = {
@@ -239,6 +257,109 @@ def variant_match_tracked(title: str, product) -> tuple[bool, str]:
     if require and not any(_norm(kw) in t for kw in require):
         return False, f"未含 variant 關鍵字（需含任一：{' / '.join(require)}）"
     return True, "符合"
+
+
+# ---- PChome / 露天 variant 規則（2026-12-11 實測）----
+# 兩站標題常不寫「大全配/標配」，寫「豪華全配/標準全配/超值全配」或什麼都不寫。
+# 對照假設（同 Yahoo，需人工確認）：豪華全配 ≈ 大全配、標準全配 ≈ 標配。
+# 「超值全配」無法確定對應哪個 variant，一律 skipped；只有「全配」二字、
+# 沒寫是哪種全配的，也一律 skipped，不硬判。
+# 單機版標題常完全不寫 variant（例如「S-2001 STAR-55 4TB 智慧電腦伴唱機」），
+# 只要標題不含任何 variant 字樣且不含觸控，就推定為單機版，並加註提醒人工確認。
+# PChome/露天標題常同時寫兩個型號（例如「PARTY-7000*N2-800*標配」），
+# 無法確定是哪一款的，一律 skipped。
+PR_RULES = {
+    "PARTY7000-full": (["大全配", "豪華全配"], ["標配", "標準全配", "單機"]),
+    "PARTY7000-std": (["標配", "標準全配"], ["大全配", "豪華全配", "單機"]),
+    "N2-800-full": (["大全配", "豪華全配"], ["標配", "標準全配", "單機"]),
+    "N2-800-std": (["標配", "標準全配"], ["大全配", "豪華全配", "單機"]),
+    "S2001-STAR55-single": (["單機"], ["觸控"]),
+    "S2001-STAR55-touch": (["觸控"], ["單機"]),
+    "N2-350-single": (["單機"], ["觸控"]),
+    "S2001-P268": (["2TB", "迷你"], ["觸控", "4TB"]),
+    "STAR15": ([], ["觸控"]),
+    "S2001-STAR15-touch": (["觸控"], ["單機"]),
+}
+PR_BARE_OK = {"S2001-STAR55-single", "N2-350-single"}  # 標題無 variant 字樣可推定為單機版
+PR_BUNDLE_KEYWORDS = BUNDLE_KEYWORDS + [
+    "超值全配", "狂歡派對組", "歡唱劇院", "超值組合", "原廠配件", "擴大機",
+]
+PR_VARIANT_WORDS = ["全配", "大全配", "標配", "標準全配", "豪華全配", "超值全配", "單機", "觸控"]
+# 「+」後面接這些字才是加購組合包（品牌/喇叭/擴大機/麥克風/配件）
+PR_PLUS_BUNDLE_WORDS = [
+    "喇叭", "擴大機", "麥克風", "音響", "腳架", "背袋", "遙控器", "電池",
+    "JBL", "MIPRO", "YAKO", "BMB", "J-SONG", "JSONG", "史密斯", "SMITH",
+    "NAGASAKI", "ROCKIT", "JCT", "BIBLE", "EAGLE", "MUSICKING", "美華",
+    "TDF", "KARMEN", "BIK", "SUGAR", "CERWIN", "OKAUDIO", "PIANOR",
+    "TENSONIC", "IZZARD", "ENSING", "MACHI", "PARTYBOX", "KONEKO", "SUB-",
+]
+PR_NOTE = "PChome/露天版名為推測對照（豪華全配≈大全配、標準全配≈標配），請點連結人工確認"
+
+
+def _model_core(product) -> str:
+    """型號核心字（不含 S-2001 前綴與連字號），供 PChome/露天比對用。
+
+    例如 model "S2001 STAR-55" -> "STAR55"、"S-2001 P-268" -> "P268"，
+    因為兩站標題常寫「音圓 STAR-55 (S-2001)」這種順序顛倒的寫法，
+    直接用 _norm(model) 會比對不到。
+    """
+    return _norm(product["model"]).replace("S2001", "")
+
+
+def _pr_search_keyword(product) -> str:
+    """PChome/露天共用的搜尋關鍵字：用型號查，不用 variant 關鍵字。
+
+    products.json 的 keywords[0] 有些含「標配」「觸控」（例如「音圓 PARTY7000 標配」），
+    PChome 搜尋 API 遇到這種關鍵字會回 17 萬筆的模糊結果，露天則只回 1 筆，
+    兩邊都不對；改用「音圓 <型號>」查，full/std/touch 共用同一批搜尋結果，
+    再由 variant_match_pr 分開比對。
+    """
+    kw0 = (product.get("keywords") or [product["model"]])[0]
+    if "標配" in kw0 or "觸控" in kw0:
+        return f"音圓 {product['model']}"
+    return kw0
+
+
+def variant_match_pr(title: str, product) -> tuple[bool, str, str]:
+    """PChome/露天用。回傳 (是否符合, 原因, 備註)。"""
+    t = _norm(title)
+    core = _model_core(product)
+    if core not in t:
+        return False, "型號不符", ""
+    # 標題裡第一個出現的型號必須是本款。賣家常寫「N2-150…另有N2-350~N2-550」、
+    # 「PARTY-7000*N2-800*標配」這種一個賣場賣多款的標題，價格是第一款的，
+    # 後面提到的型號不能拿來比價，否則會把 N2-150 的 37,000 誤判成 N2-350 違規。
+    first = re.search(r"(PARTY7000|N2\d{3}|STAR\d{2}|P268)", t)
+    if first and first.group(1) != core:
+        return False, f"標題主型號是別款（{first.group(1)}），本款僅在後面提及", ""
+    for kw in PR_BUNDLE_KEYWORDS:
+        if _norm(kw) in t:
+            if _norm(kw) == _norm("超值全配"):
+                return False, "版名無法確定對應 variant（超值全配），需人工判斷", ""
+            return False, f"組合包/配件（含「{kw}」）", ""
+    if "+" in title:
+        # 「+」本身不一定是組合包：「MIDI+KTV原聲原影」只是功能分隔，
+        # 「+21.5吋觸控螢幕」是觸控版自己的螢幕。只有「+」後面接喇叭/
+        # 擴大機/麥克風/品牌加購品（例如「+ NaGaSaKi BB-1」）才是組合包。
+        after_plus = _norm(title.split("+", 1)[1])
+        if "觸控" not in after_plus and any(
+                _norm(w) in after_plus for w in PR_PLUS_BUNDLE_WORDS):
+            return False, "組合包（「+」後面接喇叭/擴大機/品牌加購品）", ""
+    require, forbid = PR_RULES.get(product["id"], ([], []))
+    for kw in forbid:
+        if _norm(kw) in t:
+            return False, f"屬於別的 variant（含「{kw}」）", ""
+    if require and any(_norm(kw) in t for kw in require):
+        return True, "符合（PChome/露天版名對照）", PR_NOTE
+    if require:
+        # 單機類產品：標題完全無 variant 字樣且無觸控時推定為單機版
+        if product["id"] in PR_BARE_OK and not any(_norm(w) in t for w in PR_VARIANT_WORDS):
+            return True, "符合（標題無 variant 字樣，推定為單機版）", "標題無 variant 字樣，依無觸控推定為單機版，請點連結人工確認"
+        return False, f"未含 variant 關鍵字（需含任一：{' / '.join(require)}）", ""
+    # require 為空（STAR15 無觸控版）：標題含「全配」卻無法對應 variant 時不硬判
+    if _norm("全配") in t:
+        return False, "版名無法確定（標題含全配類字樣但無法對應 variant）", ""
+    return True, "符合（標題無 variant 字樣，推定為無觸控版）", "標題無 variant 字樣，依無觸控推定為無觸控版，請點連結人工確認"
 
 
 def parse_price(card_text: str):
@@ -414,6 +535,245 @@ def run_yahoo(products):
                            "stage": "no_match",
                            "error": "搜尋結果無符合 variant 的商品（Yahoo 可能無上架此型號）"})
             print("  （Yahoo 搜尋結果皆非同 variant 或皆為組合包，已列入 skipped）")
+    return _dedupe_lowest(violations), _dedupe_lowest(checked_ok), skipped, errors, overall
+
+
+# ---------------- PChome：requests + 搜尋 API（不用瀏覽器） ----------------
+def search_pchome_requests(keyword):
+    """回傳 (listings, status, error)。listings: [{title, price, url, seller}]。
+
+    2026-12-11 實測：GET /search/v3.3/all/results?q=...&page=1&sort=sale/dc
+    直接回 HTTP 200 JSON，totalRows / totalPage / prods[]，每筆含 Id / name /
+    price / originPrice / isPChome；author 欄位都是空的，賣家名拿不到，
+    seller 統一寫「PChome 24h」。只抓前 2 頁（每頁 20 筆），避免把
+    搜尋 API 當全站爬。注意：搜尋 API 會回模糊結果（例如查 P-268 前 40 筆
+    沒有一筆是 P-268），抓不到的產品由呼叫端記 no_match 錯誤，不要假裝沒貨。
+    """
+    import requests
+
+    headers = {
+        "User-Agent": ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+                       "(KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"),
+        "Accept-Language": "zh-TW,zh;q=0.9",
+    }
+    listings = []
+    for page in (1, 2):
+        url = SEARCH_URLS["pchome"].format(kw=quote(keyword)).replace("page=1", f"page={page}")
+        try:
+            resp = requests.get(url, headers=headers, timeout=30)
+        except Exception as e:  # noqa: BLE001
+            return [], "blocked", f"PChome 請求失敗：{type(e).__name__}: {e}"[:300]
+        if resp.status_code >= 400:
+            return [], "blocked", f"PChome 搜尋 API HTTP {resp.status_code}"
+        try:
+            data = resp.json()
+        except Exception:  # noqa: BLE001
+            return [], "blocked", "PChome 搜尋 API 回傳非 JSON（可能版面改變或被擋）"
+        for prod in data.get("prods", []) or []:
+            try:
+                price = int(float(prod.get("price")))
+            except (TypeError, ValueError):
+                continue
+            listings.append({
+                "title": (prod.get("name") or "").strip(),
+                "price": price,
+                "url": f"https://24h.pchome.com.tw/prod/{prod.get('Id', '')}",
+                "seller": "PChome 24h" if prod.get("isPChome") else "PChome",
+            })
+        if page >= (data.get("totalPage") or 1):
+            break
+    listings = _dedupe_url([x for x in listings if x["title"] and x["price"] and x["url"]])
+    if not listings:
+        return [], "empty", "PChome 搜尋 API 無商品資料（可能版面改變或被擋）"
+    return listings, "ok", ""
+
+
+def run_pchome(products):
+    """用 requests 跑 PChome。回傳 (violations, checked_ok, skipped, errors, status)。"""
+    violations, checked_ok, skipped, errors = [], [], [], []
+    overall = "ok"
+    cache = {}  # 同一型號的 full/std/touch 共用同一批搜尋結果
+    for product in products:
+        keyword = _pr_search_keyword(product)
+        if keyword not in cache:
+            print(f"[{product['id']}] PChome 搜尋：{keyword}")
+            cache[keyword] = search_pchome_requests(keyword)
+            time.sleep(random.uniform(2, 4))
+        listings, status, err = cache[keyword]
+        if status != "ok":
+            overall = "blocked" if status == "blocked" else ("partial" if overall == "ok" else overall)
+            errors.append({"product_id": product["id"], "platform": "pchome",
+                           "stage": "search", "error": err})
+            print(f"  ! PChome：{err}")
+            continue
+        matched_any = False
+        for item in listings:
+            ok, reason, note = variant_match_pr(item["title"], product)
+            if not ok:
+                skipped.append({"product_id": product["id"], "platform": "pchome",
+                                "title": item["title"], "price": item["price"],
+                                "url": item["url"], "reason": reason})
+                continue
+            matched_any = True
+            row = check_one(product, PCHOME_PLATFORM, item["price"], item["seller"],
+                            item["url"], note=note)
+            (violations if row["status"] == "violation" else checked_ok).append(row)
+            print(f"  {'違規' if row['status'] == 'violation' else '正常'}："
+                  f"{item['title'][:40]} ${item['price']:,}")
+        if not matched_any:
+            errors.append({"product_id": product["id"], "platform": "pchome",
+                           "stage": "no_match",
+                           "error": "搜尋結果無符合 variant 的商品（PChome 標題常不寫 variant，或搜尋 API 沒回該型號）"})
+            print("  （PChome 搜尋結果皆非同 variant 或皆為組合包，已列入 skipped）")
+    return _dedupe_lowest(violations), _dedupe_lowest(checked_ok), skipped, errors, overall
+
+
+# ---------------- 露天：requests + rtapi 兩段式（不用瀏覽器） ----------------
+def search_ruten_requests(keyword):
+    """回傳 (listings, status, error)。listings: [{title, price, url, seller_id, is_range}]。
+
+    2026-12-11 實測：搜尋頁 find.ruten.com.tw 是 JS 頁，requests 抓不到；
+    但 rtapi 搜尋 API 直接回 HTTP 200 JSON。兩段式：
+    1) GET /api/search/v3/index.php/core/prod?q=...&type=direct&sort=prc/ac&limit=30，
+       只回 Id 清單（無名無價）。用價格升冪，讓低價品先出現，較容易抓到違規；
+       用 rnk/dc 的話前 20 筆常被高價組合包佔滿，單機版根本排不進來。
+    2) GET /api/prod/v2/index.php/prod?id=<Id1,Id2,...>，一次帶多個 Id，
+       回 ProdName / PriceRange / SellerId / StockQty。PriceRange 有兩個不同值
+       代表多規格價格區間，無法對應單一 variant，標 is_range=True 交給呼叫端 skipped。
+    賣家名不在這裡查：只對比對通過的商品才用 seller API 查 StoreName，
+    見 _ruten_seller_names，避免每筆都多一次請求。
+    """
+    import requests
+
+    headers = {
+        "User-Agent": ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+                       "(KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"),
+        "Accept-Language": "zh-TW,zh;q=0.9",
+    }
+    try:
+        resp = requests.get(SEARCH_URLS["ruten"].format(kw=quote(keyword)),
+                            headers=headers, timeout=30)
+    except Exception as e:  # noqa: BLE001
+        return [], "blocked", f"露天搜尋請求失敗：{type(e).__name__}: {e}"[:300]
+    if resp.status_code >= 400:
+        return [], "blocked", f"露天搜尋 API HTTP {resp.status_code}"
+    try:
+        data = resp.json()
+    except Exception:  # noqa: BLE001
+        return [], "blocked", "露天搜尋 API 回傳非 JSON（可能版面改變或被擋）"
+    ids = [str(row.get("Id")) for row in data.get("Rows", []) or [] if row.get("Id")]
+    if not ids:
+        return [], "empty", "露天搜尋 API 無商品 Id（該型號可能無上架）"
+    try:
+        resp = requests.get(RUTEN_PROD_API, params={"id": ",".join(ids)},
+                            headers=headers, timeout=30)
+    except Exception as e:  # noqa: BLE001
+        return [], "blocked", f"露天商品 API 請求失敗：{type(e).__name__}: {e}"[:300]
+    if resp.status_code >= 400:
+        return [], "blocked", f"露天商品 API HTTP {resp.status_code}"
+    try:
+        details = resp.json()
+    except Exception:  # noqa: BLE001
+        return [], "blocked", "露天商品 API 回傳非 JSON（可能版面改變或被擋）"
+    listings = []
+    for item in details or []:
+        pr = item.get("PriceRange") or []
+        if not pr:
+            continue
+        try:
+            price = int(float(pr[0]))
+        except (TypeError, ValueError):
+            continue
+        listings.append({
+            "title": (item.get("ProdName") or "").strip(),
+            "price": price,
+            "url": f"https://www.ruten.com.tw/item/show?{item.get('ProdId', '')}",
+            "seller_id": str(item.get("SellerId") or ""),
+            "is_range": len(set(pr)) > 1,
+        })
+    listings = _dedupe_url([x for x in listings if x["title"] and x["price"] and x["url"]])
+    if not listings:
+        return [], "empty", "露天商品 API 無商品資料（可能版面改變或被擋）"
+    return listings, "ok", ""
+
+
+def _ruten_seller_names(seller_ids):
+    """一次查多個賣家名。回傳 {SellerId: 名稱}，查不到的就不在 dict 裡。
+
+    GET /api/seller/v2/index.php/seller?id=<Id1,Id2,...>，回 UserNick / StoreName，
+    優先用 StoreName，沒有再用 UserNick。
+    """
+    import requests
+
+    ids = sorted({str(x) for x in seller_ids if x})
+    if not ids:
+        return {}
+    headers = {
+        "User-Agent": ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+                       "(KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"),
+    }
+    try:
+        resp = requests.get(RUTEN_SELLER_API, params={"id": ",".join(ids)},
+                            headers=headers, timeout=30)
+        if resp.status_code >= 400:
+            return {}
+        out = {}
+        for s in resp.json() or []:
+            name = (s.get("StoreName") or s.get("UserNick") or "").strip()
+            if s.get("Id") and name:
+                out[str(s["Id"])] = name
+        return out
+    except Exception:  # noqa: BLE001 - 賣家名查不到不影響比價，呼叫端用預設值
+        return {}
+
+
+def run_ruten(products):
+    """用 requests 跑露天。回傳 (violations, checked_ok, skipped, errors, status)。"""
+    violations, checked_ok, skipped, errors = [], [], [], []
+    overall = "ok"
+    cache = {}
+    for product in products:
+        keyword = _pr_search_keyword(product)
+        if keyword not in cache:
+            print(f"[{product['id']}] 露天搜尋：{keyword}")
+            cache[keyword] = search_ruten_requests(keyword)
+            time.sleep(random.uniform(2, 4))
+        listings, status, err = cache[keyword]
+        if status != "ok":
+            overall = "blocked" if status == "blocked" else ("partial" if overall == "ok" else overall)
+            errors.append({"product_id": product["id"], "platform": "ruten",
+                           "stage": "search", "error": err})
+            print(f"  ! 露天：{err}")
+            continue
+        matched = []  # 先比對，賣家名等比對完再一次查
+        for item in listings:
+            if item.get("is_range"):
+                skipped.append({"product_id": product["id"], "platform": "ruten",
+                                "title": item["title"], "price": item["price"],
+                                "url": item["url"],
+                                "reason": "多規格價格區間，無法對應單一 variant"})
+                continue
+            ok, reason, note = variant_match_pr(item["title"], product)
+            if not ok:
+                skipped.append({"product_id": product["id"], "platform": "ruten",
+                                "title": item["title"], "price": item["price"],
+                                "url": item["url"], "reason": reason})
+                continue
+            matched.append((item, note))
+        if matched:
+            seller_names = _ruten_seller_names([it.get("seller_id") for it, _ in matched])
+            for item, note in matched:
+                seller = seller_names.get(item.get("seller_id") or "") or "露天賣家"
+                row = check_one(product, RUTEN_PLATFORM, item["price"], seller,
+                                item["url"], note=note)
+                (violations if row["status"] == "violation" else checked_ok).append(row)
+                print(f"  {'違規' if row['status'] == 'violation' else '正常'}："
+                      f"{item['title'][:40]} ${item['price']:,}（{seller}）")
+        else:
+            errors.append({"product_id": product["id"], "platform": "ruten",
+                           "stage": "no_match",
+                           "error": "搜尋結果無符合 variant 的商品（露天標題常不寫 variant，或該型號無上架）"})
+            print("  （露天搜尋結果皆非同 variant 或皆為組合包，已列入 skipped）")
     return _dedupe_lowest(violations), _dedupe_lowest(checked_ok), skipped, errors, overall
 
 
@@ -769,19 +1129,28 @@ def run_with_fixture(products, fixture, platform):
         "shopee": variant_match_tracked,
         "coupang": variant_match_tracked,
         "momo": variant_match,
+        "pchome": variant_match_pr,
+        "ruten": variant_match_pr,
     }
     platform_names = {"yahoo": YAHOO_PLATFORM, "shopee": SHOPEE_PLATFORM,
-                      "coupang": COUPANG_PLATFORM, "momo": MOMO_PLATFORM}
+                      "coupang": COUPANG_PLATFORM, "momo": MOMO_PLATFORM,
+                      "pchome": PCHOME_PLATFORM, "ruten": RUTEN_PLATFORM}
     matcher = matchers[platform]
     for product in products:
         listings = per_product.get(product["id"], []) or []
         matched_any = False
         for item in listings:
-            if platform == "yahoo":
+            if platform in ("yahoo", "pchome", "ruten"):
                 ok, reason, note = matcher(item.get("title", ""), product)
             else:
                 ok, reason = matcher(item.get("title", ""), product)
                 note = ""
+            if item.get("is_range"):
+                skipped.append({"product_id": product["id"], "platform": platform,
+                                "title": item.get("title", ""), "price": item.get("price"),
+                                "url": item.get("url", ""),
+                                "reason": "多規格價格區間，無法對應單一 variant"})
+                continue
             if not ok:
                 skipped.append({"product_id": product["id"], "platform": platform,
                                 "title": item.get("title", ""), "price": item.get("price"),
@@ -801,11 +1170,11 @@ def run_with_fixture(products, fixture, platform):
 
 
 def main():
-    ap = argparse.ArgumentParser(description="音圓亂價監控 - momo / Yahoo / 蝦皮 / 酷澎")
+    ap = argparse.ArgumentParser(description="音圓亂價監控 - momo / Yahoo / 蝦皮 / 酷澎 / PChome / 露天")
     ap.add_argument("--test-fixture", default="", help="本機測試用 fixture JSON，不連網")
     ap.add_argument("--products", default="", help="只跑指定 product_id（逗號分隔），本機測試用")
-    ap.add_argument("--platforms", default="momo,yahoo,shopee,coupang",
-                    help="要跑的平台（逗號分隔），預設 momo,yahoo,shopee,coupang")
+    ap.add_argument("--platforms", default="momo,yahoo,shopee,coupang,pchome,ruten",
+                    help="要跑的平台（逗號分隔），預設 momo,yahoo,shopee,coupang,pchome,ruten")
     ap.add_argument("--out", default="", help="輸出路徑，預設 data/violations.json")
     args = ap.parse_args()
 
@@ -815,7 +1184,7 @@ def main():
         products = [p for p in products if p["id"] in want]
     platforms = [x.strip() for x in args.platforms.split(",") if x.strip()]
     print("載入產品:", len(products), "項")
-    print("平台:", ", ".join(platforms), "（pchome / ruten 尚未實作）")
+    print("平台:", ", ".join(platforms))
 
     violations, checked_ok, skipped, errors = [], [], [], []
     platform_status = {}
@@ -828,11 +1197,19 @@ def main():
             violations += v; checked_ok += ok; skipped += sk; errors += er
             platform_status[platform] = st
     else:
-        # Yahoo 用 requests，不需要瀏覽器，先跑；失敗也不影響其他平台
+        # Yahoo / PChome / 露天用 requests，不需要瀏覽器，先跑；失敗也不影響其他平台
         if "yahoo" in platforms:
             v, ok, sk, er, st = run_yahoo(products)
             violations += v; checked_ok += ok; skipped += sk; errors += er
             platform_status["yahoo"] = st
+        if "pchome" in platforms:
+            v, ok, sk, er, st = run_pchome(products)
+            violations += v; checked_ok += ok; skipped += sk; errors += er
+            platform_status["pchome"] = st
+        if "ruten" in platforms:
+            v, ok, sk, er, st = run_ruten(products)
+            violations += v; checked_ok += ok; skipped += sk; errors += er
+            platform_status["ruten"] = st
         pw_platforms = [p for p in platforms if p in ("momo", "shopee", "coupang")]
         if pw_platforms:
             try:
@@ -858,7 +1235,7 @@ def main():
             "violations": len(violations),
             "platforms_checked": platforms,
             "platform_status": platform_status,
-            "note": "momo：Playwright；Yahoo：requests+JSON-LD；蝦皮/酷澎：指定商品連結+Playwright；pchome / ruten 尚未實作。",
+            "note": "momo：Playwright；Yahoo：requests+JSON-LD；蝦皮/酷澎：指定商品連結+Playwright；PChome：requests+搜尋 API；露天：requests+rtapi 兩段式。",
         },
         "violations": violations,
         "checked_ok": checked_ok,
