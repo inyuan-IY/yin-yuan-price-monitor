@@ -1,10 +1,10 @@
 name: 音圓亂價監控
 
-# 台灣時間 09:00 / 15:00 / 21:00 = UTC 01:00 / 07:00 / 13:00
+# 台灣時間 09:00 / 14:00 = UTC 01:00 / 06:00（陳秋 2026-12-11 改為每天兩次）
 # GitHub Actions cron 一律用 UTC，排程可能延遲幾分鐘是正常的
 on:
   schedule:
-    - cron: '0 1,7,13 * * *'
+    - cron: '0 1,6 * * *'
   workflow_dispatch:  # 手動按 Run workflow 也能立即檢查一次
 
 permissions:
