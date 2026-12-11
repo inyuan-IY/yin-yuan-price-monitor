@@ -1,23 +1,103 @@
 {
-  "generated_at": "2026-12-11T08:55:53+08:00",
+  "generated_at": "2026-12-11T10:48:06+08:00",
   "summary": {
     "total_checked": 10,
-    "violations": 0,
+    "violations": 5,
     "platforms_checked": [
       "momo",
       "yahoo",
       "shopee",
-      "coupang"
+      "coupang",
+      "pchome",
+      "ruten"
     ],
     "platform_status": {
       "yahoo": "ok",
+      "pchome": "ok",
+      "ruten": "ok",
       "momo": "blocked",
       "shopee": "ok",
       "coupang": "blocked"
     },
-    "note": "momo：Playwright；Yahoo：requests+JSON-LD；蝦皮/酷澎：指定商品連結+Playwright；pchome / ruten 尚未實作。"
+    "note": "momo：Playwright；Yahoo：requests+JSON-LD；蝦皮/酷澎：指定商品連結+Playwright；PChome：requests+搜尋 API；露天：requests+rtapi 兩段式。"
   },
-  "violations": [],
+  "violations": [
+    {
+      "product_id": "S2001-STAR55-single",
+      "product_name": "S2001 STAR-55 鏡面美型錄音錄影卡拉OK點歌伴唱機 單機",
+      "platform": "露天拍賣",
+      "seller": "仕洋音響",
+      "price": 49900,
+      "min_price": 50900,
+      "official_price": 53900,
+      "diff": -1000,
+      "diff_percent": -2.0,
+      "url": "https://www.ruten.com.tw/item/show?22604047733682",
+      "found_at": "2026-12-11T10:43:02+08:00",
+      "status": "violation",
+      "note": "標題無 variant 字樣，依無觸控推定為單機版，請點連結人工確認"
+    },
+    {
+      "product_id": "N2-350-single",
+      "product_name": "N2-350 薄型機身 YouTube點歌卡拉OK點歌伴唱機 單機",
+      "platform": "露天拍賣",
+      "seller": "chiung2006的賣場",
+      "price": 44500,
+      "min_price": 47500,
+      "official_price": 47900,
+      "diff": -3000,
+      "diff_percent": -6.3,
+      "url": "https://www.ruten.com.tw/item/show?22203831766910",
+      "found_at": "2026-12-11T10:43:08+08:00",
+      "status": "violation",
+      "note": "標題無 variant 字樣，依無觸控推定為單機版，請點連結人工確認"
+    },
+    {
+      "product_id": "N2-350-single",
+      "product_name": "N2-350 薄型機身 YouTube點歌卡拉OK點歌伴唱機 單機",
+      "platform": "露天拍賣",
+      "seller": "【麇囷音響｜英國PMC 揚聲器專賣店】",
+      "price": 44500,
+      "min_price": 47500,
+      "official_price": 47900,
+      "diff": -3000,
+      "diff_percent": -6.3,
+      "url": "https://www.ruten.com.tw/item/show?22107911949386",
+      "found_at": "2026-12-11T10:43:08+08:00",
+      "status": "violation",
+      "note": "標題無 variant 字樣，依無觸控推定為單機版，請點連結人工確認"
+    },
+    {
+      "product_id": "N2-350-single",
+      "product_name": "N2-350 薄型機身 YouTube點歌卡拉OK點歌伴唱機 單機",
+      "platform": "露天拍賣",
+      "seller": "roots123的賣場~",
+      "price": 44500,
+      "min_price": 47500,
+      "official_price": 47900,
+      "diff": -3000,
+      "diff_percent": -6.3,
+      "url": "https://www.ruten.com.tw/item/show?22034191154439",
+      "found_at": "2026-12-11T10:43:08+08:00",
+      "status": "violation",
+      "note": "標題無 variant 字樣，依無觸控推定為單機版，請點連結人工確認"
+    },
+    {
+      "product_id": "N2-350-single",
+      "product_name": "N2-350 薄型機身 YouTube點歌卡拉OK點歌伴唱機 單機",
+      "platform": "露天拍賣",
+      "seller": "樂府音響-台北音響店|台北家庭劇院|台北B＆W",
+      "price": 46900,
+      "min_price": 47500,
+      "official_price": 47900,
+      "diff": -600,
+      "diff_percent": -1.3,
+      "url": "https://www.ruten.com.tw/item/show?22145018019384",
+      "found_at": "2026-12-11T10:43:08+08:00",
+      "status": "violation",
+      "note": "標題無 variant 字樣，依無觸控推定為單機版，請點連結人工確認"
+    }
+  ],
   "checked_ok": [
     {
       "product_id": "PARTY7000-full",
@@ -30,7 +110,7 @@
       "diff": 3500,
       "diff_percent": 5.1,
       "url": "https://tw.buy.yahoo.com/gdsale/音圓S2001-PARTY-7000-豪華全配A版-4TB硬碟-手提攜帶式機種-卡拉OK點歌專業型伴-11716208.html",
-      "found_at": "2026-12-11T08:50:34+08:00",
+      "found_at": "2026-12-11T10:41:47+08:00",
       "status": "ok",
       "note": "Yahoo 版名為推測對照（豪華全配≈大全配、標準全配≈標配），請點連結人工確認"
     },
@@ -45,7 +125,7 @@
       "diff": 2200,
       "diff_percent": 3.2,
       "url": "https://tw.buy.yahoo.com/gdsale/音圓S2001-PARTY-7000-豪華全配B版-4TB硬碟-手提攜帶式機種-卡拉OK點歌專業型伴-11716171.html",
-      "found_at": "2026-12-11T08:50:34+08:00",
+      "found_at": "2026-12-11T10:41:47+08:00",
       "status": "ok",
       "note": "Yahoo 版名為推測對照（豪華全配≈大全配、標準全配≈標配），請點連結人工確認"
     },
@@ -60,7 +140,7 @@
       "diff": 0,
       "diff_percent": 0.0,
       "url": "https://tw.buy.yahoo.com/gdsale/音圓S2001-PARTY-7000-標準全配-4TB硬碟-手提攜帶式機種-卡拉OK點歌專業型伴唱機-11716247.html",
-      "found_at": "2026-12-11T08:50:38+08:00",
+      "found_at": "2026-12-11T10:41:52+08:00",
       "status": "ok",
       "note": "Yahoo 版名為推測對照（豪華全配≈大全配、標準全配≈標配），請點連結人工確認"
     },
@@ -75,7 +155,7 @@
       "diff": 1300,
       "diff_percent": 2.0,
       "url": "https://tw.buy.yahoo.com/gdsale/音圓S2001-N2-800-豪華全配A版-4TB硬碟-手提攜帶式機種-卡拉OK點歌專業型伴唱機-搭-11716230.html",
-      "found_at": "2026-12-11T08:50:43+08:00",
+      "found_at": "2026-12-11T10:41:56+08:00",
       "status": "ok",
       "note": "Yahoo 版名為推測對照（豪華全配≈大全配、標準全配≈標配），請點連結人工確認"
     },
@@ -90,7 +170,7 @@
       "diff": 0,
       "diff_percent": 0.0,
       "url": "https://tw.buy.yahoo.com/gdsale/音圓S2001-N2-800-豪華全配B版-4TB硬碟-手提攜帶式機種-卡拉OK點歌專業型伴唱機-搭-11716213.html",
-      "found_at": "2026-12-11T08:50:43+08:00",
+      "found_at": "2026-12-11T10:41:56+08:00",
       "status": "ok",
       "note": "Yahoo 版名為推測對照（豪華全配≈大全配、標準全配≈標配），請點連結人工確認"
     },
@@ -105,7 +185,7 @@
       "diff": 0,
       "diff_percent": 0.0,
       "url": "https://tw.buy.yahoo.com/gdsale/音圓S2001-N2-800-標準全配-4TB硬碟-手提攜帶式機種-卡拉OK點歌專業型伴唱機-搭配經-11716215.html",
-      "found_at": "2026-12-11T08:50:47+08:00",
+      "found_at": "2026-12-11T10:41:59+08:00",
       "status": "ok",
       "note": "Yahoo 版名為推測對照（豪華全配≈大全配、標準全配≈標配），請點連結人工確認"
     },
@@ -120,7 +200,7 @@
       "diff": 0,
       "diff_percent": 0.0,
       "url": "https://tw.buy.yahoo.com/gdsale/音圓S2001-STAR-55-4TB硬碟旗艦型機種-鏡面美型卡拉OK點歌專業型伴唱機-26cm小巧-11716180.html",
-      "found_at": "2026-12-11T08:50:51+08:00",
+      "found_at": "2026-12-11T10:42:03+08:00",
       "status": "ok",
       "note": "標題無 variant 字樣，依無觸控/無全配推定為單機版，請點連結人工確認"
     },
@@ -135,7 +215,7 @@
       "diff": 0,
       "diff_percent": 0.0,
       "url": "https://tw.buy.yahoo.com/gdsale/音圓S2001-STAR-55-4TB硬碟旗艦型機種-含大型點歌觸控螢幕-落地長支架-卡拉OK點歌專-11716227.html",
-      "found_at": "2026-12-11T08:50:56+08:00",
+      "found_at": "2026-12-11T10:42:07+08:00",
       "status": "ok",
       "note": "Yahoo 版名為推測對照（豪華全配≈大全配、標準全配≈標配），請點連結人工確認"
     },
@@ -150,7 +230,7 @@
       "diff": 0,
       "diff_percent": 0.0,
       "url": "https://tw.buy.yahoo.com/gdsale/音圓S2001-STAR-55-4TB硬碟旗艦型機種-含大型點歌觸控螢幕-桌上型短支架-卡拉OK點歌-11716246.html",
-      "found_at": "2026-12-11T08:50:56+08:00",
+      "found_at": "2026-12-11T10:42:07+08:00",
       "status": "ok",
       "note": "Yahoo 版名為推測對照（豪華全配≈大全配、標準全配≈標配），請點連結人工確認"
     },
@@ -165,7 +245,7 @@
       "diff": 0,
       "diff_percent": 0.0,
       "url": "https://tw.buy.yahoo.com/gdsale/音圓S2001-P-268-2TB硬碟迷你型機種-卡拉OK點歌專業型伴唱機-簡譜-網頁APP-You-11716240.html",
-      "found_at": "2026-12-11T08:51:04+08:00",
+      "found_at": "2026-12-11T10:42:14+08:00",
       "status": "ok",
       "note": "Yahoo 版名為推測對照（豪華全配≈大全配、標準全配≈標配），請點連結人工確認"
     },
@@ -180,7 +260,7 @@
       "diff": 0,
       "diff_percent": 0.0,
       "url": "https://tw.buy.yahoo.com/gdsale/音圓S2001-STAR-15-4TB硬碟超值型機種-鏡面美型卡拉OK點歌專業型伴唱機-26cm小巧-11716178.html",
-      "found_at": "2026-12-11T08:51:07+08:00",
+      "found_at": "2026-12-11T10:42:17+08:00",
       "status": "ok",
       "note": "標題無 variant 字樣，依無觸控推定為無觸控版，請點連結人工確認"
     },
@@ -195,7 +275,7 @@
       "diff": 0,
       "diff_percent": 0.0,
       "url": "https://tw.buy.yahoo.com/gdsale/音圓S2001-STAR-15-4TB硬碟超值型機種-含大型點歌觸控螢幕-點歌唱歌不干擾-桌上型短支-11716334.html",
-      "found_at": "2026-12-11T08:51:11+08:00",
+      "found_at": "2026-12-11T10:42:20+08:00",
       "status": "ok",
       "note": "Yahoo 版名為推測對照（豪華全配≈大全配、標準全配≈標配），請點連結人工確認"
     },
@@ -210,9 +290,369 @@
       "diff": 0,
       "diff_percent": 0.0,
       "url": "https://tw.buy.yahoo.com/gdsale/音圓S2001-STAR-15-4TB硬碟超值型機種-含大型點歌觸控螢幕-點歌唱歌不干擾-落地長支架-11716176.html",
-      "found_at": "2026-12-11T08:51:11+08:00",
+      "found_at": "2026-12-11T10:42:20+08:00",
       "status": "ok",
       "note": "Yahoo 版名為推測對照（豪華全配≈大全配、標準全配≈標配），請點連結人工確認"
+    },
+    {
+      "product_id": "S2001-STAR55-single",
+      "product_name": "S2001 STAR-55 鏡面美型錄音錄影卡拉OK點歌伴唱機 單機",
+      "platform": "PChome 24h",
+      "seller": "PChome 24h",
+      "price": 50900,
+      "min_price": 50900,
+      "official_price": 53900,
+      "diff": 0,
+      "diff_percent": 0.0,
+      "url": "https://24h.pchome.com.tw/prod/DMAANQ-A900J40HK",
+      "found_at": "2026-12-11T10:42:34+08:00",
+      "status": "ok",
+      "note": "標題無 variant 字樣，依無觸控推定為單機版，請點連結人工確認"
+    },
+    {
+      "product_id": "S2001-STAR55-touch",
+      "product_name": "S2001 STAR-55 鏡面美型卡拉OK點歌伴唱機 含觸控螢幕",
+      "platform": "PChome 24h",
+      "seller": "PChome 24h",
+      "price": 58890,
+      "min_price": 58890,
+      "official_price": 67000,
+      "diff": 0,
+      "diff_percent": 0.0,
+      "url": "https://24h.pchome.com.tw/prod/DMAANQ-A900J419N",
+      "found_at": "2026-12-11T10:42:34+08:00",
+      "status": "ok",
+      "note": "PChome/露天版名為推測對照（豪華全配≈大全配、標準全配≈標配），請點連結人工確認"
+    },
+    {
+      "product_id": "N2-350-single",
+      "product_name": "N2-350 薄型機身 YouTube點歌卡拉OK點歌伴唱機 單機",
+      "platform": "PChome 24h",
+      "seller": "PChome 24h",
+      "price": 47500,
+      "min_price": 47500,
+      "official_price": 47900,
+      "diff": 0,
+      "diff_percent": 0.0,
+      "url": "https://24h.pchome.com.tw/prod/DMAFKG-A900HICXY",
+      "found_at": "2026-12-11T10:42:37+08:00",
+      "status": "ok",
+      "note": "標題無 variant 字樣，依無觸控推定為單機版，請點連結人工確認"
+    },
+    {
+      "product_id": "N2-350-single",
+      "product_name": "N2-350 薄型機身 YouTube點歌卡拉OK點歌伴唱機 單機",
+      "platform": "PChome 24h",
+      "seller": "PChome 24h",
+      "price": 47500,
+      "min_price": 47500,
+      "official_price": 47900,
+      "diff": 0,
+      "diff_percent": 0.0,
+      "url": "https://24h.pchome.com.tw/prod/DMAFKG-A900AWPUW",
+      "found_at": "2026-12-11T10:42:37+08:00",
+      "status": "ok",
+      "note": "標題無 variant 字樣，依無觸控推定為單機版，請點連結人工確認"
+    },
+    {
+      "product_id": "STAR15",
+      "product_name": "STAR-15 專業型伴唱機 點歌機",
+      "platform": "PChome 24h",
+      "seller": "PChome 24h",
+      "price": 39900,
+      "min_price": 39900,
+      "official_price": 44900,
+      "diff": 0,
+      "diff_percent": 0.0,
+      "url": "https://24h.pchome.com.tw/prod/DMAANQ-A900J40DJ",
+      "found_at": "2026-12-11T10:42:46+08:00",
+      "status": "ok",
+      "note": "標題無 variant 字樣，依無觸控推定為無觸控版，請點連結人工確認"
+    },
+    {
+      "product_id": "S2001-STAR15-touch",
+      "product_name": "S2001 STAR-15 鏡面美型卡拉OK點歌伴唱機 含觸控螢幕",
+      "platform": "PChome 24h",
+      "seller": "PChome 24h",
+      "price": 44900,
+      "min_price": 44900,
+      "official_price": 47890,
+      "diff": 0,
+      "diff_percent": 0.0,
+      "url": "https://24h.pchome.com.tw/prod/DMAANQ-A900J40L3",
+      "found_at": "2026-12-11T10:42:50+08:00",
+      "status": "ok",
+      "note": "PChome/露天版名為推測對照（豪華全配≈大全配、標準全配≈標配），請點連結人工確認"
+    },
+    {
+      "product_id": "PARTY7000-full",
+      "product_name": "PARTY7000 旗艦版 移動攜帶式點歌機 大全配",
+      "platform": "露天拍賣",
+      "seller": "宅配滿$490免運｜ PC24h購物 露天旗艦店",
+      "price": 71200,
+      "min_price": 69000,
+      "official_price": 79900,
+      "diff": 2200,
+      "diff_percent": 3.2,
+      "url": "https://www.ruten.com.tw/item/show?22531392247460",
+      "found_at": "2026-12-11T10:42:54+08:00",
+      "status": "ok",
+      "note": "PChome/露天版名為推測對照（豪華全配≈大全配、標準全配≈標配），請點連結人工確認"
+    },
+    {
+      "product_id": "PARTY7000-full",
+      "product_name": "PARTY7000 旗艦版 移動攜帶式點歌機 大全配",
+      "platform": "露天拍賣",
+      "seller": "宅配滿$490免運｜ PC24h購物 露天旗艦店",
+      "price": 72000,
+      "min_price": 69000,
+      "official_price": 79900,
+      "diff": 3000,
+      "diff_percent": 4.3,
+      "url": "https://www.ruten.com.tw/item/show?22531389814590",
+      "found_at": "2026-12-11T10:42:54+08:00",
+      "status": "ok",
+      "note": "PChome/露天版名為推測對照（豪華全配≈大全配、標準全配≈標配），請點連結人工確認"
+    },
+    {
+      "product_id": "PARTY7000-std",
+      "product_name": "PARTY7000 旗艦版 移動攜帶式點歌機 標配組",
+      "platform": "露天拍賣",
+      "seller": "宅配滿$490免運｜ PC24h購物 露天旗艦店",
+      "price": 62000,
+      "min_price": 62000,
+      "official_price": 73800,
+      "diff": 0,
+      "diff_percent": 0.0,
+      "url": "https://www.ruten.com.tw/item/show?22531393022855",
+      "found_at": "2026-12-11T10:42:54+08:00",
+      "status": "ok",
+      "note": "PChome/露天版名為推測對照（豪華全配≈大全配、標準全配≈標配），請點連結人工確認"
+    },
+    {
+      "product_id": "N2-800-full",
+      "product_name": "N2-800 經典款 行動式卡拉OK伴唱機 大全配組",
+      "platform": "露天拍賣",
+      "seller": "宅配滿$490免運｜ PC24h購物 露天旗艦店",
+      "price": 67200,
+      "min_price": 64200,
+      "official_price": 76200,
+      "diff": 3000,
+      "diff_percent": 4.7,
+      "url": "https://www.ruten.com.tw/item/show?22531393618025",
+      "found_at": "2026-12-11T10:42:59+08:00",
+      "status": "ok",
+      "note": "PChome/露天版名為推測對照（豪華全配≈大全配、標準全配≈標配），請點連結人工確認"
+    },
+    {
+      "product_id": "N2-800-full",
+      "product_name": "N2-800 經典款 行動式卡拉OK伴唱機 大全配組",
+      "platform": "露天拍賣",
+      "seller": "宅配滿$490免運｜ PC24h購物 露天旗艦店",
+      "price": 68500,
+      "min_price": 64200,
+      "official_price": 76200,
+      "diff": 4300,
+      "diff_percent": 6.7,
+      "url": "https://www.ruten.com.tw/item/show?22531391232867",
+      "found_at": "2026-12-11T10:42:59+08:00",
+      "status": "ok",
+      "note": "PChome/露天版名為推測對照（豪華全配≈大全配、標準全配≈標配），請點連結人工確認"
+    },
+    {
+      "product_id": "N2-800-std",
+      "product_name": "N2-800 經典款 行動式卡拉OK伴唱機 標配組",
+      "platform": "露天拍賣",
+      "seller": "宅配滿$490免運｜ PC24h購物 露天旗艦店",
+      "price": 58000,
+      "min_price": 55000,
+      "official_price": 58800,
+      "diff": 3000,
+      "diff_percent": 5.5,
+      "url": "https://www.ruten.com.tw/item/show?22531394908084",
+      "found_at": "2026-12-11T10:42:59+08:00",
+      "status": "ok",
+      "note": "PChome/露天版名為推測對照（豪華全配≈大全配、標準全配≈標配），請點連結人工確認"
+    },
+    {
+      "product_id": "S2001-STAR55-single",
+      "product_name": "S2001 STAR-55 鏡面美型錄音錄影卡拉OK點歌伴唱機 單機",
+      "platform": "露天拍賣",
+      "seller": "宅配滿$490免運｜ PC24h購物 露天旗艦店",
+      "price": 50900,
+      "min_price": 50900,
+      "official_price": 53900,
+      "diff": 0,
+      "diff_percent": 0.0,
+      "url": "https://www.ruten.com.tw/item/show?22535734172797",
+      "found_at": "2026-12-11T10:43:02+08:00",
+      "status": "ok",
+      "note": "標題無 variant 字樣，依無觸控推定為單機版，請點連結人工確認"
+    },
+    {
+      "product_id": "S2001-STAR55-touch",
+      "product_name": "S2001 STAR-55 鏡面美型卡拉OK點歌伴唱機 含觸控螢幕",
+      "platform": "露天拍賣",
+      "seller": "宅配滿$490免運｜ PC24h購物 露天旗艦店",
+      "price": 58890,
+      "min_price": 58890,
+      "official_price": 67000,
+      "diff": 0,
+      "diff_percent": 0.0,
+      "url": "https://www.ruten.com.tw/item/show?22535734365881",
+      "found_at": "2026-12-11T10:43:03+08:00",
+      "status": "ok",
+      "note": "PChome/露天版名為推測對照（豪華全配≈大全配、標準全配≈標配），請點連結人工確認"
+    },
+    {
+      "product_id": "N2-350-single",
+      "product_name": "N2-350 薄型機身 YouTube點歌卡拉OK點歌伴唱機 單機",
+      "platform": "露天拍賣",
+      "seller": "宅配滿$490免運｜ PC24h購物 露天旗艦店",
+      "price": 47500,
+      "min_price": 47500,
+      "official_price": 47900,
+      "diff": 0,
+      "diff_percent": 0.0,
+      "url": "https://www.ruten.com.tw/item/show?22544298569376",
+      "found_at": "2026-12-11T10:43:08+08:00",
+      "status": "ok",
+      "note": "標題無 variant 字樣，依無觸控推定為單機版，請點連結人工確認"
+    },
+    {
+      "product_id": "N2-350-single",
+      "product_name": "N2-350 薄型機身 YouTube點歌卡拉OK點歌伴唱機 單機",
+      "platform": "露天拍賣",
+      "seller": "宅配滿$490免運｜ PC24h購物 露天旗艦店",
+      "price": 47500,
+      "min_price": 47500,
+      "official_price": 47900,
+      "diff": 0,
+      "diff_percent": 0.0,
+      "url": "https://www.ruten.com.tw/item/show?22544298104809",
+      "found_at": "2026-12-11T10:43:08+08:00",
+      "status": "ok",
+      "note": "標題無 variant 字樣，依無觸控推定為單機版，請點連結人工確認"
+    },
+    {
+      "product_id": "N2-350-single",
+      "product_name": "N2-350 薄型機身 YouTube點歌卡拉OK點歌伴唱機 單機",
+      "platform": "露天拍賣",
+      "seller": "韶韻音響",
+      "price": 47900,
+      "min_price": 47500,
+      "official_price": 47900,
+      "diff": 400,
+      "diff_percent": 0.8,
+      "url": "https://www.ruten.com.tw/item/show?21847054209136",
+      "found_at": "2026-12-11T10:43:08+08:00",
+      "status": "ok",
+      "note": "標題無 variant 字樣，依無觸控推定為單機版，請點連結人工確認"
+    },
+    {
+      "product_id": "S2001-P268",
+      "product_name": "S-2001 P-268 2TB 迷你型伴唱點歌機",
+      "platform": "露天拍賣",
+      "seller": "宅配滿$490免運｜ PC24h購物 露天旗艦店",
+      "price": 40500,
+      "min_price": 40500,
+      "official_price": 42000,
+      "diff": 0,
+      "diff_percent": 0.0,
+      "url": "https://www.ruten.com.tw/item/show?22531388361114",
+      "found_at": "2026-12-11T10:43:13+08:00",
+      "status": "ok",
+      "note": "PChome/露天版名為推測對照（豪華全配≈大全配、標準全配≈標配），請點連結人工確認"
+    },
+    {
+      "product_id": "STAR15",
+      "product_name": "STAR-15 專業型伴唱機 點歌機",
+      "platform": "露天拍賣",
+      "seller": "宅配滿$490免運｜ PC24h購物 露天旗艦店",
+      "price": 39900,
+      "min_price": 39900,
+      "official_price": 44900,
+      "diff": 0,
+      "diff_percent": 0.0,
+      "url": "https://www.ruten.com.tw/item/show?22535734362888",
+      "found_at": "2026-12-11T10:43:18+08:00",
+      "status": "ok",
+      "note": "標題無 variant 字樣，依無觸控推定為無觸控版，請點連結人工確認"
+    },
+    {
+      "product_id": "STAR15",
+      "product_name": "STAR-15 專業型伴唱機 點歌機",
+      "platform": "露天拍賣",
+      "seller": "高傳真視聽音響網",
+      "price": 39900,
+      "min_price": 39900,
+      "official_price": 44900,
+      "diff": 0,
+      "diff_percent": 0.0,
+      "url": "https://www.ruten.com.tw/item/show?42530312031598",
+      "found_at": "2026-12-11T10:43:18+08:00",
+      "status": "ok",
+      "note": "標題無 variant 字樣，依無觸控推定為無觸控版，請點連結人工確認"
+    },
+    {
+      "product_id": "STAR15",
+      "product_name": "STAR-15 專業型伴唱機 點歌機",
+      "platform": "露天拍賣",
+      "seller": "高傳. 真視聽音響BAF",
+      "price": 39900,
+      "min_price": 39900,
+      "official_price": 44900,
+      "diff": 0,
+      "diff_percent": 0.0,
+      "url": "https://www.ruten.com.tw/item/show?22530310448888",
+      "found_at": "2026-12-11T10:43:18+08:00",
+      "status": "ok",
+      "note": "標題無 variant 字樣，依無觸控推定為無觸控版，請點連結人工確認"
+    },
+    {
+      "product_id": "STAR15",
+      "product_name": "STAR-15 專業型伴唱機 點歌機",
+      "platform": "露天拍賣",
+      "seller": "宅配滿$490免運｜ PC24h購物 露天旗艦店",
+      "price": 47000,
+      "min_price": 39900,
+      "official_price": 44900,
+      "diff": 7100,
+      "diff_percent": 17.8,
+      "url": "https://www.ruten.com.tw/item/show?22611258718621",
+      "found_at": "2026-12-11T10:43:18+08:00",
+      "status": "ok",
+      "note": "標題無 variant 字樣，依無觸控推定為無觸控版，請點連結人工確認"
+    },
+    {
+      "product_id": "STAR15",
+      "product_name": "STAR-15 專業型伴唱機 點歌機",
+      "platform": "露天拍賣",
+      "seller": "宅配滿$490免運｜ PC24h購物 露天旗艦店",
+      "price": 49000,
+      "min_price": 39900,
+      "official_price": 44900,
+      "diff": 9100,
+      "diff_percent": 22.8,
+      "url": "https://www.ruten.com.tw/item/show?22611258718339",
+      "found_at": "2026-12-11T10:43:18+08:00",
+      "status": "ok",
+      "note": "標題無 variant 字樣，依無觸控推定為無觸控版，請點連結人工確認"
+    },
+    {
+      "product_id": "S2001-STAR15-touch",
+      "product_name": "S2001 STAR-15 鏡面美型卡拉OK點歌伴唱機 含觸控螢幕",
+      "platform": "露天拍賣",
+      "seller": "宅配滿$490免運｜ PC24h購物 露天旗艦店",
+      "price": 44900,
+      "min_price": 44900,
+      "official_price": 47890,
+      "diff": 0,
+      "diff_percent": 0.0,
+      "url": "https://www.ruten.com.tw/item/show?22535734218518",
+      "found_at": "2026-12-11T10:43:21+08:00",
+      "status": "ok",
+      "note": "PChome/露天版名為推測對照（豪華全配≈大全配、標準全配≈標配），請點連結人工確認"
     }
   ],
   "skipped": [
@@ -307,17 +747,17 @@
     {
       "product_id": "N2-800-full",
       "platform": "yahoo",
-      "title": "音圓S2001 N2-800 無敵全配 4TB硬碟 手提攜帶式機種 卡拉OK點歌專業型伴唱機+JSONG J-711無線麥克風/音響設備",
-      "price": 68500,
-      "url": "https://tw.buy.yahoo.com/gdsale/音圓S2001-N2-800-無敵全配-4TB硬碟-手提攜帶式機種-卡拉OK點歌專業型伴唱機-JSO-11716237.html",
+      "title": "音圓S2001 N2-800 無敵全配 4TB硬碟 手提攜帶式機種 卡拉OK點歌專業型伴唱機+BMB WH-210無線麥克風/音響設備",
+      "price": 71500,
+      "url": "https://tw.buy.yahoo.com/gdsale/音圓S2001-N2-800-無敵全配-4TB硬碟-手提攜帶式機種-卡拉OK點歌專業型伴唱機-BMB-11716238.html",
       "reason": "組合包（含「無敵全配」）"
     },
     {
       "product_id": "N2-800-full",
       "platform": "yahoo",
-      "title": "音圓S2001 N2-800 無敵全配 4TB硬碟 手提攜帶式機種 卡拉OK點歌專業型伴唱機+BMB WH-210無線麥克風/音響設備",
-      "price": 71500,
-      "url": "https://tw.buy.yahoo.com/gdsale/音圓S2001-N2-800-無敵全配-4TB硬碟-手提攜帶式機種-卡拉OK點歌專業型伴唱機-BMB-11716238.html",
+      "title": "音圓S2001 N2-800 無敵全配 4TB硬碟 手提攜帶式機種 卡拉OK點歌專業型伴唱機+JSONG J-711無線麥克風/音響設備",
+      "price": 68500,
+      "url": "https://tw.buy.yahoo.com/gdsale/音圓S2001-N2-800-無敵全配-4TB硬碟-手提攜帶式機種-卡拉OK點歌專業型伴唱機-JSO-11716237.html",
       "reason": "組合包（含「無敵全配」）"
     },
     {
@@ -663,6 +1103,3206 @@
       "price": 51085,
       "url": "https://tw.buy.yahoo.com/gdsale/音圓-超值一起購最划算STAR-15點歌機MIPR-11716930.html",
       "reason": "組合包（含「一起購」）"
+    },
+    {
+      "product_id": "PARTY7000-full",
+      "platform": "pchome",
+      "title": "PARTY-7000 4TB移動攜帶式點歌機(超值全配 40CH自動對頻無線麥克風)",
+      "price": 64800,
+      "url": "https://24h.pchome.com.tw/prod/DMAFKG-A900HQ56E",
+      "reason": "版名無法確定對應 variant（超值全配），需人工判斷"
+    },
+    {
+      "product_id": "PARTY7000-full",
+      "platform": "pchome",
+      "title": "PARTY-7000 語音操作點播+連網APP點播 大功率播放 2支無線麥克風",
+      "price": 62000,
+      "url": "https://24h.pchome.com.tw/prod/DMAFKG-A900HQ56D",
+      "reason": "組合包（「+」後面接喇叭/擴大機/品牌加購品）"
+    },
+    {
+      "product_id": "PARTY7000-full",
+      "platform": "pchome",
+      "title": "PARTY-7000 多功能KTV伴唱機+MusicKing 08PRO 8吋充電攜帶型擴音喇叭 大功率擴音喇叭組合",
+      "price": 76800,
+      "url": "https://24h.pchome.com.tw/prod/DMAANQ-A900IJU68",
+      "reason": "組合包/配件（含「喇叭」）"
+    },
+    {
+      "product_id": "PARTY7000-full",
+      "platform": "pchome",
+      "title": "PARTY-7000 多功能KTV伴唱機+MusicKing 08PRO 8吋充電攜帶型擴音喇叭 大功率擴音喇叭組合",
+      "price": 74000,
+      "url": "https://24h.pchome.com.tw/prod/DMAANQ-A900IJU5J",
+      "reason": "組合包/配件（含「喇叭」）"
+    },
+    {
+      "product_id": "PARTY7000-full",
+      "platform": "pchome",
+      "title": "PARTY-7000 語音操作點播+連網APP點播 大功率播放 2支無線麥克風",
+      "price": 72000,
+      "url": "https://24h.pchome.com.tw/prod/DMAFKG-A900HQ56U",
+      "reason": "組合包（「+」後面接喇叭/擴大機/品牌加購品）"
+    },
+    {
+      "product_id": "PARTY7000-full",
+      "platform": "pchome",
+      "title": "PARTY-7000 多功能KTV伴唱機+美華SS900P 15吋低音轟天雷喇叭 大功率擴音喇叭組合",
+      "price": 81000,
+      "url": "https://24h.pchome.com.tw/prod/DMAANQ-A900IJLZK",
+      "reason": "組合包/配件（含「喇叭」）"
+    },
+    {
+      "product_id": "PARTY7000-full",
+      "platform": "pchome",
+      "title": "PARTY-7000 多功能KTV伴唱機+MIPRO MA-929 雙8吋低音 豪華旗艦級擴音喇叭 大功率擴音喇叭組合",
+      "price": 120300,
+      "url": "https://24h.pchome.com.tw/prod/DMAANQ-A900IJLUN",
+      "reason": "組合包/配件（含「喇叭」）"
+    },
+    {
+      "product_id": "PARTY7000-full",
+      "platform": "pchome",
+      "title": "PARTY-7000 多功能KTV伴唱機+MusicKing 08PRO 8吋充電攜帶型擴音喇叭 大功率擴音喇叭組合",
+      "price": 84500,
+      "url": "https://24h.pchome.com.tw/prod/DMAANQ-A900IJU6A",
+      "reason": "組合包/配件（含「喇叭」）"
+    },
+    {
+      "product_id": "PARTY7000-full",
+      "platform": "pchome",
+      "title": "PARTY-7000 多功能KTV伴唱機+美華SS900P 15吋低音轟天雷喇叭 大功率擴音喇叭組合",
+      "price": 83800,
+      "url": "https://24h.pchome.com.tw/prod/DMAANQ-A900IJM7Y",
+      "reason": "組合包/配件（含「喇叭」）"
+    },
+    {
+      "product_id": "PARTY7000-full",
+      "platform": "pchome",
+      "title": "PARTY-7000 語音操作點播+連網APP點播 大功率播放 錄音簡譜評分功能超齊全",
+      "price": 80500,
+      "url": "https://24h.pchome.com.tw/prod/DMAANQ-A900IJOBN",
+      "reason": "未含 variant 關鍵字（需含任一：大全配 / 豪華全配）"
+    },
+    {
+      "product_id": "PARTY7000-full",
+      "platform": "pchome",
+      "title": "PARTY-7000 多功能KTV伴唱機+JBL PartyBox STAGE 320 派對燈光喇叭 大功率擴音喇叭組合",
+      "price": 88000,
+      "url": "https://24h.pchome.com.tw/prod/DMAANQ-A900IJMDL",
+      "reason": "組合包/配件（含「JBL」）"
+    },
+    {
+      "product_id": "PARTY7000-full",
+      "platform": "pchome",
+      "title": "PARTY7000 4TB硬碟語音操作點播+連網APP點播 大功率播放 2支無線麥克風",
+      "price": 74200,
+      "url": "https://24h.pchome.com.tw/prod/DMAANQ-A900J40AT",
+      "reason": "組合包（「+」後面接喇叭/擴大機/品牌加購品）"
+    },
+    {
+      "product_id": "PARTY7000-full",
+      "platform": "pchome",
+      "title": "PARTY-7000 語音操作點播+連網APP點播 大功率播放 錄音簡譜評分功能超齊全",
+      "price": 75500,
+      "url": "https://24h.pchome.com.tw/prod/DMAANQ-A900IJO4H",
+      "reason": "未含 variant 關鍵字（需含任一：大全配 / 豪華全配）"
+    },
+    {
+      "product_id": "PARTY7000-full",
+      "platform": "pchome",
+      "title": "PARTY-7000 多功能KTV伴唱機+MIPRO MA-929 雙8吋低音 豪華旗艦級擴音喇叭 大功率擴音喇叭組合",
+      "price": 117500,
+      "url": "https://24h.pchome.com.tw/prod/DMAANQ-A900IJLU8",
+      "reason": "組合包/配件（含「喇叭」）"
+    },
+    {
+      "product_id": "PARTY7000-full",
+      "platform": "pchome",
+      "title": "PARTY-7000 語音操作點播+連網APP點播 大功率播放 2支無線麥克風",
+      "price": 71200,
+      "url": "https://24h.pchome.com.tw/prod/DMAANQ-A900IJNIB",
+      "reason": "組合包（「+」後面接喇叭/擴大機/品牌加購品）"
+    },
+    {
+      "product_id": "PARTY7000-full",
+      "platform": "pchome",
+      "title": "PARTY-7000 多功能KTV伴唱機+JBL PartyBox STAGE 320 派對燈光喇叭 大功率擴音喇叭組合",
+      "price": 89300,
+      "url": "https://24h.pchome.com.tw/prod/DMAANQ-A900IJMFY",
+      "reason": "組合包/配件（含「JBL」）"
+    },
+    {
+      "product_id": "PARTY7000-full",
+      "platform": "pchome",
+      "title": "PARTY-7000 4TB硬碟語音操作點播+連網APP點播 大功率播放 2支無線麥克風",
+      "price": 67500,
+      "url": "https://24h.pchome.com.tw/prod/DMAANQ-A900J40CC",
+      "reason": "組合包（「+」後面接喇叭/擴大機/品牌加購品）"
+    },
+    {
+      "product_id": "PARTY7000-full",
+      "platform": "pchome",
+      "title": "PARTY-7000 4TB硬碟語音操作點播+連網APP點播 大功率播放 2支無線麥克風",
+      "price": 75000,
+      "url": "https://24h.pchome.com.tw/prod/DMAANQ-A900J40CA",
+      "reason": "組合包（「+」後面接喇叭/擴大機/品牌加購品）"
+    },
+    {
+      "product_id": "PARTY7000-full",
+      "platform": "pchome",
+      "title": "PARTY-7000 多功能KTV伴唱機+JBL PartyBox STAGE 320 派對燈光喇叭 大功率擴音喇叭組合",
+      "price": 97000,
+      "url": "https://24h.pchome.com.tw/prod/DMAANQ-A900IJMGK",
+      "reason": "組合包/配件（含「JBL」）"
+    },
+    {
+      "product_id": "PARTY7000-full",
+      "platform": "pchome",
+      "title": "PARTY-7000 多功能KTV伴唱機+MIPRO MA-808 10吋低音 震撼級擴音喇叭 大功率擴音喇叭組合",
+      "price": 122500,
+      "url": "https://24h.pchome.com.tw/prod/DMAANQ-A900IJLZ3",
+      "reason": "組合包/配件（含「喇叭」）"
+    },
+    {
+      "product_id": "PARTY7000-full",
+      "platform": "pchome",
+      "title": "PARTY-7000 多功能KTV伴唱機+美華SS900P 15吋低音轟天雷喇叭 大功率擴音喇叭組合",
+      "price": 91500,
+      "url": "https://24h.pchome.com.tw/prod/DMAANQ-A900IJMAT",
+      "reason": "組合包/配件（含「喇叭」）"
+    },
+    {
+      "product_id": "PARTY7000-full",
+      "platform": "pchome",
+      "title": "PARTY-7000 多功能KTV伴唱機+MIPRO MA-808 10吋低音 震撼級擴音喇叭 大功率擴音喇叭組合",
+      "price": 112000,
+      "url": "https://24h.pchome.com.tw/prod/DMAANQ-A900IJLWA",
+      "reason": "組合包/配件（含「喇叭」）"
+    },
+    {
+      "product_id": "PARTY7000-full",
+      "platform": "pchome",
+      "title": "PARTY-7000 語音操作點播+連網APP點播 大功率播放 錄音簡譜評分功能超齊全",
+      "price": 73500,
+      "url": "https://24h.pchome.com.tw/prod/DMAANQ-A900IJNZM",
+      "reason": "未含 variant 關鍵字（需含任一：大全配 / 豪華全配）"
+    },
+    {
+      "product_id": "PARTY7000-full",
+      "platform": "pchome",
+      "title": "PARTY-7000 語音操作點播+連網APP點播 大功率播放 錄音簡譜評分功能超齊全",
+      "price": 78500,
+      "url": "https://24h.pchome.com.tw/prod/DMAANQ-A900IJOBD",
+      "reason": "未含 variant 關鍵字（需含任一：大全配 / 豪華全配）"
+    },
+    {
+      "product_id": "PARTY7000-full",
+      "platform": "pchome",
+      "title": "PARTY-7000 語音操作點播+連網APP點播 大功率播放 錄音簡譜評分功能超齊全",
+      "price": 76500,
+      "url": "https://24h.pchome.com.tw/prod/DMAANQ-A900IJO5E",
+      "reason": "未含 variant 關鍵字（需含任一：大全配 / 豪華全配）"
+    },
+    {
+      "product_id": "PARTY7000-full",
+      "platform": "pchome",
+      "title": "PARTY-7000 語音操作點播+連網APP點播 大功率播放 錄音簡譜評分功能超齊全",
+      "price": 76500,
+      "url": "https://24h.pchome.com.tw/prod/DMAANQ-A900IJO6J",
+      "reason": "未含 variant 關鍵字（需含任一：大全配 / 豪華全配）"
+    },
+    {
+      "product_id": "PARTY7000-full",
+      "platform": "pchome",
+      "title": "PARTY-7000 多功能KTV伴唱機+MIPRO MA-808 10吋低音 震撼級擴音喇叭 大功率擴音喇叭組合",
+      "price": 114800,
+      "url": "https://24h.pchome.com.tw/prod/DMAANQ-A900IJLXO",
+      "reason": "組合包/配件（含「喇叭」）"
+    },
+    {
+      "product_id": "PARTY7000-full",
+      "platform": "pchome",
+      "title": "PARTY-7000 多功能KTV伴唱機+MIPRO MA-708 8吋低音 專業級擴音喇叭 大功率擴音喇叭組合",
+      "price": 102500,
+      "url": "https://24h.pchome.com.tw/prod/DMAANQ-A900IJLWH",
+      "reason": "組合包/配件（含「喇叭」）"
+    },
+    {
+      "product_id": "PARTY7000-full",
+      "platform": "pchome",
+      "title": "PARTY-7000 多功能KTV伴唱機+MIPRO MA-708 8吋低音 專業級擴音喇叭 大功率擴音喇叭組合",
+      "price": 92000,
+      "url": "https://24h.pchome.com.tw/prod/DMAANQ-A900IJLUY",
+      "reason": "組合包/配件（含「喇叭」）"
+    },
+    {
+      "product_id": "PARTY7000-full",
+      "platform": "pchome",
+      "title": "PARTY-7000 多功能KTV伴唱機+MIPRO MA-708 8吋低音 專業級擴音喇叭 大功率擴音喇叭組合",
+      "price": 94800,
+      "url": "https://24h.pchome.com.tw/prod/DMAANQ-A900IJLVO",
+      "reason": "組合包/配件（含「喇叭」）"
+    },
+    {
+      "product_id": "PARTY7000-full",
+      "platform": "pchome",
+      "title": "PARTY-7000 可攜帶式KTV點歌機 JBL Partybox320可攜式擴音喇叭",
+      "price": 87500,
+      "url": "https://24h.pchome.com.tw/prod/DMAANQ-A900HSALT",
+      "reason": "組合包/配件（含「JBL」）"
+    },
+    {
+      "product_id": "PARTY7000-full",
+      "platform": "pchome",
+      "title": "PARTY-7000 多功能KTV伴唱機+MIPRO MA-929 雙8吋低音 豪華旗艦級擴音喇叭 大功率擴音喇叭組合",
+      "price": 128000,
+      "url": "https://24h.pchome.com.tw/prod/DMAANQ-A900IJLUW",
+      "reason": "組合包/配件（含「喇叭」）"
+    },
+    {
+      "product_id": "PARTY7000-full",
+      "platform": "pchome",
+      "title": "原廠配件 PARTY7000 N2-800 移動式伴唱機專用抽取電池",
+      "price": 3900,
+      "url": "https://24h.pchome.com.tw/prod/DMAANQ-A900JY1UU",
+      "reason": "組合包/配件（含「原廠配件」）"
+    },
+    {
+      "product_id": "PARTY7000-full",
+      "platform": "pchome",
+      "title": "原廠配件 PARTY7000 N2-800專用攜行保護收納揹袋背包",
+      "price": 2900,
+      "url": "https://24h.pchome.com.tw/prod/DMAANQ-A900JY1UF",
+      "reason": "組合包/配件（含「原廠配件」）"
+    },
+    {
+      "product_id": "PARTY7000-full",
+      "platform": "pchome",
+      "title": "原廠配件 PARTY7000 N2-800 移動式伴唱機專用三腳架(含收納提袋)",
+      "price": 1600,
+      "url": "https://24h.pchome.com.tw/prod/DMAANQ-A900JY1US",
+      "reason": "組合包/配件（含「三腳架」）"
+    },
+    {
+      "product_id": "PARTY7000-full",
+      "platform": "pchome",
+      "title": "TA-680IDA 8吋180W 主動式喇叭(金嗓SuperSong700+/音圓PARTY-7000 專用主動式擴音喇叭)",
+      "price": 29998,
+      "url": "https://24h.pchome.com.tw/prod/DMAFL9-A900FRV5J",
+      "reason": "組合包/配件（含「喇叭」）"
+    },
+    {
+      "product_id": "PARTY7000-full",
+      "platform": "pchome",
+      "title": "TEV TA-680DATA-680DA 8吋220W主動式擴音喇叭 無線傳輸不延遲(金嗓Super700/音圓PARTY-7000專用)",
+      "price": 37998,
+      "url": "https://24h.pchome.com.tw/prod/DMAAFM-A900JJPJ6",
+      "reason": "組合包/配件（含「喇叭」）"
+    },
+    {
+      "product_id": "PARTY7000-full",
+      "platform": "pchome",
+      "title": "TEV TA-780DA 10吋300W主動式擴音喇叭 無線傳輸不延遲 金嗓Super700/音圓PARTY-7000專用",
+      "price": 45998,
+      "url": "https://24h.pchome.com.tw/prod/DMAAPB-A900JJPKD",
+      "reason": "組合包/配件（含「喇叭」）"
+    },
+    {
+      "product_id": "PARTY7000-full",
+      "platform": "pchome",
+      "title": "Ya-ko SUB-880 八吋專業主動式喇叭(音圓PARTY-7000 / N2-800 專用版)",
+      "price": 13500,
+      "url": "https://24h.pchome.com.tw/prod/DMAAO8-A900KBLQA",
+      "reason": "組合包/配件（含「喇叭」）"
+    },
+    {
+      "product_id": "PARTY7000-std",
+      "platform": "pchome",
+      "title": "PARTY-7000 4TB移動攜帶式點歌機(超值全配 40CH自動對頻無線麥克風)",
+      "price": 64800,
+      "url": "https://24h.pchome.com.tw/prod/DMAFKG-A900HQ56E",
+      "reason": "版名無法確定對應 variant（超值全配），需人工判斷"
+    },
+    {
+      "product_id": "PARTY7000-std",
+      "platform": "pchome",
+      "title": "PARTY-7000 語音操作點播+連網APP點播 大功率播放 2支無線麥克風",
+      "price": 62000,
+      "url": "https://24h.pchome.com.tw/prod/DMAFKG-A900HQ56D",
+      "reason": "組合包（「+」後面接喇叭/擴大機/品牌加購品）"
+    },
+    {
+      "product_id": "PARTY7000-std",
+      "platform": "pchome",
+      "title": "PARTY-7000 多功能KTV伴唱機+MusicKing 08PRO 8吋充電攜帶型擴音喇叭 大功率擴音喇叭組合",
+      "price": 76800,
+      "url": "https://24h.pchome.com.tw/prod/DMAANQ-A900IJU68",
+      "reason": "組合包/配件（含「喇叭」）"
+    },
+    {
+      "product_id": "PARTY7000-std",
+      "platform": "pchome",
+      "title": "PARTY-7000 多功能KTV伴唱機+MusicKing 08PRO 8吋充電攜帶型擴音喇叭 大功率擴音喇叭組合",
+      "price": 74000,
+      "url": "https://24h.pchome.com.tw/prod/DMAANQ-A900IJU5J",
+      "reason": "組合包/配件（含「喇叭」）"
+    },
+    {
+      "product_id": "PARTY7000-std",
+      "platform": "pchome",
+      "title": "PARTY-7000 語音操作點播+連網APP點播 大功率播放 2支無線麥克風",
+      "price": 72000,
+      "url": "https://24h.pchome.com.tw/prod/DMAFKG-A900HQ56U",
+      "reason": "組合包（「+」後面接喇叭/擴大機/品牌加購品）"
+    },
+    {
+      "product_id": "PARTY7000-std",
+      "platform": "pchome",
+      "title": "PARTY-7000 多功能KTV伴唱機+美華SS900P 15吋低音轟天雷喇叭 大功率擴音喇叭組合",
+      "price": 81000,
+      "url": "https://24h.pchome.com.tw/prod/DMAANQ-A900IJLZK",
+      "reason": "組合包/配件（含「喇叭」）"
+    },
+    {
+      "product_id": "PARTY7000-std",
+      "platform": "pchome",
+      "title": "PARTY-7000 多功能KTV伴唱機+MIPRO MA-929 雙8吋低音 豪華旗艦級擴音喇叭 大功率擴音喇叭組合",
+      "price": 120300,
+      "url": "https://24h.pchome.com.tw/prod/DMAANQ-A900IJLUN",
+      "reason": "組合包/配件（含「喇叭」）"
+    },
+    {
+      "product_id": "PARTY7000-std",
+      "platform": "pchome",
+      "title": "PARTY-7000 多功能KTV伴唱機+MusicKing 08PRO 8吋充電攜帶型擴音喇叭 大功率擴音喇叭組合",
+      "price": 84500,
+      "url": "https://24h.pchome.com.tw/prod/DMAANQ-A900IJU6A",
+      "reason": "組合包/配件（含「喇叭」）"
+    },
+    {
+      "product_id": "PARTY7000-std",
+      "platform": "pchome",
+      "title": "PARTY-7000 多功能KTV伴唱機+美華SS900P 15吋低音轟天雷喇叭 大功率擴音喇叭組合",
+      "price": 83800,
+      "url": "https://24h.pchome.com.tw/prod/DMAANQ-A900IJM7Y",
+      "reason": "組合包/配件（含「喇叭」）"
+    },
+    {
+      "product_id": "PARTY7000-std",
+      "platform": "pchome",
+      "title": "PARTY-7000 語音操作點播+連網APP點播 大功率播放 錄音簡譜評分功能超齊全",
+      "price": 80500,
+      "url": "https://24h.pchome.com.tw/prod/DMAANQ-A900IJOBN",
+      "reason": "未含 variant 關鍵字（需含任一：標配 / 標準全配）"
+    },
+    {
+      "product_id": "PARTY7000-std",
+      "platform": "pchome",
+      "title": "PARTY-7000 多功能KTV伴唱機+JBL PartyBox STAGE 320 派對燈光喇叭 大功率擴音喇叭組合",
+      "price": 88000,
+      "url": "https://24h.pchome.com.tw/prod/DMAANQ-A900IJMDL",
+      "reason": "組合包/配件（含「JBL」）"
+    },
+    {
+      "product_id": "PARTY7000-std",
+      "platform": "pchome",
+      "title": "PARTY7000 4TB硬碟語音操作點播+連網APP點播 大功率播放 2支無線麥克風",
+      "price": 74200,
+      "url": "https://24h.pchome.com.tw/prod/DMAANQ-A900J40AT",
+      "reason": "組合包（「+」後面接喇叭/擴大機/品牌加購品）"
+    },
+    {
+      "product_id": "PARTY7000-std",
+      "platform": "pchome",
+      "title": "PARTY-7000 語音操作點播+連網APP點播 大功率播放 錄音簡譜評分功能超齊全",
+      "price": 75500,
+      "url": "https://24h.pchome.com.tw/prod/DMAANQ-A900IJO4H",
+      "reason": "未含 variant 關鍵字（需含任一：標配 / 標準全配）"
+    },
+    {
+      "product_id": "PARTY7000-std",
+      "platform": "pchome",
+      "title": "PARTY-7000 多功能KTV伴唱機+MIPRO MA-929 雙8吋低音 豪華旗艦級擴音喇叭 大功率擴音喇叭組合",
+      "price": 117500,
+      "url": "https://24h.pchome.com.tw/prod/DMAANQ-A900IJLU8",
+      "reason": "組合包/配件（含「喇叭」）"
+    },
+    {
+      "product_id": "PARTY7000-std",
+      "platform": "pchome",
+      "title": "PARTY-7000 語音操作點播+連網APP點播 大功率播放 2支無線麥克風",
+      "price": 71200,
+      "url": "https://24h.pchome.com.tw/prod/DMAANQ-A900IJNIB",
+      "reason": "組合包（「+」後面接喇叭/擴大機/品牌加購品）"
+    },
+    {
+      "product_id": "PARTY7000-std",
+      "platform": "pchome",
+      "title": "PARTY-7000 多功能KTV伴唱機+JBL PartyBox STAGE 320 派對燈光喇叭 大功率擴音喇叭組合",
+      "price": 89300,
+      "url": "https://24h.pchome.com.tw/prod/DMAANQ-A900IJMFY",
+      "reason": "組合包/配件（含「JBL」）"
+    },
+    {
+      "product_id": "PARTY7000-std",
+      "platform": "pchome",
+      "title": "PARTY-7000 4TB硬碟語音操作點播+連網APP點播 大功率播放 2支無線麥克風",
+      "price": 67500,
+      "url": "https://24h.pchome.com.tw/prod/DMAANQ-A900J40CC",
+      "reason": "組合包（「+」後面接喇叭/擴大機/品牌加購品）"
+    },
+    {
+      "product_id": "PARTY7000-std",
+      "platform": "pchome",
+      "title": "PARTY-7000 4TB硬碟語音操作點播+連網APP點播 大功率播放 2支無線麥克風",
+      "price": 75000,
+      "url": "https://24h.pchome.com.tw/prod/DMAANQ-A900J40CA",
+      "reason": "組合包（「+」後面接喇叭/擴大機/品牌加購品）"
+    },
+    {
+      "product_id": "PARTY7000-std",
+      "platform": "pchome",
+      "title": "PARTY-7000 多功能KTV伴唱機+JBL PartyBox STAGE 320 派對燈光喇叭 大功率擴音喇叭組合",
+      "price": 97000,
+      "url": "https://24h.pchome.com.tw/prod/DMAANQ-A900IJMGK",
+      "reason": "組合包/配件（含「JBL」）"
+    },
+    {
+      "product_id": "PARTY7000-std",
+      "platform": "pchome",
+      "title": "PARTY-7000 多功能KTV伴唱機+MIPRO MA-808 10吋低音 震撼級擴音喇叭 大功率擴音喇叭組合",
+      "price": 122500,
+      "url": "https://24h.pchome.com.tw/prod/DMAANQ-A900IJLZ3",
+      "reason": "組合包/配件（含「喇叭」）"
+    },
+    {
+      "product_id": "PARTY7000-std",
+      "platform": "pchome",
+      "title": "PARTY-7000 多功能KTV伴唱機+美華SS900P 15吋低音轟天雷喇叭 大功率擴音喇叭組合",
+      "price": 91500,
+      "url": "https://24h.pchome.com.tw/prod/DMAANQ-A900IJMAT",
+      "reason": "組合包/配件（含「喇叭」）"
+    },
+    {
+      "product_id": "PARTY7000-std",
+      "platform": "pchome",
+      "title": "PARTY-7000 多功能KTV伴唱機+MIPRO MA-808 10吋低音 震撼級擴音喇叭 大功率擴音喇叭組合",
+      "price": 112000,
+      "url": "https://24h.pchome.com.tw/prod/DMAANQ-A900IJLWA",
+      "reason": "組合包/配件（含「喇叭」）"
+    },
+    {
+      "product_id": "PARTY7000-std",
+      "platform": "pchome",
+      "title": "PARTY-7000 語音操作點播+連網APP點播 大功率播放 錄音簡譜評分功能超齊全",
+      "price": 73500,
+      "url": "https://24h.pchome.com.tw/prod/DMAANQ-A900IJNZM",
+      "reason": "未含 variant 關鍵字（需含任一：標配 / 標準全配）"
+    },
+    {
+      "product_id": "PARTY7000-std",
+      "platform": "pchome",
+      "title": "PARTY-7000 語音操作點播+連網APP點播 大功率播放 錄音簡譜評分功能超齊全",
+      "price": 78500,
+      "url": "https://24h.pchome.com.tw/prod/DMAANQ-A900IJOBD",
+      "reason": "未含 variant 關鍵字（需含任一：標配 / 標準全配）"
+    },
+    {
+      "product_id": "PARTY7000-std",
+      "platform": "pchome",
+      "title": "PARTY-7000 語音操作點播+連網APP點播 大功率播放 錄音簡譜評分功能超齊全",
+      "price": 76500,
+      "url": "https://24h.pchome.com.tw/prod/DMAANQ-A900IJO5E",
+      "reason": "未含 variant 關鍵字（需含任一：標配 / 標準全配）"
+    },
+    {
+      "product_id": "PARTY7000-std",
+      "platform": "pchome",
+      "title": "PARTY-7000 語音操作點播+連網APP點播 大功率播放 錄音簡譜評分功能超齊全",
+      "price": 76500,
+      "url": "https://24h.pchome.com.tw/prod/DMAANQ-A900IJO6J",
+      "reason": "未含 variant 關鍵字（需含任一：標配 / 標準全配）"
+    },
+    {
+      "product_id": "PARTY7000-std",
+      "platform": "pchome",
+      "title": "PARTY-7000 多功能KTV伴唱機+MIPRO MA-808 10吋低音 震撼級擴音喇叭 大功率擴音喇叭組合",
+      "price": 114800,
+      "url": "https://24h.pchome.com.tw/prod/DMAANQ-A900IJLXO",
+      "reason": "組合包/配件（含「喇叭」）"
+    },
+    {
+      "product_id": "PARTY7000-std",
+      "platform": "pchome",
+      "title": "PARTY-7000 多功能KTV伴唱機+MIPRO MA-708 8吋低音 專業級擴音喇叭 大功率擴音喇叭組合",
+      "price": 102500,
+      "url": "https://24h.pchome.com.tw/prod/DMAANQ-A900IJLWH",
+      "reason": "組合包/配件（含「喇叭」）"
+    },
+    {
+      "product_id": "PARTY7000-std",
+      "platform": "pchome",
+      "title": "PARTY-7000 多功能KTV伴唱機+MIPRO MA-708 8吋低音 專業級擴音喇叭 大功率擴音喇叭組合",
+      "price": 92000,
+      "url": "https://24h.pchome.com.tw/prod/DMAANQ-A900IJLUY",
+      "reason": "組合包/配件（含「喇叭」）"
+    },
+    {
+      "product_id": "PARTY7000-std",
+      "platform": "pchome",
+      "title": "PARTY-7000 多功能KTV伴唱機+MIPRO MA-708 8吋低音 專業級擴音喇叭 大功率擴音喇叭組合",
+      "price": 94800,
+      "url": "https://24h.pchome.com.tw/prod/DMAANQ-A900IJLVO",
+      "reason": "組合包/配件（含「喇叭」）"
+    },
+    {
+      "product_id": "PARTY7000-std",
+      "platform": "pchome",
+      "title": "PARTY-7000 可攜帶式KTV點歌機 JBL Partybox320可攜式擴音喇叭",
+      "price": 87500,
+      "url": "https://24h.pchome.com.tw/prod/DMAANQ-A900HSALT",
+      "reason": "組合包/配件（含「JBL」）"
+    },
+    {
+      "product_id": "PARTY7000-std",
+      "platform": "pchome",
+      "title": "PARTY-7000 多功能KTV伴唱機+MIPRO MA-929 雙8吋低音 豪華旗艦級擴音喇叭 大功率擴音喇叭組合",
+      "price": 128000,
+      "url": "https://24h.pchome.com.tw/prod/DMAANQ-A900IJLUW",
+      "reason": "組合包/配件（含「喇叭」）"
+    },
+    {
+      "product_id": "PARTY7000-std",
+      "platform": "pchome",
+      "title": "原廠配件 PARTY7000 N2-800 移動式伴唱機專用抽取電池",
+      "price": 3900,
+      "url": "https://24h.pchome.com.tw/prod/DMAANQ-A900JY1UU",
+      "reason": "組合包/配件（含「原廠配件」）"
+    },
+    {
+      "product_id": "PARTY7000-std",
+      "platform": "pchome",
+      "title": "原廠配件 PARTY7000 N2-800專用攜行保護收納揹袋背包",
+      "price": 2900,
+      "url": "https://24h.pchome.com.tw/prod/DMAANQ-A900JY1UF",
+      "reason": "組合包/配件（含「原廠配件」）"
+    },
+    {
+      "product_id": "PARTY7000-std",
+      "platform": "pchome",
+      "title": "原廠配件 PARTY7000 N2-800 移動式伴唱機專用三腳架(含收納提袋)",
+      "price": 1600,
+      "url": "https://24h.pchome.com.tw/prod/DMAANQ-A900JY1US",
+      "reason": "組合包/配件（含「三腳架」）"
+    },
+    {
+      "product_id": "PARTY7000-std",
+      "platform": "pchome",
+      "title": "TA-680IDA 8吋180W 主動式喇叭(金嗓SuperSong700+/音圓PARTY-7000 專用主動式擴音喇叭)",
+      "price": 29998,
+      "url": "https://24h.pchome.com.tw/prod/DMAFL9-A900FRV5J",
+      "reason": "組合包/配件（含「喇叭」）"
+    },
+    {
+      "product_id": "PARTY7000-std",
+      "platform": "pchome",
+      "title": "TEV TA-680DATA-680DA 8吋220W主動式擴音喇叭 無線傳輸不延遲(金嗓Super700/音圓PARTY-7000專用)",
+      "price": 37998,
+      "url": "https://24h.pchome.com.tw/prod/DMAAFM-A900JJPJ6",
+      "reason": "組合包/配件（含「喇叭」）"
+    },
+    {
+      "product_id": "PARTY7000-std",
+      "platform": "pchome",
+      "title": "TEV TA-780DA 10吋300W主動式擴音喇叭 無線傳輸不延遲 金嗓Super700/音圓PARTY-7000專用",
+      "price": 45998,
+      "url": "https://24h.pchome.com.tw/prod/DMAAPB-A900JJPKD",
+      "reason": "組合包/配件（含「喇叭」）"
+    },
+    {
+      "product_id": "PARTY7000-std",
+      "platform": "pchome",
+      "title": "Ya-ko SUB-880 八吋專業主動式喇叭(音圓PARTY-7000 / N2-800 專用版)",
+      "price": 13500,
+      "url": "https://24h.pchome.com.tw/prod/DMAAO8-A900KBLQA",
+      "reason": "組合包/配件（含「喇叭」）"
+    },
+    {
+      "product_id": "N2-800-full",
+      "platform": "pchome",
+      "title": "IN-YUAN N2-800 4TB 行動點歌伴唱機 (YouTube影音點播/音響設備)",
+      "price": 62000,
+      "url": "https://24h.pchome.com.tw/prod/DMAANQ-A900J97K5",
+      "reason": "組合包/配件（含「音響設備」）"
+    },
+    {
+      "product_id": "N2-800-full",
+      "platform": "pchome",
+      "title": "N2-800 簡易輕鬆操作介面 連網APP點播 大功率播放 2支無線麥克風",
+      "price": 72500,
+      "url": "https://24h.pchome.com.tw/prod/DMAANQ-A900IJRPS",
+      "reason": "未含 variant 關鍵字（需含任一：大全配 / 豪華全配）"
+    },
+    {
+      "product_id": "N2-800-full",
+      "platform": "pchome",
+      "title": "N2-800 簡易輕鬆操作介面 連網APP點播 大功率播放 2支無線麥克風",
+      "price": 71500,
+      "url": "https://24h.pchome.com.tw/prod/DMAANQ-A900IJRRH",
+      "reason": "未含 variant 關鍵字（需含任一：大全配 / 豪華全配）"
+    },
+    {
+      "product_id": "N2-800-full",
+      "platform": "pchome",
+      "title": "N2-800 簡易輕鬆操作介面 連網APP點播 大功率播放 2支無線麥克風",
+      "price": 76500,
+      "url": "https://24h.pchome.com.tw/prod/DMAANQ-A900IJRRL",
+      "reason": "未含 variant 關鍵字（需含任一：大全配 / 豪華全配）"
+    },
+    {
+      "product_id": "N2-800-full",
+      "platform": "pchome",
+      "title": "N2-800 簡易輕鬆操作介面 連網APP點播 大功率播放 2支無線麥克風",
+      "price": 71500,
+      "url": "https://24h.pchome.com.tw/prod/DMAANQ-A900IJRRJ",
+      "reason": "未含 variant 關鍵字（需含任一：大全配 / 豪華全配）"
+    },
+    {
+      "product_id": "N2-800-full",
+      "platform": "pchome",
+      "title": "N2-800 簡易輕鬆操作介面 連網APP點播 大功率播放 2支無線麥克風",
+      "price": 72500,
+      "url": "https://24h.pchome.com.tw/prod/DMAANQ-A900IJRQX",
+      "reason": "未含 variant 關鍵字（需含任一：大全配 / 豪華全配）"
+    },
+    {
+      "product_id": "N2-800-full",
+      "platform": "pchome",
+      "title": "N2-800 行動點歌機專用鋰電池",
+      "price": 4500,
+      "url": "https://24h.pchome.com.tw/prod/DMAAFM-A900J98SU",
+      "reason": "未含 variant 關鍵字（需含任一：大全配 / 豪華全配）"
+    },
+    {
+      "product_id": "N2-800-full",
+      "platform": "pchome",
+      "title": "N2-800 手提式行動伴唱點歌機4TB 移動式KTV",
+      "price": 58000,
+      "url": "https://24h.pchome.com.tw/prod/DMAAHB-A900K8UNL",
+      "reason": "未含 variant 關鍵字（需含任一：大全配 / 豪華全配）"
+    },
+    {
+      "product_id": "N2-800-full",
+      "platform": "pchome",
+      "title": "N2-800 簡易輕鬆操作介面 連網APP點播 大功率播放 2支無線麥克風",
+      "price": 67200,
+      "url": "https://24h.pchome.com.tw/prod/DMAANQ-A900IJRQ0",
+      "reason": "未含 variant 關鍵字（需含任一：大全配 / 豪華全配）"
+    },
+    {
+      "product_id": "N2-800-full",
+      "platform": "pchome",
+      "title": "N2-800 簡易輕鬆操作介面 連網APP點播 大功率播放 2支無線麥克風",
+      "price": 69500,
+      "url": "https://24h.pchome.com.tw/prod/DMAANQ-A900IJRRG",
+      "reason": "未含 variant 關鍵字（需含任一：大全配 / 豪華全配）"
+    },
+    {
+      "product_id": "N2-800-full",
+      "platform": "pchome",
+      "title": "N2-800 簡易輕鬆操作介面 連網APP點播 大功率播放 2支無線麥克風",
+      "price": 58000,
+      "url": "https://24h.pchome.com.tw/prod/DMAANQ-A900IJOX1",
+      "reason": "未含 variant 關鍵字（需含任一：大全配 / 豪華全配）"
+    },
+    {
+      "product_id": "N2-800-full",
+      "platform": "pchome",
+      "title": "N2-800 簡易輕鬆操作介面 連網APP點播 大功率播放 2支無線麥克風",
+      "price": 60800,
+      "url": "https://24h.pchome.com.tw/prod/DMAANQ-A900IJRPZ",
+      "reason": "未含 variant 關鍵字（需含任一：大全配 / 豪華全配）"
+    },
+    {
+      "product_id": "N2-800-full",
+      "platform": "pchome",
+      "title": "N2-800 簡易輕鬆操作介面 連網APP點播 大功率播放 2支無線麥克風",
+      "price": 68500,
+      "url": "https://24h.pchome.com.tw/prod/DMAANQ-A900IJRQ1",
+      "reason": "未含 variant 關鍵字（需含任一：大全配 / 豪華全配）"
+    },
+    {
+      "product_id": "N2-800-full",
+      "platform": "pchome",
+      "title": "原廠配件 PARTY7000 N2-800 移動式伴唱機專用抽取電池",
+      "price": 3900,
+      "url": "https://24h.pchome.com.tw/prod/DMAANQ-A900JY1UU",
+      "reason": "標題主型號是別款（PARTY7000），本款僅在後面提及"
+    },
+    {
+      "product_id": "N2-800-full",
+      "platform": "pchome",
+      "title": "原廠配件 PARTY7000 N2-800專用攜行保護收納揹袋背包",
+      "price": 2900,
+      "url": "https://24h.pchome.com.tw/prod/DMAANQ-A900JY1UF",
+      "reason": "標題主型號是別款（PARTY7000），本款僅在後面提及"
+    },
+    {
+      "product_id": "N2-800-full",
+      "platform": "pchome",
+      "title": "N2-800 多功能KTV伴唱機+MIPRO MA-929 雙8吋低音 豪華旗艦級擴音喇叭 大功率擴音喇叭組合",
+      "price": 108500,
+      "url": "https://24h.pchome.com.tw/prod/DMAANQ-A900IJRUL",
+      "reason": "組合包/配件（含「喇叭」）"
+    },
+    {
+      "product_id": "N2-800-full",
+      "platform": "pchome",
+      "title": "N2-800 多功能KTV伴唱機+MIPRO MA-929 雙8吋低音 豪華旗艦級擴音喇叭 大功率擴音喇叭組合",
+      "price": 116300,
+      "url": "https://24h.pchome.com.tw/prod/DMAANQ-A900IJRTZ",
+      "reason": "組合包/配件（含「喇叭」）"
+    },
+    {
+      "product_id": "N2-800-full",
+      "platform": "pchome",
+      "title": "N2-800 多功能KTV伴唱機+美華SS900P 15吋低音轟天雷喇叭 大功率擴音喇叭組合",
+      "price": 88000,
+      "url": "https://24h.pchome.com.tw/prod/DMAANQ-A900IJRST",
+      "reason": "組合包/配件（含「喇叭」）"
+    },
+    {
+      "product_id": "N2-800-full",
+      "platform": "pchome",
+      "title": "N2-800 多功能KTV伴唱機+MIPRO MA-808 10吋低音 震撼級擴音喇叭 大功率擴音喇叭組合",
+      "price": 108500,
+      "url": "https://24h.pchome.com.tw/prod/DMAANQ-A900IJRUD",
+      "reason": "組合包/配件（含「喇叭」）"
+    },
+    {
+      "product_id": "N2-800-full",
+      "platform": "pchome",
+      "title": "N2-800 多功能KTV伴唱機+MIPRO MA-708 8吋低音 專業級擴音喇叭 大功率擴音喇叭組合",
+      "price": 98500,
+      "url": "https://24h.pchome.com.tw/prod/DMAANQ-A900IJRTK",
+      "reason": "組合包/配件（含「喇叭」）"
+    },
+    {
+      "product_id": "N2-800-full",
+      "platform": "pchome",
+      "title": "N2-800 多功能KTV伴唱機+MIPRO MA-808 10吋低音 震撼級擴音喇叭 大功率擴音喇叭組合",
+      "price": 111300,
+      "url": "https://24h.pchome.com.tw/prod/DMAANQ-A900IJRUE",
+      "reason": "組合包/配件（含「喇叭」）"
+    },
+    {
+      "product_id": "N2-800-full",
+      "platform": "pchome",
+      "title": "N2-800 多功能KTV伴唱機+MIPRO MA-708 8吋低音 專業級擴音喇叭 大功率擴音喇叭組合",
+      "price": 90800,
+      "url": "https://24h.pchome.com.tw/prod/DMAANQ-A900IJRTJ",
+      "reason": "組合包/配件（含「喇叭」）"
+    },
+    {
+      "product_id": "N2-800-full",
+      "platform": "pchome",
+      "title": "N2-800 多功能KTV伴唱機+MIPRO MA-929 雙8吋低音 豪華旗艦級擴音喇叭 大功率擴音喇叭組合",
+      "price": 124000,
+      "url": "https://24h.pchome.com.tw/prod/DMAANQ-A900IJRU0",
+      "reason": "組合包/配件（含「喇叭」）"
+    },
+    {
+      "product_id": "N2-800-full",
+      "platform": "pchome",
+      "title": "原廠配件 PARTY7000 N2-800 移動式伴唱機專用三腳架(含收納提袋)",
+      "price": 1600,
+      "url": "https://24h.pchome.com.tw/prod/DMAANQ-A900JY1US",
+      "reason": "標題主型號是別款（PARTY7000），本款僅在後面提及"
+    },
+    {
+      "product_id": "N2-800-full",
+      "platform": "pchome",
+      "title": "N2-800 多功能KTV伴唱機+MIPRO MA-808 10吋低音 震撼級擴音喇叭 大功率擴音喇叭組合",
+      "price": 119000,
+      "url": "https://24h.pchome.com.tw/prod/DMAANQ-A900IJRUF",
+      "reason": "組合包/配件（含「喇叭」）"
+    },
+    {
+      "product_id": "N2-800-full",
+      "platform": "pchome",
+      "title": "IN-YUAN 音圓 行動點歌機 行動KTV N2-800",
+      "price": 62000,
+      "url": "https://24h.pchome.com.tw/prod/DMBM1D-A900J93NN",
+      "reason": "未含 variant 關鍵字（需含任一：大全配 / 豪華全配）"
+    },
+    {
+      "product_id": "N2-800-full",
+      "platform": "pchome",
+      "title": "Ya-ko SUB-880 八吋專業主動式喇叭(音圓PARTY-7000 / N2-800 專用版)",
+      "price": 13500,
+      "url": "https://24h.pchome.com.tw/prod/DMAAO8-A900KBLQA",
+      "reason": "標題主型號是別款（PARTY7000），本款僅在後面提及"
+    },
+    {
+      "product_id": "N2-800-std",
+      "platform": "pchome",
+      "title": "IN-YUAN N2-800 4TB 行動點歌伴唱機 (YouTube影音點播/音響設備)",
+      "price": 62000,
+      "url": "https://24h.pchome.com.tw/prod/DMAANQ-A900J97K5",
+      "reason": "組合包/配件（含「音響設備」）"
+    },
+    {
+      "product_id": "N2-800-std",
+      "platform": "pchome",
+      "title": "N2-800 簡易輕鬆操作介面 連網APP點播 大功率播放 2支無線麥克風",
+      "price": 72500,
+      "url": "https://24h.pchome.com.tw/prod/DMAANQ-A900IJRPS",
+      "reason": "未含 variant 關鍵字（需含任一：標配 / 標準全配）"
+    },
+    {
+      "product_id": "N2-800-std",
+      "platform": "pchome",
+      "title": "N2-800 簡易輕鬆操作介面 連網APP點播 大功率播放 2支無線麥克風",
+      "price": 71500,
+      "url": "https://24h.pchome.com.tw/prod/DMAANQ-A900IJRRH",
+      "reason": "未含 variant 關鍵字（需含任一：標配 / 標準全配）"
+    },
+    {
+      "product_id": "N2-800-std",
+      "platform": "pchome",
+      "title": "N2-800 簡易輕鬆操作介面 連網APP點播 大功率播放 2支無線麥克風",
+      "price": 76500,
+      "url": "https://24h.pchome.com.tw/prod/DMAANQ-A900IJRRL",
+      "reason": "未含 variant 關鍵字（需含任一：標配 / 標準全配）"
+    },
+    {
+      "product_id": "N2-800-std",
+      "platform": "pchome",
+      "title": "N2-800 簡易輕鬆操作介面 連網APP點播 大功率播放 2支無線麥克風",
+      "price": 71500,
+      "url": "https://24h.pchome.com.tw/prod/DMAANQ-A900IJRRJ",
+      "reason": "未含 variant 關鍵字（需含任一：標配 / 標準全配）"
+    },
+    {
+      "product_id": "N2-800-std",
+      "platform": "pchome",
+      "title": "N2-800 簡易輕鬆操作介面 連網APP點播 大功率播放 2支無線麥克風",
+      "price": 72500,
+      "url": "https://24h.pchome.com.tw/prod/DMAANQ-A900IJRQX",
+      "reason": "未含 variant 關鍵字（需含任一：標配 / 標準全配）"
+    },
+    {
+      "product_id": "N2-800-std",
+      "platform": "pchome",
+      "title": "N2-800 行動點歌機專用鋰電池",
+      "price": 4500,
+      "url": "https://24h.pchome.com.tw/prod/DMAAFM-A900J98SU",
+      "reason": "未含 variant 關鍵字（需含任一：標配 / 標準全配）"
+    },
+    {
+      "product_id": "N2-800-std",
+      "platform": "pchome",
+      "title": "N2-800 手提式行動伴唱點歌機4TB 移動式KTV",
+      "price": 58000,
+      "url": "https://24h.pchome.com.tw/prod/DMAAHB-A900K8UNL",
+      "reason": "未含 variant 關鍵字（需含任一：標配 / 標準全配）"
+    },
+    {
+      "product_id": "N2-800-std",
+      "platform": "pchome",
+      "title": "N2-800 簡易輕鬆操作介面 連網APP點播 大功率播放 2支無線麥克風",
+      "price": 67200,
+      "url": "https://24h.pchome.com.tw/prod/DMAANQ-A900IJRQ0",
+      "reason": "未含 variant 關鍵字（需含任一：標配 / 標準全配）"
+    },
+    {
+      "product_id": "N2-800-std",
+      "platform": "pchome",
+      "title": "N2-800 簡易輕鬆操作介面 連網APP點播 大功率播放 2支無線麥克風",
+      "price": 69500,
+      "url": "https://24h.pchome.com.tw/prod/DMAANQ-A900IJRRG",
+      "reason": "未含 variant 關鍵字（需含任一：標配 / 標準全配）"
+    },
+    {
+      "product_id": "N2-800-std",
+      "platform": "pchome",
+      "title": "N2-800 簡易輕鬆操作介面 連網APP點播 大功率播放 2支無線麥克風",
+      "price": 58000,
+      "url": "https://24h.pchome.com.tw/prod/DMAANQ-A900IJOX1",
+      "reason": "未含 variant 關鍵字（需含任一：標配 / 標準全配）"
+    },
+    {
+      "product_id": "N2-800-std",
+      "platform": "pchome",
+      "title": "N2-800 簡易輕鬆操作介面 連網APP點播 大功率播放 2支無線麥克風",
+      "price": 60800,
+      "url": "https://24h.pchome.com.tw/prod/DMAANQ-A900IJRPZ",
+      "reason": "未含 variant 關鍵字（需含任一：標配 / 標準全配）"
+    },
+    {
+      "product_id": "N2-800-std",
+      "platform": "pchome",
+      "title": "N2-800 簡易輕鬆操作介面 連網APP點播 大功率播放 2支無線麥克風",
+      "price": 68500,
+      "url": "https://24h.pchome.com.tw/prod/DMAANQ-A900IJRQ1",
+      "reason": "未含 variant 關鍵字（需含任一：標配 / 標準全配）"
+    },
+    {
+      "product_id": "N2-800-std",
+      "platform": "pchome",
+      "title": "原廠配件 PARTY7000 N2-800 移動式伴唱機專用抽取電池",
+      "price": 3900,
+      "url": "https://24h.pchome.com.tw/prod/DMAANQ-A900JY1UU",
+      "reason": "標題主型號是別款（PARTY7000），本款僅在後面提及"
+    },
+    {
+      "product_id": "N2-800-std",
+      "platform": "pchome",
+      "title": "原廠配件 PARTY7000 N2-800專用攜行保護收納揹袋背包",
+      "price": 2900,
+      "url": "https://24h.pchome.com.tw/prod/DMAANQ-A900JY1UF",
+      "reason": "標題主型號是別款（PARTY7000），本款僅在後面提及"
+    },
+    {
+      "product_id": "N2-800-std",
+      "platform": "pchome",
+      "title": "N2-800 多功能KTV伴唱機+MIPRO MA-929 雙8吋低音 豪華旗艦級擴音喇叭 大功率擴音喇叭組合",
+      "price": 108500,
+      "url": "https://24h.pchome.com.tw/prod/DMAANQ-A900IJRUL",
+      "reason": "組合包/配件（含「喇叭」）"
+    },
+    {
+      "product_id": "N2-800-std",
+      "platform": "pchome",
+      "title": "N2-800 多功能KTV伴唱機+MIPRO MA-929 雙8吋低音 豪華旗艦級擴音喇叭 大功率擴音喇叭組合",
+      "price": 116300,
+      "url": "https://24h.pchome.com.tw/prod/DMAANQ-A900IJRTZ",
+      "reason": "組合包/配件（含「喇叭」）"
+    },
+    {
+      "product_id": "N2-800-std",
+      "platform": "pchome",
+      "title": "N2-800 多功能KTV伴唱機+美華SS900P 15吋低音轟天雷喇叭 大功率擴音喇叭組合",
+      "price": 88000,
+      "url": "https://24h.pchome.com.tw/prod/DMAANQ-A900IJRST",
+      "reason": "組合包/配件（含「喇叭」）"
+    },
+    {
+      "product_id": "N2-800-std",
+      "platform": "pchome",
+      "title": "N2-800 多功能KTV伴唱機+MIPRO MA-808 10吋低音 震撼級擴音喇叭 大功率擴音喇叭組合",
+      "price": 108500,
+      "url": "https://24h.pchome.com.tw/prod/DMAANQ-A900IJRUD",
+      "reason": "組合包/配件（含「喇叭」）"
+    },
+    {
+      "product_id": "N2-800-std",
+      "platform": "pchome",
+      "title": "N2-800 多功能KTV伴唱機+MIPRO MA-708 8吋低音 專業級擴音喇叭 大功率擴音喇叭組合",
+      "price": 98500,
+      "url": "https://24h.pchome.com.tw/prod/DMAANQ-A900IJRTK",
+      "reason": "組合包/配件（含「喇叭」）"
+    },
+    {
+      "product_id": "N2-800-std",
+      "platform": "pchome",
+      "title": "N2-800 多功能KTV伴唱機+MIPRO MA-808 10吋低音 震撼級擴音喇叭 大功率擴音喇叭組合",
+      "price": 111300,
+      "url": "https://24h.pchome.com.tw/prod/DMAANQ-A900IJRUE",
+      "reason": "組合包/配件（含「喇叭」）"
+    },
+    {
+      "product_id": "N2-800-std",
+      "platform": "pchome",
+      "title": "N2-800 多功能KTV伴唱機+MIPRO MA-708 8吋低音 專業級擴音喇叭 大功率擴音喇叭組合",
+      "price": 90800,
+      "url": "https://24h.pchome.com.tw/prod/DMAANQ-A900IJRTJ",
+      "reason": "組合包/配件（含「喇叭」）"
+    },
+    {
+      "product_id": "N2-800-std",
+      "platform": "pchome",
+      "title": "N2-800 多功能KTV伴唱機+MIPRO MA-929 雙8吋低音 豪華旗艦級擴音喇叭 大功率擴音喇叭組合",
+      "price": 124000,
+      "url": "https://24h.pchome.com.tw/prod/DMAANQ-A900IJRU0",
+      "reason": "組合包/配件（含「喇叭」）"
+    },
+    {
+      "product_id": "N2-800-std",
+      "platform": "pchome",
+      "title": "原廠配件 PARTY7000 N2-800 移動式伴唱機專用三腳架(含收納提袋)",
+      "price": 1600,
+      "url": "https://24h.pchome.com.tw/prod/DMAANQ-A900JY1US",
+      "reason": "標題主型號是別款（PARTY7000），本款僅在後面提及"
+    },
+    {
+      "product_id": "N2-800-std",
+      "platform": "pchome",
+      "title": "N2-800 多功能KTV伴唱機+MIPRO MA-808 10吋低音 震撼級擴音喇叭 大功率擴音喇叭組合",
+      "price": 119000,
+      "url": "https://24h.pchome.com.tw/prod/DMAANQ-A900IJRUF",
+      "reason": "組合包/配件（含「喇叭」）"
+    },
+    {
+      "product_id": "N2-800-std",
+      "platform": "pchome",
+      "title": "IN-YUAN 音圓 行動點歌機 行動KTV N2-800",
+      "price": 62000,
+      "url": "https://24h.pchome.com.tw/prod/DMBM1D-A900J93NN",
+      "reason": "未含 variant 關鍵字（需含任一：標配 / 標準全配）"
+    },
+    {
+      "product_id": "N2-800-std",
+      "platform": "pchome",
+      "title": "Ya-ko SUB-880 八吋專業主動式喇叭(音圓PARTY-7000 / N2-800 專用版)",
+      "price": 13500,
+      "url": "https://24h.pchome.com.tw/prod/DMAAO8-A900KBLQA",
+      "reason": "標題主型號是別款（PARTY7000），本款僅在後面提及"
+    },
+    {
+      "product_id": "S2001-STAR55-single",
+      "platform": "pchome",
+      "title": "S-2001 STAR-55 4TB +21.5吋觸控螢幕 智慧電腦伴唱機 MIDI+原聲原影+MP3教唱+錄音錄影簡譜評分",
+      "price": 58890,
+      "url": "https://24h.pchome.com.tw/prod/DMAANQ-A900J419N",
+      "reason": "屬於別的 variant（含「觸控」）"
+    },
+    {
+      "product_id": "S2001-STAR55-touch",
+      "platform": "pchome",
+      "title": "S-2001 STAR-55 4TB 智慧電腦伴唱機 專業MIDI+KTV原聲原影+真實MP3人聲教唱 錄音錄影簡譜評分",
+      "price": 50900,
+      "url": "https://24h.pchome.com.tw/prod/DMAANQ-A900J40HK",
+      "reason": "未含 variant 關鍵字（需含任一：觸控）"
+    },
+    {
+      "product_id": "N2-350-single",
+      "platform": "pchome",
+      "title": "N2-350+ NaGaSaKi BB-1+ROCKIT OK-600+JCT J-9953",
+      "price": 80500,
+      "url": "https://24h.pchome.com.tw/prod/DMAFKG-A900HLCEZ",
+      "reason": "組合包（「+」後面接喇叭/擴大機/品牌加購品）"
+    },
+    {
+      "product_id": "N2-350-single",
+      "platform": "pchome",
+      "title": "N2-350+ NaGaSaKi BB-1+ROCKIT OK-600 2組+JCT J-9953",
+      "price": 85500,
+      "url": "https://24h.pchome.com.tw/prod/DMAFKG-A900HLCFO",
+      "reason": "組合包（「+」後面接喇叭/擴大機/品牌加購品）"
+    },
+    {
+      "product_id": "N2-350-single",
+      "platform": "pchome",
+      "title": "歡唱劇院超值組合 N2-350+JBL BEYOND 3+TDF K-105+JBL VM-300",
+      "price": 138500,
+      "url": "https://24h.pchome.com.tw/prod/DMAFKG-A900H90JY",
+      "reason": "組合包/配件（含「JBL」）"
+    },
+    {
+      "product_id": "N2-350-single",
+      "platform": "pchome",
+      "title": "歡唱劇院超值組合 N2-350+IZZARD HA-500+ENSING ESP-503+JCT J-8100",
+      "price": 105500,
+      "url": "https://24h.pchome.com.tw/prod/DMAFKG-A900H90JX",
+      "reason": "組合包/配件（含「歡唱劇院」）"
+    },
+    {
+      "product_id": "N2-350-single",
+      "platform": "pchome",
+      "title": "歡唱劇院超值組合 N2-350+NaGaSaKi DSP-X1BT+JBL Pasion12+JBL Pasion6+Pasion12SP+JBL VM-300",
+      "price": 186000,
+      "url": "https://24h.pchome.com.tw/prod/DMAFKG-A900HKO12",
+      "reason": "組合包/配件（含「JBL」）"
+    },
+    {
+      "product_id": "N2-350-single",
+      "platform": "pchome",
+      "title": "N2-350+ NaGaSaKi BB-1+Pianor PA-983+ROCKIT OK-600+JCT J-9953",
+      "price": 95500,
+      "url": "https://24h.pchome.com.tw/prod/DMAFKG-A900HLCH7",
+      "reason": "組合包（「+」後面接喇叭/擴大機/品牌加購品）"
+    },
+    {
+      "product_id": "N2-350-single",
+      "platform": "pchome",
+      "title": "歡唱劇院超值組合 N2-350+NaGaSaKi DSP-X1BT+JBL MK12+JBL MK10+JBL VM-300",
+      "price": 165500,
+      "url": "https://24h.pchome.com.tw/prod/DMAFKG-A900HKNYO",
+      "reason": "組合包/配件（含「JBL」）"
+    },
+    {
+      "product_id": "N2-350-single",
+      "platform": "pchome",
+      "title": "歡唱劇院超值組合 N2-350+NaGaSaKi DSP-X1BT+JBL Pasion12+JBL Pasion8+Pasion12SP+JCT J-8100",
+      "price": 171500,
+      "url": "https://24h.pchome.com.tw/prod/DMAFKG-A900HKNZV",
+      "reason": "組合包/配件（含「JBL」）"
+    },
+    {
+      "product_id": "N2-350-single",
+      "platform": "pchome",
+      "title": "歡唱劇院超值組合 N2-350+OKAUDIO DB-9AN+OK-503+TDF M-6+JCT J-8100",
+      "price": 146500,
+      "url": "https://24h.pchome.com.tw/prod/DMAFKG-A900H90K4",
+      "reason": "組合包/配件（含「歡唱劇院」）"
+    },
+    {
+      "product_id": "N2-350-single",
+      "platform": "pchome",
+      "title": "N2-350+Ten Sonic SK-508RM+Pianor AK-605+JCT J-9953 (不含點歌設備)",
+      "price": 87500,
+      "url": "https://24h.pchome.com.tw/prod/DMAFKG-A900HLCG1",
+      "reason": "組合包（「+」後面接喇叭/擴大機/品牌加購品）"
+    },
+    {
+      "product_id": "N2-350-single",
+      "platform": "pchome",
+      "title": "歡唱劇院超值組合 N2-350+NaGaSaKi DSP-X1BT+JBL Ki512+JBL Ki510+Pasion12SP+YAKO AD-100",
+      "price": 200500,
+      "url": "https://24h.pchome.com.tw/prod/DMAFKG-A900HKO20",
+      "reason": "組合包/配件（含「JBL」）"
+    },
+    {
+      "product_id": "N2-350-single",
+      "platform": "pchome",
+      "title": "歡唱劇院超值組合 N2-350+ENSING Pro1(含無線麥克風)+TDF K-105",
+      "price": 109400,
+      "url": "https://24h.pchome.com.tw/prod/DMAFKG-A900H90JM",
+      "reason": "組合包/配件（含「歡唱劇院」）"
+    },
+    {
+      "product_id": "N2-350-single",
+      "platform": "pchome",
+      "title": "歡唱劇院超值組合 N2-350+NaGaSaKi DSP-X1BT+JBL Pasion12+JBL Pasion6+Pasion12SP+JCT J-8100",
+      "price": 164500,
+      "url": "https://24h.pchome.com.tw/prod/DMAFKG-A900HKNZ4",
+      "reason": "組合包/配件（含「JBL」）"
+    },
+    {
+      "product_id": "N2-350-single",
+      "platform": "pchome",
+      "title": "歡唱劇院超值組合 N2-350+NaGaSaKi DSP-X1BT+JBL Pasion12+JBL Pasion8+Pasion12SP+JBL VM-300",
+      "price": 193000,
+      "url": "https://24h.pchome.com.tw/prod/DMAFKG-A900HKO1S",
+      "reason": "組合包/配件（含「JBL」）"
+    },
+    {
+      "product_id": "N2-350-single",
+      "platform": "pchome",
+      "title": "歡唱劇院超值組合 N2-350+NaGaSaKi DSP-X1BT+JBL MK12+JBL MK10+YAKO AD-100",
+      "price": 164500,
+      "url": "https://24h.pchome.com.tw/prod/DMAFKG-A900HKNYM",
+      "reason": "組合包/配件（含「JBL」）"
+    },
+    {
+      "product_id": "N2-350-single",
+      "platform": "pchome",
+      "title": "歡唱劇院超值組合 N2-350+NaGaSaKi DSP-X1BT+BMB CSD-2000+JBL VM-300",
+      "price": 147300,
+      "url": "https://24h.pchome.com.tw/prod/DMAFKG-A900H90K5",
+      "reason": "組合包/配件（含「JBL」）"
+    },
+    {
+      "product_id": "N2-350-single",
+      "platform": "pchome",
+      "title": "歡唱劇院超值組合 N2-350+NaGaSaKi DSP-X1BT+TDF T-158+TDF PA-1004PRO+MACHI MU-3000",
+      "price": 165000,
+      "url": "https://24h.pchome.com.tw/prod/DMAFKG-A900HKNZ6",
+      "reason": "組合包/配件（含「歡唱劇院」）"
+    },
+    {
+      "product_id": "S2001-P268",
+      "platform": "pchome",
+      "title": "S-2001 STAR-55 4TB 智慧電腦伴唱機 專業MIDI+KTV原聲原影+真實MP3人聲教唱 錄音錄影簡譜評分",
+      "price": 50900,
+      "url": "https://24h.pchome.com.tw/prod/DMAANQ-A900J40HK",
+      "reason": "型號不符"
+    },
+    {
+      "product_id": "S2001-P268",
+      "platform": "pchome",
+      "title": "S-2001 STAR-15 4TB 智慧電腦伴唱機 可語音點歌 WIFI 藍芽APP 專業MIDI+KTV原聲原影",
+      "price": 39900,
+      "url": "https://24h.pchome.com.tw/prod/DMAANQ-A900J40DJ",
+      "reason": "型號不符"
+    },
+    {
+      "product_id": "S2001-P268",
+      "platform": "pchome",
+      "title": "S-2001 STAR-15 4TB +21.5吋觸控螢幕 智慧電腦伴唱機 可語音點歌 專業MIDI+KTV原聲原影",
+      "price": 44900,
+      "url": "https://24h.pchome.com.tw/prod/DMAANQ-A900J40L3",
+      "reason": "型號不符"
+    },
+    {
+      "product_id": "S2001-P268",
+      "platform": "pchome",
+      "title": "S-2001 STAR-25 4TB 智慧電腦伴唱機 可語音點歌 WIFI 藍芽APP 專業MIDI+KTV原聲原影",
+      "price": 42900,
+      "url": "https://24h.pchome.com.tw/prod/DMAANQ-A900J40FS",
+      "reason": "型號不符"
+    },
+    {
+      "product_id": "S2001-P268",
+      "platform": "pchome",
+      "title": "S-2001 STAR-25 4TB +21.5吋觸控螢幕 智慧電腦伴唱機 專業MIDI+KTV原聲原影+MP3人聲教唱",
+      "price": 50890,
+      "url": "https://24h.pchome.com.tw/prod/DMAANQ-A900J40T8",
+      "reason": "型號不符"
+    },
+    {
+      "product_id": "S2001-P268",
+      "platform": "pchome",
+      "title": "S-2001 STAR-55 4TB +21.5吋觸控螢幕 智慧電腦伴唱機 MIDI+原聲原影+MP3教唱+錄音錄影簡譜評分",
+      "price": 58890,
+      "url": "https://24h.pchome.com.tw/prod/DMAANQ-A900J419N",
+      "reason": "型號不符"
+    },
+    {
+      "product_id": "S2001-P268",
+      "platform": "pchome",
+      "title": "N2-350 專業型點歌機 4TB硬碟 (Inyuan S-2001)",
+      "price": 47500,
+      "url": "https://24h.pchome.com.tw/prod/DMAFKG-A900AWPUW",
+      "reason": "型號不符"
+    },
+    {
+      "product_id": "S2001-P268",
+      "platform": "pchome",
+      "title": "PARTY-7000 多功能KTV伴唱機+美華SS900P 15吋低音轟天雷喇叭 大功率擴音喇叭組合",
+      "price": 81000,
+      "url": "https://24h.pchome.com.tw/prod/DMAANQ-A900IJLZK",
+      "reason": "型號不符"
+    },
+    {
+      "product_id": "S2001-P268",
+      "platform": "pchome",
+      "title": "PARTY-7000 多功能KTV伴唱機+美華SS900P 15吋低音轟天雷喇叭 大功率擴音喇叭組合",
+      "price": 83800,
+      "url": "https://24h.pchome.com.tw/prod/DMAANQ-A900IJM7Y",
+      "reason": "型號不符"
+    },
+    {
+      "product_id": "S2001-P268",
+      "platform": "pchome",
+      "title": "原廠配件 遙控器 IYR-9903 適用I、M、S、P、BD、B、E、N、N2系列",
+      "price": 1200,
+      "url": "https://24h.pchome.com.tw/prod/DMAANQ-A900JY1UC",
+      "reason": "型號不符"
+    },
+    {
+      "product_id": "S2001-P268",
+      "platform": "pchome",
+      "title": "PARTY-7000 多功能KTV伴唱機+美華SS900P 15吋低音轟天雷喇叭 大功率擴音喇叭組合",
+      "price": 91500,
+      "url": "https://24h.pchome.com.tw/prod/DMAANQ-A900IJMAT",
+      "reason": "型號不符"
+    },
+    {
+      "product_id": "S2001-P268",
+      "platform": "pchome",
+      "title": "STAR-25 鏡面美型點歌機 4TB+觸控螢幕(二選一)+EAGLE EWM-P21V 無線麥克風+PT-BS921 落地式喇叭",
+      "price": 71598,
+      "url": "https://24h.pchome.com.tw/prod/DMAANQ-A900J5NFD",
+      "reason": "型號不符"
+    },
+    {
+      "product_id": "S2001-P268",
+      "platform": "pchome",
+      "title": "STAR-55 鏡面美型點歌機 4TB+觸控螢幕(二選一)+EAGLE EWM-P66U 無線麥克風+PT-BS921 落地式喇叭",
+      "price": 79998,
+      "url": "https://24h.pchome.com.tw/prod/DMAANQ-A900J5PYA",
+      "reason": "型號不符"
+    },
+    {
+      "product_id": "S2001-P268",
+      "platform": "pchome",
+      "title": "STAR-55 鏡面美型點歌機 4TB+觸控螢幕(二選一)+EAGLE EWM-P21V 無線麥克風+PT-BS921 落地式喇叭",
+      "price": 80998,
+      "url": "https://24h.pchome.com.tw/prod/DMAANQ-A900J5Q2C",
+      "reason": "型號不符"
+    },
+    {
+      "product_id": "S2001-P268",
+      "platform": "pchome",
+      "title": "STAR-25 鏡面美型點歌機 4TB+觸控螢幕(二選一)+EAGLE EWM-P66U 無線麥克風+PT-BS921 落地式喇叭",
+      "price": 71098,
+      "url": "https://24h.pchome.com.tw/prod/DMAANQ-A900J5NE2",
+      "reason": "型號不符"
+    },
+    {
+      "product_id": "S2001-P268",
+      "platform": "pchome",
+      "title": "STAR-15 鏡面美型點歌機 4TB+觸控螢幕(二選一)+EAGLE EWM-P66U 無線麥克風+PT-BS921 落地式喇叭",
+      "price": 67098,
+      "url": "https://24h.pchome.com.tw/prod/DMAANQ-A900J55TL",
+      "reason": "型號不符"
+    },
+    {
+      "product_id": "S2001-P268",
+      "platform": "pchome",
+      "title": "STAR-15 鏡面美型點歌機 4TB+觸控螢幕(二選一)+EAGLE EWM-P21V 無線麥克風+PT-BS921 落地式喇叭",
+      "price": 67998,
+      "url": "https://24h.pchome.com.tw/prod/DMAANQ-A900J55XJ",
+      "reason": "型號不符"
+    },
+    {
+      "product_id": "S2001-P268",
+      "platform": "pchome",
+      "title": "STAR-15 鏡面美型卡拉OK點歌機 4TB+BIBLE KS-6060 數位D類擴大機+KTF P-95N 主喇叭",
+      "price": 112598,
+      "url": "https://24h.pchome.com.tw/prod/DMAANQ-A900K3IDP",
+      "reason": "型號不符"
+    },
+    {
+      "product_id": "S2001-P268",
+      "platform": "pchome",
+      "title": "STAR-15 鏡面美型點歌機 4TB+MAKAXA KS-600 數位D類擴大機+KTF P-95N 主喇叭",
+      "price": 121598,
+      "url": "https://24h.pchome.com.tw/prod/DMAANQ-A900KNJPB",
+      "reason": "型號不符"
+    },
+    {
+      "product_id": "S2001-P268",
+      "platform": "pchome",
+      "title": "STAR-55 鏡面美型卡拉OK點歌機 4TB+BIBLE MX-450 四聲道擴大機+KTF P-889 主喇叭",
+      "price": 151598,
+      "url": "https://24h.pchome.com.tw/prod/DMAANQ-A900KSCD1",
+      "reason": "型號不符"
+    },
+    {
+      "product_id": "S2001-P268",
+      "platform": "pchome",
+      "title": "STAR-15 鏡面美型點歌機 4TB+BIBLE MX-450 四聲道擴大機+KTF P-889 主喇叭",
+      "price": 139598,
+      "url": "https://24h.pchome.com.tw/prod/DMAANQ-A900KSCCU",
+      "reason": "型號不符"
+    },
+    {
+      "product_id": "S2001-P268",
+      "platform": "pchome",
+      "title": "STAR-25 鏡面美型點歌機 4TB+BIBLE MX-450 四聲道擴大機+KTF P-95N 主喇叭",
+      "price": 137998,
+      "url": "https://24h.pchome.com.tw/prod/DMAANQ-A900KS4RI",
+      "reason": "型號不符"
+    },
+    {
+      "product_id": "S2001-P268",
+      "platform": "pchome",
+      "title": "STAR-25 鏡面美型卡拉OK點歌機+OK-5AN擴大機+ACT-869(52H/MU120)無線麥克風+P-F28R(黑) 喇叭",
+      "price": 129598,
+      "url": "https://24h.pchome.com.tw/prod/DMAANQ-A900KJOII",
+      "reason": "型號不符"
+    },
+    {
+      "product_id": "S2001-P268",
+      "platform": "pchome",
+      "title": "STAR-25 鏡面美型點歌機 4TB+MAKAXA KS-600 數位D類擴大機+KTF P-95N 主喇叭",
+      "price": 125998,
+      "url": "https://24h.pchome.com.tw/prod/DMAANQ-A900KNJQ8",
+      "reason": "型號不符"
+    },
+    {
+      "product_id": "S2001-P268",
+      "platform": "pchome",
+      "title": "STAR-55 鏡面美型卡拉OK點歌機 4TB+MAKAXA KS-600 數位D類擴大機+KTF P-95N 主喇叭",
+      "price": 133998,
+      "url": "https://24h.pchome.com.tw/prod/DMAANQ-A900KNJQC",
+      "reason": "型號不符"
+    },
+    {
+      "product_id": "S2001-P268",
+      "platform": "pchome",
+      "title": "STAR-25 鏡面美型點歌機 4TB+BIBLE MX-450 四聲道擴大機+KTF P-889 主喇叭",
+      "price": 143998,
+      "url": "https://24h.pchome.com.tw/prod/DMAANQ-A900KSCCX",
+      "reason": "型號不符"
+    },
+    {
+      "product_id": "S2001-P268",
+      "platform": "pchome",
+      "title": "STAR-15 鏡面美型點歌機 4TB+BIBLE MX-450 四聲道擴大機+KTF P-95N 主喇叭",
+      "price": 133598,
+      "url": "https://24h.pchome.com.tw/prod/DMAANQ-A900KS4R9",
+      "reason": "型號不符"
+    },
+    {
+      "product_id": "S2001-P268",
+      "platform": "pchome",
+      "title": "STAR-15 鏡面美型點歌機 4TB+MAKAXA KS-600 數位D類擴大機+Polestar P-F28R(白)主喇叭",
+      "price": 125998,
+      "url": "https://24h.pchome.com.tw/prod/DMAANQ-A900KLT1V",
+      "reason": "型號不符"
+    },
+    {
+      "product_id": "S2001-P268",
+      "platform": "pchome",
+      "title": "STAR-25 鏡面美型點歌機 4TB+MAKAXA KS-600 數位D類擴大機+Polestar P-F28R(黑)主喇叭",
+      "price": 129598,
+      "url": "https://24h.pchome.com.tw/prod/DMAANQ-A900KLSXJ",
+      "reason": "型號不符"
+    },
+    {
+      "product_id": "S2001-P268",
+      "platform": "pchome",
+      "title": "STAR-25 鏡面美型點歌機 4TB+MAKAXA KS-600 數位D類擴大機+Polestar P-F28R(白)主喇叭",
+      "price": 129598,
+      "url": "https://24h.pchome.com.tw/prod/DMAANQ-A900KLT1X",
+      "reason": "型號不符"
+    },
+    {
+      "product_id": "S2001-P268",
+      "platform": "pchome",
+      "title": "STAR-15 鏡面美型點歌機 4TB+MAKAXA KS-600 數位D類擴大機+Polestar P-F28R(黑)主喇叭",
+      "price": 125998,
+      "url": "https://24h.pchome.com.tw/prod/DMAANQ-A900KLSX3",
+      "reason": "型號不符"
+    },
+    {
+      "product_id": "S2001-P268",
+      "platform": "pchome",
+      "title": "STAR-55 鏡面美型卡拉OK點歌機 4TB+MAKAXA KS-600 數位D類擴大機+Polestar P-F28R(黑)主喇叭",
+      "price": 137998,
+      "url": "https://24h.pchome.com.tw/prod/DMAANQ-A900KLSXN",
+      "reason": "型號不符"
+    },
+    {
+      "product_id": "S2001-P268",
+      "platform": "pchome",
+      "title": "STAR-15 鏡面美型卡拉OK點歌機+OK-5AN擴大機+ACT-869(52H/MU120)無線麥克風+P-F28R(黑) 喇叭",
+      "price": 125598,
+      "url": "https://24h.pchome.com.tw/prod/DMAANQ-A900KJOHU",
+      "reason": "型號不符"
+    },
+    {
+      "product_id": "S2001-P268",
+      "platform": "pchome",
+      "title": "STAR-15 鏡面美型卡拉OK點歌機+OK-5AN擴大機+TR-7800(TM-8100)四頻道無線麥克風+P-F28R(黑) 喇叭",
+      "price": 125598,
+      "url": "https://24h.pchome.com.tw/prod/DMAANQ-A900KJP41",
+      "reason": "型號不符"
+    },
+    {
+      "product_id": "S2001-P268",
+      "platform": "pchome",
+      "title": "STAR-25 鏡面美型卡拉OK點歌機+OK-5AN擴大機+TR-7800(TM-8100)四頻道無線麥克風+P-F28R(黑) 喇叭",
+      "price": 129598,
+      "url": "https://24h.pchome.com.tw/prod/DMAANQ-A900KJP45",
+      "reason": "型號不符"
+    },
+    {
+      "product_id": "S2001-P268",
+      "platform": "pchome",
+      "title": "STAR-55 鏡面美型卡拉OK點歌機+OK-5AN擴大機+ACT-869(52H/MU120)無線麥克風+P-F28R(黑) 喇叭",
+      "price": 138098,
+      "url": "https://24h.pchome.com.tw/prod/DMAANQ-A900KJOIJ",
+      "reason": "型號不符"
+    },
+    {
+      "product_id": "S2001-P268",
+      "platform": "pchome",
+      "title": "STAR-15 鏡面美型卡拉OK點歌機 4TB+BIBLE KS-6060 數位D類擴大機+KTF P-889 主喇叭",
+      "price": 116998,
+      "url": "https://24h.pchome.com.tw/prod/DMAANQ-A900K3IP4",
+      "reason": "型號不符"
+    },
+    {
+      "product_id": "S2001-P268",
+      "platform": "pchome",
+      "title": "STAR-25 鏡面美型點歌機 4TB+BIBLE KS-6060 數位D類擴大機+KTF P-95N 主喇叭",
+      "price": 115998,
+      "url": "https://24h.pchome.com.tw/prod/DMAANQ-A900K3IDS",
+      "reason": "型號不符"
+    },
+    {
+      "product_id": "S2001-P268",
+      "platform": "pchome",
+      "title": "STAR-55 鏡面美型卡拉OK點歌機 4TB+BIBLE KS-6060 數位D類擴大機+KTF P-889 主喇叭",
+      "price": 129998,
+      "url": "https://24h.pchome.com.tw/prod/DMAANQ-A900K3ISS",
+      "reason": "型號不符"
+    },
+    {
+      "product_id": "S2001-P268",
+      "platform": "pchome",
+      "title": "STAR-25 鏡面美型點歌機 4TB+BIBLE KS-6060 數位D類擴大機+KTF P-889 主喇叭",
+      "price": 121598,
+      "url": "https://24h.pchome.com.tw/prod/DMAANQ-A900K3IPW",
+      "reason": "型號不符"
+    },
+    {
+      "product_id": "STAR15",
+      "platform": "pchome",
+      "title": "S-2001 STAR-15 4TB +21.5吋觸控螢幕 智慧電腦伴唱機 可語音點歌 專業MIDI+KTV原聲原影",
+      "price": 44900,
+      "url": "https://24h.pchome.com.tw/prod/DMAANQ-A900J40L3",
+      "reason": "屬於別的 variant（含「觸控」）"
+    },
+    {
+      "product_id": "STAR15",
+      "platform": "pchome",
+      "title": "STAR-15 鏡面美型點歌機 4TB+觸控螢幕(二選一)+BIBLE MB-2600 無線麥克風+PT-BS921 落地式喇叭",
+      "price": 71598,
+      "url": "https://24h.pchome.com.tw/prod/DMAANQ-A900J550U",
+      "reason": "組合包/配件（含「喇叭」）"
+    },
+    {
+      "product_id": "STAR15",
+      "platform": "pchome",
+      "title": "STAR-15 鏡面美型點歌機 4TB+觸控螢幕(二選一)+EAGLE EWM-P66U 無線麥克風+PT-BS921 落地式喇叭",
+      "price": 67098,
+      "url": "https://24h.pchome.com.tw/prod/DMAANQ-A900J55TL",
+      "reason": "組合包/配件（含「喇叭」）"
+    },
+    {
+      "product_id": "STAR15",
+      "platform": "pchome",
+      "title": "STAR-15 鏡面美型點歌機 4TB+觸控螢幕(二選一)+BMB WH-210 無線麥克風+PT-BS921 落地式喇叭",
+      "price": 69598,
+      "url": "https://24h.pchome.com.tw/prod/DMAANQ-A900J54R6",
+      "reason": "組合包/配件（含「喇叭」）"
+    },
+    {
+      "product_id": "STAR15",
+      "platform": "pchome",
+      "title": "STAR-15 鏡面美型點歌機 4TB+觸控螢幕(二選一)+EAGLE EWM-P21V 無線麥克風+PT-BS921 落地式喇叭",
+      "price": 67998,
+      "url": "https://24h.pchome.com.tw/prod/DMAANQ-A900J55XJ",
+      "reason": "組合包/配件（含「喇叭」）"
+    },
+    {
+      "product_id": "STAR15",
+      "platform": "pchome",
+      "title": "STAR-15 鏡面美型點歌機 4TB+BIBLE MX-450 四聲道擴大機+Cerwin-Vega XLS-15主喇叭",
+      "price": 188998,
+      "url": "https://24h.pchome.com.tw/prod/DMAANQ-A900KSSFY",
+      "reason": "組合包/配件（含「喇叭」）"
+    },
+    {
+      "product_id": "STAR15",
+      "platform": "pchome",
+      "title": "STAR-15 鏡面美型卡拉OK點歌機+OK-5AN擴大機+TR-7800(TM-8100)四頻道無線麥克風+XLS-15 喇叭",
+      "price": 189598,
+      "url": "https://24h.pchome.com.tw/prod/DMAANQ-A900KK9P6",
+      "reason": "組合包/配件（含「喇叭」）"
+    },
+    {
+      "product_id": "STAR15",
+      "platform": "pchome",
+      "title": "STAR-15 鏡面美型卡拉OK點歌機+OK-5AN擴大機+ACT-869(52H/MU120)無線麥克風+XLS-15 喇叭",
+      "price": 189598,
+      "url": "https://24h.pchome.com.tw/prod/DMAANQ-A900KK7BI",
+      "reason": "組合包/配件（含「喇叭」）"
+    },
+    {
+      "product_id": "STAR15",
+      "platform": "pchome",
+      "title": "STAR-15 鏡面美型卡拉OK點歌機 4TB+BIBLE KS-6060 數位D類擴大機+Cerwin-Vega SL-15 主喇叭",
+      "price": 141998,
+      "url": "https://24h.pchome.com.tw/prod/DMAANQ-A900K3TT7",
+      "reason": "組合包/配件（含「喇叭」）"
+    },
+    {
+      "product_id": "STAR15",
+      "platform": "pchome",
+      "title": "STAR-15 鏡面美型卡拉OK點歌機 4TB+BIBLE KS-6060 數位D類擴大機+Cerwin-Vega XLS-15 主喇叭",
+      "price": 181998,
+      "url": "https://24h.pchome.com.tw/prod/DMAANQ-A900K3OXC",
+      "reason": "組合包/配件（含「喇叭」）"
+    },
+    {
+      "product_id": "STAR15",
+      "platform": "pchome",
+      "title": "STAR-15 鏡面美型卡拉OK點歌機+OK-5AN擴大機+ACT-869(52H/MU120)無線麥克風+SL-15 喇叭",
+      "price": 161598,
+      "url": "https://24h.pchome.com.tw/prod/DMAANQ-A900KK6U2",
+      "reason": "組合包/配件（含「喇叭」）"
+    },
+    {
+      "product_id": "STAR15",
+      "platform": "pchome",
+      "title": "STAR-15 鏡面美型點歌機 4TB+MAKAXA KS-600 數位D類擴大機+Cerwin-Vega SL-15 主喇叭",
+      "price": 161998,
+      "url": "https://24h.pchome.com.tw/prod/DMAANQ-A900KOOTB",
+      "reason": "組合包/配件（含「喇叭」）"
+    },
+    {
+      "product_id": "STAR15",
+      "platform": "pchome",
+      "title": "STAR-15 鏡面美型點歌機 4TB+MAKAXA KS-600 數位D類擴大機+Cerwin-Vega XLS-15主喇叭",
+      "price": 189998,
+      "url": "https://24h.pchome.com.tw/prod/DMAANQ-A900KOXS0",
+      "reason": "組合包/配件（含「喇叭」）"
+    },
+    {
+      "product_id": "STAR15",
+      "platform": "pchome",
+      "title": "STAR-15 鏡面美型卡拉OK點歌機+OK-5AN擴大機+TR-7800(TM-8100)四頻道無線麥克風+SL-15 喇叭",
+      "price": 161598,
+      "url": "https://24h.pchome.com.tw/prod/DMAANQ-A900KK6V9",
+      "reason": "組合包/配件（含「喇叭」）"
+    },
+    {
+      "product_id": "STAR15",
+      "platform": "pchome",
+      "title": "STAR-15 鏡面美型卡拉OK點歌機 4TB+BIBLE KS-6060 數位D類擴大機+AudioKing V-85(白)主喇叭",
+      "price": 111698,
+      "url": "https://24h.pchome.com.tw/prod/DMAANQ-A900KM2UP",
+      "reason": "組合包/配件（含「喇叭」）"
+    },
+    {
+      "product_id": "STAR15",
+      "platform": "pchome",
+      "title": "STAR-15 鏡面美型點歌機 4TB+MAKAXA KS-600 數位D類擴大機+KARMEN H-66(黑)主喇叭",
+      "price": 103598,
+      "url": "https://24h.pchome.com.tw/prod/DMAANQ-A900KNW8H",
+      "reason": "組合包/配件（含「喇叭」）"
+    },
+    {
+      "product_id": "STAR15",
+      "platform": "pchome",
+      "title": "STAR-15 鏡面美型卡拉OK點歌機 4TB+BIBLE KS-6060 數位D類擴大機+JBL Pasion 12 主喇叭",
+      "price": 105998,
+      "url": "https://24h.pchome.com.tw/prod/DMAANQ-A900K2YRT",
+      "reason": "組合包/配件（含「JBL」）"
+    },
+    {
+      "product_id": "STAR15",
+      "platform": "pchome",
+      "title": "STAR-15 鏡面美型卡拉OK點歌機 4TB+BIBLE KS-6060 數位D類擴大機+JBL MK12 主喇叭",
+      "price": 101598,
+      "url": "https://24h.pchome.com.tw/prod/DMAANQ-A900K2YTQ",
+      "reason": "組合包/配件（含「JBL」）"
+    },
+    {
+      "product_id": "STAR15",
+      "platform": "pchome",
+      "title": "STAR-15 鏡面美型卡拉OK點歌機 4TB+FPRO MI-312 雙頻道無線麥克風",
+      "price": 52898,
+      "url": "https://24h.pchome.com.tw/prod/DMAANQ-A900K1MJT",
+      "reason": "組合包（「+」後面接喇叭/擴大機/品牌加購品）"
+    },
+    {
+      "product_id": "STAR15",
+      "platform": "pchome",
+      "title": "STAR-15 鏡面美型卡拉OK點歌機 4TB+BIBLE KS-6060 數位D類擴大機+KS-9980PRO 主喇叭",
+      "price": 86998,
+      "url": "https://24h.pchome.com.tw/prod/DMAANQ-A900K2UNQ",
+      "reason": "組合包/配件（含「喇叭」）"
+    },
+    {
+      "product_id": "STAR15",
+      "platform": "pchome",
+      "title": "STAR-15 鏡面美型卡拉OK點歌機 4TB+BIBLE KS-6060 數位D類擴大機+KB-4310M 主喇叭",
+      "price": 88998,
+      "url": "https://24h.pchome.com.tw/prod/DMAANQ-A900K2WLY",
+      "reason": "組合包/配件（含「喇叭」）"
+    },
+    {
+      "product_id": "STAR15",
+      "platform": "pchome",
+      "title": "STAR-15 鏡面美型卡拉OK點歌機 4TB+BIBLE KS-6060 數位D類擴大機+KB-2348DP/PRO 主喇叭",
+      "price": 96998,
+      "url": "https://24h.pchome.com.tw/prod/DMAANQ-A900K2W5W",
+      "reason": "組合包/配件（含「喇叭」）"
+    },
+    {
+      "product_id": "STAR15",
+      "platform": "pchome",
+      "title": "STAR-15 鏡面美型卡拉OK點歌機 4TB+BIBLE KS-6060 數位D類擴大機+KARMEN H-66(黑/白色)主喇叭",
+      "price": 93598,
+      "url": "https://24h.pchome.com.tw/prod/DMAANQ-A900K3CJG",
+      "reason": "組合包/配件（含「喇叭」）"
+    },
+    {
+      "product_id": "STAR15",
+      "platform": "pchome",
+      "title": "STAR-15 鏡面美型卡拉OK點歌機 4TB+MIPRO ACT-343 PLUS 四頻道無線麥克風",
+      "price": 69998,
+      "url": "https://24h.pchome.com.tw/prod/DMAANQ-A900K1X0N",
+      "reason": "組合包/配件（含「MIPRO」）"
+    },
+    {
+      "product_id": "STAR15",
+      "platform": "pchome",
+      "title": "STAR-15 鏡面美型卡拉OK點歌機 4TB+EAGLE EWM-P66U 1對2無線麥克風",
+      "price": 49298,
+      "url": "https://24h.pchome.com.tw/prod/DMAANQ-A900K1JGE",
+      "reason": "組合包（「+」後面接喇叭/擴大機/品牌加購品）"
+    },
+    {
+      "product_id": "STAR15",
+      "platform": "pchome",
+      "title": "STAR-15 鏡面美型點歌機 4TB+BIBLE MX-450 四聲道擴大機+JBL Ki510 主喇叭",
+      "price": 125998,
+      "url": "https://24h.pchome.com.tw/prod/DMAANQ-A900KSROF",
+      "reason": "組合包/配件（含「JBL」）"
+    },
+    {
+      "product_id": "STAR15",
+      "platform": "pchome",
+      "title": "STAR-15 鏡面美型點歌機4TB+KARMEN X-8 擴大機+無線麥克風(二選一)+V-65(黑) 主喇叭",
+      "price": 111598,
+      "url": "https://24h.pchome.com.tw/prod/DMAANQ-A900KTFVA",
+      "reason": "組合包/配件（含「喇叭」）"
+    },
+    {
+      "product_id": "STAR15",
+      "platform": "pchome",
+      "title": "STAR-15 鏡面美型點歌機4TB+KARMEN X-8 擴大機+無線麥克風(二選一)+V-85(黑) 主喇叭",
+      "price": 115098,
+      "url": "https://24h.pchome.com.tw/prod/DMAANQ-A900KTFT6",
+      "reason": "組合包/配件（含「喇叭」）"
+    },
+    {
+      "product_id": "STAR15",
+      "platform": "pchome",
+      "title": "STAR-15 鏡面美型點歌機4TB+KARMEN X-8 擴大機+無線麥克風(二選一)+SUGAR SK-8610 主喇叭",
+      "price": 100098,
+      "url": "https://24h.pchome.com.tw/prod/DMAANQ-A900KTNWT",
+      "reason": "組合包/配件（含「喇叭」）"
+    },
+    {
+      "product_id": "STAR15",
+      "platform": "pchome",
+      "title": "STAR-15 鏡面美型點歌機4TB+KARMEN X-8 擴大機+無線麥克風(二選一)+SUGAR SK-8210 主喇叭",
+      "price": 98598,
+      "url": "https://24h.pchome.com.tw/prod/DMAANQ-A900KTI9H",
+      "reason": "組合包/配件（含「喇叭」）"
+    },
+    {
+      "product_id": "STAR15",
+      "platform": "pchome",
+      "title": "STAR-15 鏡面美型點歌機4TB+KARMEN X-8 擴大機+無線麥克風(二選一)+BIK BJ-S658 主喇叭",
+      "price": 107598,
+      "url": "https://24h.pchome.com.tw/prod/DMAANQ-A900KT87M",
+      "reason": "組合包/配件（含「喇叭」）"
+    },
+    {
+      "product_id": "STAR15",
+      "platform": "pchome",
+      "title": "STAR-15 鏡面美型點歌機4TB+KARMEN X-8 擴大機+無線麥克風(二選一)+KB-2348DP 主喇叭",
+      "price": 109598,
+      "url": "https://24h.pchome.com.tw/prod/DMAANQ-A900KTHC8",
+      "reason": "組合包/配件（含「喇叭」）"
+    },
+    {
+      "product_id": "STAR15",
+      "platform": "pchome",
+      "title": "STAR-15 鏡面美型點歌機4TB+KARMEN X-8 擴大機+無線麥克風(二選一)+KB-4310M 主喇叭",
+      "price": 102098,
+      "url": "https://24h.pchome.com.tw/prod/DMAANQ-A900KTGM2",
+      "reason": "組合包/配件（含「喇叭」）"
+    },
+    {
+      "product_id": "STAR15",
+      "platform": "pchome",
+      "title": "STAR-15 鏡面美型點歌機4TB+KARMEN X-8 擴大機+無線麥克風(二選一)+V-85(白) 主喇叭",
+      "price": 115098,
+      "url": "https://24h.pchome.com.tw/prod/DMAANQ-A900KTFTR",
+      "reason": "組合包/配件（含「喇叭」）"
+    },
+    {
+      "product_id": "STAR15",
+      "platform": "pchome",
+      "title": "STAR-15 鏡面美型點歌機 4TB+BIBLE MX-450 四聲道擴大機+SUGAR SK-800V 主喇叭",
+      "price": 112598,
+      "url": "https://24h.pchome.com.tw/prod/DMAANQ-A900KQOSS",
+      "reason": "組合包/配件（含「喇叭」）"
+    },
+    {
+      "product_id": "STAR15",
+      "platform": "pchome",
+      "title": "STAR-15 鏡面美型點歌機 4TB+BIBLE MX-450 四聲道擴大機+SUGAR SK-1205 主喇叭",
+      "price": 118598,
+      "url": "https://24h.pchome.com.tw/prod/DMAANQ-A900KQN6T",
+      "reason": "組合包/配件（含「喇叭」）"
+    },
+    {
+      "product_id": "STAR15",
+      "platform": "pchome",
+      "title": "STAR-15 鏡面美型點歌機 4TB+BIBLE MX-450 四聲道擴大機+BIBLE KR-580 主喇叭",
+      "price": 107998,
+      "url": "https://24h.pchome.com.tw/prod/DMAANQ-A900KQ7BU",
+      "reason": "組合包/配件（含「喇叭」）"
+    },
+    {
+      "product_id": "STAR15",
+      "platform": "pchome",
+      "title": "STAR-15 鏡面美型點歌機 4TB+BIBLE MX-450 四聲道擴大機+KARMEN H-28 主喇叭",
+      "price": 107298,
+      "url": "https://24h.pchome.com.tw/prod/DMAANQ-A900KQBGA",
+      "reason": "組合包/配件（含「喇叭」）"
+    },
+    {
+      "product_id": "STAR15",
+      "platform": "pchome",
+      "title": "STAR-15 鏡面美型點歌機 4TB+BIBLE MX-450 四聲道擴大機+KARABAR KB-4310M 主喇叭",
+      "price": 111198,
+      "url": "https://24h.pchome.com.tw/prod/DMAANQ-A900KQB7T",
+      "reason": "組合包/配件（含「喇叭」）"
+    },
+    {
+      "product_id": "S2001-STAR15-touch",
+      "platform": "pchome",
+      "title": "S-2001 STAR-15 4TB 智慧電腦伴唱機 可語音點歌 WIFI 藍芽APP 專業MIDI+KTV原聲原影",
+      "price": 39900,
+      "url": "https://24h.pchome.com.tw/prod/DMAANQ-A900J40DJ",
+      "reason": "未含 variant 關鍵字（需含任一：觸控）"
+    },
+    {
+      "product_id": "PARTY7000-full",
+      "platform": "ruten",
+      "title": "永悅音響 音圓配件(遙控器IYR-9903/IYR-3303/IYR-104)(PARTY-7000腳架/抽取式鋰電池)",
+      "price": 800,
+      "url": "https://www.ruten.com.tw/item/show?22430135714811",
+      "reason": "多規格價格區間，無法對應單一 variant"
+    },
+    {
+      "product_id": "PARTY7000-full",
+      "platform": "ruten",
+      "title": "【PChome 24h購物】音圓原廠配件 PARTY7000 N2-800 移動式伴唱機專用三腳架(含收納提袋) R99N",
+      "price": 1600,
+      "url": "https://www.ruten.com.tw/item/show?22618598284836",
+      "reason": "組合包/配件（含「三腳架」）"
+    },
+    {
+      "product_id": "PARTY7000-full",
+      "platform": "ruten",
+      "title": "鈞釩音響~音圓國際 腳架─手提PARTY-7000型專用",
+      "price": 2000,
+      "url": "https://www.ruten.com.tw/item/show?22428998012401",
+      "reason": "未含 variant 關鍵字（需含任一：大全配 / 豪華全配）"
+    },
+    {
+      "product_id": "PARTY7000-full",
+      "platform": "ruten",
+      "title": "【PChome 24h購物】音圓原廠配件 PARTY7000 N2-800專用攜行保護收納揹袋背包 R99N",
+      "price": 2900,
+      "url": "https://www.ruten.com.tw/item/show?22618598289099",
+      "reason": "組合包/配件（含「原廠配件」）"
+    },
+    {
+      "product_id": "PARTY7000-full",
+      "platform": "ruten",
+      "title": "【PChome 24h購物】音圓原廠配件 PARTY7000 N2-800 專用抽取式鋰電池 手掌大小攜帶方便抽取式換電快速 R99N",
+      "price": 3900,
+      "url": "https://www.ruten.com.tw/item/show?22618599440000",
+      "reason": "組合包/配件（含「原廠配件」）"
+    },
+    {
+      "product_id": "PARTY7000-full",
+      "platform": "ruten",
+      "title": "【PChome 24h購物】Ya-ko SUB-880 八吋專業主動式喇叭(音圓PARTY-7000 / N2-800 專用版) R99N",
+      "price": 13500,
+      "url": "https://www.ruten.com.tw/item/show?22633388835630",
+      "reason": "組合包/配件（含「喇叭」）"
+    },
+    {
+      "product_id": "PARTY7000-full",
+      "platform": "ruten",
+      "title": "永悅音響 Ya-ko SUB-880 八吋主動式喇叭(音圓PARTY-7000/N2-800專用版)",
+      "price": 13500,
+      "url": "https://www.ruten.com.tw/item/show?22633357936010",
+      "reason": "組合包/配件（含「喇叭」）"
+    },
+    {
+      "product_id": "PARTY7000-full",
+      "platform": "ruten",
+      "title": "【PChome 24h購物】TEV TA-680DATA-680DA 8吋220W主動式擴音喇叭 無線傳輸不延遲(金嗓Super700/音圓PARTY-7000專用) R99N",
+      "price": 37998,
+      "url": "https://www.ruten.com.tw/item/show?22551760424716",
+      "reason": "組合包/配件（含「喇叭」）"
+    },
+    {
+      "product_id": "PARTY7000-full",
+      "platform": "ruten",
+      "title": "【PChome 24h購物】TEV TA-780DA 10吋300W主動式擴音喇叭 無線傳輸不延遲 金嗓Super700/音圓PARTY-7000專用 R99N",
+      "price": 45998,
+      "url": "https://www.ruten.com.tw/item/show?22551760421319",
+      "reason": "組合包/配件（含「喇叭」）"
+    },
+    {
+      "product_id": "PARTY7000-full",
+      "platform": "ruten",
+      "title": "付現另洽全新音圓PARTY-7000*N2-800*標配含硬碟+無線麥克風2支伴唱機點歌機",
+      "price": 55000,
+      "url": "https://www.ruten.com.tw/item/show?22647189835498",
+      "reason": "多規格價格區間，無法對應單一 variant"
+    },
+    {
+      "product_id": "PARTY7000-full",
+      "platform": "ruten",
+      "title": "【綦勝音響批發】音圓 N2-800 攜帶式卡拉OK伴唱機 S-2001 內建4TB [另有PARTY-7000可參考",
+      "price": 55000,
+      "url": "https://www.ruten.com.tw/item/show?22518418238262",
+      "reason": "標題主型號是別款（N2800），本款僅在後面提及"
+    },
+    {
+      "product_id": "PARTY7000-full",
+      "platform": "ruten",
+      "title": "音圓 PARTY-7000 手提式點歌伴唱機行動KTV (含無線麥克風二支/4TB硬碟/鋰電池/皮套一只)",
+      "price": 59000,
+      "url": "https://www.ruten.com.tw/item/show?42529197969384",
+      "reason": "未含 variant 關鍵字（需含任一：大全配 / 豪華全配）"
+    },
+    {
+      "product_id": "PARTY7000-full",
+      "platform": "ruten",
+      "title": "【綦勝音響批發】音圓 PARTY-7000 攜帶式卡拉OK伴唱機 S-2001 內建4TB [另有STAR-55可參考",
+      "price": 59000,
+      "url": "https://www.ruten.com.tw/item/show?22518418220106",
+      "reason": "未含 variant 關鍵字（需含任一：大全配 / 豪華全配）"
+    },
+    {
+      "product_id": "PARTY7000-full",
+      "platform": "ruten",
+      "title": "鈞釩音響~音圓攜帶式卡拉OK PARTY-7000 含二支麥克風限家庭使用",
+      "price": 62000,
+      "url": "https://www.ruten.com.tw/item/show?22619644902308",
+      "reason": "未含 variant 關鍵字（需含任一：大全配 / 豪華全配）"
+    },
+    {
+      "product_id": "PARTY7000-full",
+      "platform": "ruten",
+      "title": "視紀音響 Inyuan音圓 party 7000 行動式卡拉OK伴唱機 含麥克風2支",
+      "price": 62000,
+      "url": "https://www.ruten.com.tw/item/show?22616491726309",
+      "reason": "多規格價格區間，無法對應單一 variant"
+    },
+    {
+      "product_id": "PARTY7000-full",
+      "platform": "ruten",
+      "title": "【賽門音響】㊣活動期間送全連禮券㊣Inyuan音圓 PARTY-7000 一體式移動攜帶卡拉OK音響",
+      "price": 62000,
+      "url": "https://www.ruten.com.tw/item/show?22550710415147",
+      "reason": "未含 variant 關鍵字（需含任一：大全配 / 豪華全配）"
+    },
+    {
+      "product_id": "PARTY7000-full",
+      "platform": "ruten",
+      "title": "【又昇樂器】音圓 Inyuan PARTY-7000 行動伴唱機",
+      "price": 62000,
+      "url": "https://www.ruten.com.tw/item/show?22547533793145",
+      "reason": "未含 variant 關鍵字（需含任一：大全配 / 豪華全配）"
+    },
+    {
+      "product_id": "PARTY7000-full",
+      "platform": "ruten",
+      "title": "【PChome 24h購物】音圓 S-2001 PARTY-7000 標準全配 內建無線麥克風 4TB移動型攜帶式卡拉OK伴唱機 R99N",
+      "price": 62000,
+      "url": "https://www.ruten.com.tw/item/show?22531393022855",
+      "reason": "屬於別的 variant（含「標準全配」）"
+    },
+    {
+      "product_id": "PARTY7000-full",
+      "platform": "ruten",
+      "title": "大禾音響 音圓 PARTY-7000 無線麥克風手提式伴唱機 公司貨",
+      "price": 62000,
+      "url": "https://www.ruten.com.tw/item/show?22445160600741",
+      "reason": "未含 variant 關鍵字（需含任一：大全配 / 豪華全配）"
+    },
+    {
+      "product_id": "PARTY7000-full",
+      "platform": "ruten",
+      "title": "鈞釩音響~音圓攜帶式卡拉OK  PARTY-7000 含二支麥克風限家庭使用",
+      "price": 62000,
+      "url": "https://www.ruten.com.tw/item/show?22428997855922",
+      "reason": "未含 variant 關鍵字（需含任一：大全配 / 豪華全配）"
+    },
+    {
+      "product_id": "PARTY7000-full",
+      "platform": "ruten",
+      "title": "【PChome 24h購物】音圓 S-2001 PARTY-7000 超值全配 內建無線麥克風 4TB移動型攜帶式卡拉OK伴唱機 R99N",
+      "price": 64800,
+      "url": "https://www.ruten.com.tw/item/show?22531388380520",
+      "reason": "版名無法確定對應 variant（超值全配），需人工判斷"
+    },
+    {
+      "product_id": "PARTY7000-full",
+      "platform": "ruten",
+      "title": "~台南鳳誠音響~Inyuan音圓 PARTY-7000 移動攜帶式點歌機",
+      "price": 66000,
+      "url": "https://www.ruten.com.tw/item/show?22615435202787",
+      "reason": "未含 variant 關鍵字（需含任一：大全配 / 豪華全配）"
+    },
+    {
+      "product_id": "PARTY7000-full",
+      "platform": "ruten",
+      "title": "高傳真音響【Party-7000】音圓行動式點歌機 提到哪唱到哪",
+      "price": 66000,
+      "url": "https://www.ruten.com.tw/item/show?42438744398062",
+      "reason": "未含 variant 關鍵字（需含任一：大全配 / 豪華全配）"
+    },
+    {
+      "product_id": "PARTY7000-full",
+      "platform": "ruten",
+      "title": "音圓 PARTY-7000手提式伴唱機/行動卡啦OK/行動KTV",
+      "price": 66000,
+      "url": "https://www.ruten.com.tw/item/show?22429073079858",
+      "reason": "未含 variant 關鍵字（需含任一：大全配 / 豪華全配）"
+    },
+    {
+      "product_id": "PARTY7000-full",
+      "platform": "ruten",
+      "title": "高傳真音響【Party-7000】音圓行動式點歌機 提到哪唱到哪",
+      "price": 66000,
+      "url": "https://www.ruten.com.tw/item/show?22428989001960",
+      "reason": "未含 variant 關鍵字（需含任一：大全配 / 豪華全配）"
+    },
+    {
+      "product_id": "PARTY7000-full",
+      "platform": "ruten",
+      "title": "【PChome 24h購物】音圓 S-2001 PARTY-7000 超值全配 內建無線麥克風 4TB移動型攜帶式卡拉OK伴唱機 R99N",
+      "price": 67500,
+      "url": "https://www.ruten.com.tw/item/show?22535734358007",
+      "reason": "版名無法確定對應 variant（超值全配），需人工判斷"
+    },
+    {
+      "product_id": "PARTY7000-full",
+      "platform": "ruten",
+      "title": "[ 新北新莊 名展音響] 音圓 PARTY-7000 移動式卡拉OK",
+      "price": 69000,
+      "url": "https://www.ruten.com.tw/item/show?22438779892595",
+      "reason": "未含 variant 關鍵字（需含任一：大全配 / 豪華全配）"
+    },
+    {
+      "product_id": "PARTY7000-full",
+      "platform": "ruten",
+      "title": "【PChome 24h購物】音圓 S-2001 PARTY-7000 無敵全配 含DW攜帶式無線麥克風 4TB移動型攜帶式卡拉OK伴唱機 R99N",
+      "price": 73500,
+      "url": "https://www.ruten.com.tw/item/show?22531387727153",
+      "reason": "未含 variant 關鍵字（需含任一：大全配 / 豪華全配）"
+    },
+    {
+      "product_id": "PARTY7000-std",
+      "platform": "ruten",
+      "title": "永悅音響 音圓配件(遙控器IYR-9903/IYR-3303/IYR-104)(PARTY-7000腳架/抽取式鋰電池)",
+      "price": 800,
+      "url": "https://www.ruten.com.tw/item/show?22430135714811",
+      "reason": "多規格價格區間，無法對應單一 variant"
+    },
+    {
+      "product_id": "PARTY7000-std",
+      "platform": "ruten",
+      "title": "【PChome 24h購物】音圓原廠配件 PARTY7000 N2-800 移動式伴唱機專用三腳架(含收納提袋) R99N",
+      "price": 1600,
+      "url": "https://www.ruten.com.tw/item/show?22618598284836",
+      "reason": "組合包/配件（含「三腳架」）"
+    },
+    {
+      "product_id": "PARTY7000-std",
+      "platform": "ruten",
+      "title": "鈞釩音響~音圓國際 腳架─手提PARTY-7000型專用",
+      "price": 2000,
+      "url": "https://www.ruten.com.tw/item/show?22428998012401",
+      "reason": "未含 variant 關鍵字（需含任一：標配 / 標準全配）"
+    },
+    {
+      "product_id": "PARTY7000-std",
+      "platform": "ruten",
+      "title": "【PChome 24h購物】音圓原廠配件 PARTY7000 N2-800專用攜行保護收納揹袋背包 R99N",
+      "price": 2900,
+      "url": "https://www.ruten.com.tw/item/show?22618598289099",
+      "reason": "組合包/配件（含「原廠配件」）"
+    },
+    {
+      "product_id": "PARTY7000-std",
+      "platform": "ruten",
+      "title": "【PChome 24h購物】音圓原廠配件 PARTY7000 N2-800 專用抽取式鋰電池 手掌大小攜帶方便抽取式換電快速 R99N",
+      "price": 3900,
+      "url": "https://www.ruten.com.tw/item/show?22618599440000",
+      "reason": "組合包/配件（含「原廠配件」）"
+    },
+    {
+      "product_id": "PARTY7000-std",
+      "platform": "ruten",
+      "title": "【PChome 24h購物】Ya-ko SUB-880 八吋專業主動式喇叭(音圓PARTY-7000 / N2-800 專用版) R99N",
+      "price": 13500,
+      "url": "https://www.ruten.com.tw/item/show?22633388835630",
+      "reason": "組合包/配件（含「喇叭」）"
+    },
+    {
+      "product_id": "PARTY7000-std",
+      "platform": "ruten",
+      "title": "永悅音響 Ya-ko SUB-880 八吋主動式喇叭(音圓PARTY-7000/N2-800專用版)",
+      "price": 13500,
+      "url": "https://www.ruten.com.tw/item/show?22633357936010",
+      "reason": "組合包/配件（含「喇叭」）"
+    },
+    {
+      "product_id": "PARTY7000-std",
+      "platform": "ruten",
+      "title": "【PChome 24h購物】TEV TA-680DATA-680DA 8吋220W主動式擴音喇叭 無線傳輸不延遲(金嗓Super700/音圓PARTY-7000專用) R99N",
+      "price": 37998,
+      "url": "https://www.ruten.com.tw/item/show?22551760424716",
+      "reason": "組合包/配件（含「喇叭」）"
+    },
+    {
+      "product_id": "PARTY7000-std",
+      "platform": "ruten",
+      "title": "【PChome 24h購物】TEV TA-780DA 10吋300W主動式擴音喇叭 無線傳輸不延遲 金嗓Super700/音圓PARTY-7000專用 R99N",
+      "price": 45998,
+      "url": "https://www.ruten.com.tw/item/show?22551760421319",
+      "reason": "組合包/配件（含「喇叭」）"
+    },
+    {
+      "product_id": "PARTY7000-std",
+      "platform": "ruten",
+      "title": "付現另洽全新音圓PARTY-7000*N2-800*標配含硬碟+無線麥克風2支伴唱機點歌機",
+      "price": 55000,
+      "url": "https://www.ruten.com.tw/item/show?22647189835498",
+      "reason": "多規格價格區間，無法對應單一 variant"
+    },
+    {
+      "product_id": "PARTY7000-std",
+      "platform": "ruten",
+      "title": "【綦勝音響批發】音圓 N2-800 攜帶式卡拉OK伴唱機 S-2001 內建4TB [另有PARTY-7000可參考",
+      "price": 55000,
+      "url": "https://www.ruten.com.tw/item/show?22518418238262",
+      "reason": "標題主型號是別款（N2800），本款僅在後面提及"
+    },
+    {
+      "product_id": "PARTY7000-std",
+      "platform": "ruten",
+      "title": "音圓 PARTY-7000 手提式點歌伴唱機行動KTV (含無線麥克風二支/4TB硬碟/鋰電池/皮套一只)",
+      "price": 59000,
+      "url": "https://www.ruten.com.tw/item/show?42529197969384",
+      "reason": "未含 variant 關鍵字（需含任一：標配 / 標準全配）"
+    },
+    {
+      "product_id": "PARTY7000-std",
+      "platform": "ruten",
+      "title": "【綦勝音響批發】音圓 PARTY-7000 攜帶式卡拉OK伴唱機 S-2001 內建4TB [另有STAR-55可參考",
+      "price": 59000,
+      "url": "https://www.ruten.com.tw/item/show?22518418220106",
+      "reason": "未含 variant 關鍵字（需含任一：標配 / 標準全配）"
+    },
+    {
+      "product_id": "PARTY7000-std",
+      "platform": "ruten",
+      "title": "鈞釩音響~音圓攜帶式卡拉OK PARTY-7000 含二支麥克風限家庭使用",
+      "price": 62000,
+      "url": "https://www.ruten.com.tw/item/show?22619644902308",
+      "reason": "未含 variant 關鍵字（需含任一：標配 / 標準全配）"
+    },
+    {
+      "product_id": "PARTY7000-std",
+      "platform": "ruten",
+      "title": "視紀音響 Inyuan音圓 party 7000 行動式卡拉OK伴唱機 含麥克風2支",
+      "price": 62000,
+      "url": "https://www.ruten.com.tw/item/show?22616491726309",
+      "reason": "多規格價格區間，無法對應單一 variant"
+    },
+    {
+      "product_id": "PARTY7000-std",
+      "platform": "ruten",
+      "title": "【賽門音響】㊣活動期間送全連禮券㊣Inyuan音圓 PARTY-7000 一體式移動攜帶卡拉OK音響",
+      "price": 62000,
+      "url": "https://www.ruten.com.tw/item/show?22550710415147",
+      "reason": "未含 variant 關鍵字（需含任一：標配 / 標準全配）"
+    },
+    {
+      "product_id": "PARTY7000-std",
+      "platform": "ruten",
+      "title": "【又昇樂器】音圓 Inyuan PARTY-7000 行動伴唱機",
+      "price": 62000,
+      "url": "https://www.ruten.com.tw/item/show?22547533793145",
+      "reason": "未含 variant 關鍵字（需含任一：標配 / 標準全配）"
+    },
+    {
+      "product_id": "PARTY7000-std",
+      "platform": "ruten",
+      "title": "大禾音響 音圓 PARTY-7000 無線麥克風手提式伴唱機 公司貨",
+      "price": 62000,
+      "url": "https://www.ruten.com.tw/item/show?22445160600741",
+      "reason": "未含 variant 關鍵字（需含任一：標配 / 標準全配）"
+    },
+    {
+      "product_id": "PARTY7000-std",
+      "platform": "ruten",
+      "title": "鈞釩音響~音圓攜帶式卡拉OK  PARTY-7000 含二支麥克風限家庭使用",
+      "price": 62000,
+      "url": "https://www.ruten.com.tw/item/show?22428997855922",
+      "reason": "未含 variant 關鍵字（需含任一：標配 / 標準全配）"
+    },
+    {
+      "product_id": "PARTY7000-std",
+      "platform": "ruten",
+      "title": "【PChome 24h購物】音圓 S-2001 PARTY-7000 超值全配 內建無線麥克風 4TB移動型攜帶式卡拉OK伴唱機 R99N",
+      "price": 64800,
+      "url": "https://www.ruten.com.tw/item/show?22531388380520",
+      "reason": "版名無法確定對應 variant（超值全配），需人工判斷"
+    },
+    {
+      "product_id": "PARTY7000-std",
+      "platform": "ruten",
+      "title": "~台南鳳誠音響~Inyuan音圓 PARTY-7000 移動攜帶式點歌機",
+      "price": 66000,
+      "url": "https://www.ruten.com.tw/item/show?22615435202787",
+      "reason": "未含 variant 關鍵字（需含任一：標配 / 標準全配）"
+    },
+    {
+      "product_id": "PARTY7000-std",
+      "platform": "ruten",
+      "title": "高傳真音響【Party-7000】音圓行動式點歌機 提到哪唱到哪",
+      "price": 66000,
+      "url": "https://www.ruten.com.tw/item/show?42438744398062",
+      "reason": "未含 variant 關鍵字（需含任一：標配 / 標準全配）"
+    },
+    {
+      "product_id": "PARTY7000-std",
+      "platform": "ruten",
+      "title": "音圓 PARTY-7000手提式伴唱機/行動卡啦OK/行動KTV",
+      "price": 66000,
+      "url": "https://www.ruten.com.tw/item/show?22429073079858",
+      "reason": "未含 variant 關鍵字（需含任一：標配 / 標準全配）"
+    },
+    {
+      "product_id": "PARTY7000-std",
+      "platform": "ruten",
+      "title": "高傳真音響【Party-7000】音圓行動式點歌機 提到哪唱到哪",
+      "price": 66000,
+      "url": "https://www.ruten.com.tw/item/show?22428989001960",
+      "reason": "未含 variant 關鍵字（需含任一：標配 / 標準全配）"
+    },
+    {
+      "product_id": "PARTY7000-std",
+      "platform": "ruten",
+      "title": "【PChome 24h購物】音圓 S-2001 PARTY-7000 超值全配 內建無線麥克風 4TB移動型攜帶式卡拉OK伴唱機 R99N",
+      "price": 67500,
+      "url": "https://www.ruten.com.tw/item/show?22535734358007",
+      "reason": "版名無法確定對應 variant（超值全配），需人工判斷"
+    },
+    {
+      "product_id": "PARTY7000-std",
+      "platform": "ruten",
+      "title": "[ 新北新莊 名展音響] 音圓 PARTY-7000 移動式卡拉OK",
+      "price": 69000,
+      "url": "https://www.ruten.com.tw/item/show?22438779892595",
+      "reason": "未含 variant 關鍵字（需含任一：標配 / 標準全配）"
+    },
+    {
+      "product_id": "PARTY7000-std",
+      "platform": "ruten",
+      "title": "【PChome 24h購物】音圓 S-2001 PARTY-7000 豪華全配B 內建無線麥克風 4TB移動型攜帶式卡拉OK伴唱機 R99N",
+      "price": 71200,
+      "url": "https://www.ruten.com.tw/item/show?22531392247460",
+      "reason": "屬於別的 variant（含「豪華全配」）"
+    },
+    {
+      "product_id": "PARTY7000-std",
+      "platform": "ruten",
+      "title": "【PChome 24h購物】音圓 S-2001 PARTY-7000 豪華全配 內建無線麥克風 4TB移動型攜帶式卡拉OK伴唱機 R99N",
+      "price": 72000,
+      "url": "https://www.ruten.com.tw/item/show?22531389814590",
+      "reason": "屬於別的 variant（含「豪華全配」）"
+    },
+    {
+      "product_id": "PARTY7000-std",
+      "platform": "ruten",
+      "title": "【PChome 24h購物】音圓 S-2001 PARTY-7000 無敵全配 含DW攜帶式無線麥克風 4TB移動型攜帶式卡拉OK伴唱機 R99N",
+      "price": 73500,
+      "url": "https://www.ruten.com.tw/item/show?22531387727153",
+      "reason": "未含 variant 關鍵字（需含任一：標配 / 標準全配）"
+    },
+    {
+      "product_id": "N2-800-full",
+      "platform": "ruten",
+      "title": "【PChome 24h購物】音圓原廠配件 PARTY7000 N2-800 移動式伴唱機專用三腳架(含收納提袋) R99N",
+      "price": 1600,
+      "url": "https://www.ruten.com.tw/item/show?22618598284836",
+      "reason": "標題主型號是別款（PARTY7000），本款僅在後面提及"
+    },
+    {
+      "product_id": "N2-800-full",
+      "platform": "ruten",
+      "title": "【PChome 24h購物】音圓原廠配件 PARTY7000 N2-800專用攜行保護收納揹袋背包 R99N",
+      "price": 2900,
+      "url": "https://www.ruten.com.tw/item/show?22618598289099",
+      "reason": "標題主型號是別款（PARTY7000），本款僅在後面提及"
+    },
+    {
+      "product_id": "N2-800-full",
+      "platform": "ruten",
+      "title": "【PChome 24h購物】音圓原廠配件 PARTY7000 N2-800 專用抽取式鋰電池 手掌大小攜帶方便抽取式換電快速 R99N",
+      "price": 3900,
+      "url": "https://www.ruten.com.tw/item/show?22618599440000",
+      "reason": "標題主型號是別款（PARTY7000），本款僅在後面提及"
+    },
+    {
+      "product_id": "N2-800-full",
+      "platform": "ruten",
+      "title": "【PChome 24h購物】音圓 N2-800 行動點歌機專用鋰電池 R99N",
+      "price": 4500,
+      "url": "https://www.ruten.com.tw/item/show?22538953175325",
+      "reason": "未含 variant 關鍵字（需含任一：大全配 / 豪華全配）"
+    },
+    {
+      "product_id": "N2-800-full",
+      "platform": "ruten",
+      "title": "【PChome 24h購物】Ya-ko SUB-880 八吋專業主動式喇叭(音圓PARTY-7000 / N2-800 專用版) R99N",
+      "price": 13500,
+      "url": "https://www.ruten.com.tw/item/show?22633388835630",
+      "reason": "標題主型號是別款（PARTY7000），本款僅在後面提及"
+    },
+    {
+      "product_id": "N2-800-full",
+      "platform": "ruten",
+      "title": "永悅音響 Ya-ko SUB-880 八吋主動式喇叭(音圓PARTY-7000/N2-800專用版)",
+      "price": 13500,
+      "url": "https://www.ruten.com.tw/item/show?22633357936010",
+      "reason": "標題主型號是別款（PARTY7000），本款僅在後面提及"
+    },
+    {
+      "product_id": "N2-800-full",
+      "platform": "ruten",
+      "title": "【PChome 24h購物】音圓STAR-15 鏡面美型卡拉OK點歌機 4TB+金慧唱 MB-800 1對2無線麥克風(黑/白二選一) R99N",
+      "price": 50698,
+      "url": "https://www.ruten.com.tw/item/show?22622777601529",
+      "reason": "型號不符"
+    },
+    {
+      "product_id": "N2-800-full",
+      "platform": "ruten",
+      "title": "音圓  N2-800 移動式 點歌機 YouTube點歌 2支無線麥克風 腳架 包包 遙控器 視紀音響 公司貨標配/全配",
+      "price": 52000,
+      "url": "https://www.ruten.com.tw/item/show?22551742364775",
+      "reason": "多規格價格區間，無法對應單一 variant"
+    },
+    {
+      "product_id": "N2-800-full",
+      "platform": "ruten",
+      "title": "【PChome 24h購物】音圓STAR-25 鏡面美型卡拉OK點歌機 4TB+金慧唱 MB-800 1對2無線麥克風(黑/白二選一) R99N",
+      "price": 54798,
+      "url": "https://www.ruten.com.tw/item/show?22622777601462",
+      "reason": "型號不符"
+    },
+    {
+      "product_id": "N2-800-full",
+      "platform": "ruten",
+      "title": "付現另洽全新音圓PARTY-7000*N2-800*標配含硬碟+無線麥克風2支伴唱機點歌機",
+      "price": 55000,
+      "url": "https://www.ruten.com.tw/item/show?22647189835498",
+      "reason": "多規格價格區間，無法對應單一 variant"
+    },
+    {
+      "product_id": "N2-800-full",
+      "platform": "ruten",
+      "title": "鈞釩音響~音圓攜帶式卡拉OK N2-800 含二支麥克風.送~腳架+防潑水提袋限家用",
+      "price": 55000,
+      "url": "https://www.ruten.com.tw/item/show?22602927228800",
+      "reason": "未含 variant 關鍵字（需含任一：大全配 / 豪華全配）"
+    },
+    {
+      "product_id": "N2-800-full",
+      "platform": "ruten",
+      "title": "【綦勝音響批發】音圓 N2-800 攜帶式卡拉OK伴唱機 S-2001 內建4TB [另有PARTY-7000可參考",
+      "price": 55000,
+      "url": "https://www.ruten.com.tw/item/show?22518418238262",
+      "reason": "未含 variant 關鍵字（需含任一：大全配 / 豪華全配）"
+    },
+    {
+      "product_id": "N2-800-full",
+      "platform": "ruten",
+      "title": "【PChome 24h購物】音圓 N2-800 手提式行動伴唱點歌機4TB 移動式KTV R99N",
+      "price": 58000,
+      "url": "https://www.ruten.com.tw/item/show?22631237707066",
+      "reason": "未含 variant 關鍵字（需含任一：大全配 / 豪華全配）"
+    },
+    {
+      "product_id": "N2-800-full",
+      "platform": "ruten",
+      "title": "大禾音響 音圓N2-800 行動點歌機 行動KTV",
+      "price": 58000,
+      "url": "https://www.ruten.com.tw/item/show?22621751297318",
+      "reason": "未含 variant 關鍵字（需含任一：大全配 / 豪華全配）"
+    },
+    {
+      "product_id": "N2-800-full",
+      "platform": "ruten",
+      "title": "【PChome 24h購物】音圓 S-2001 N2-800 標準全配 內建2支多頻率無線麥克風 4TB移動型攜帶式卡拉OK伴唱機 R99N",
+      "price": 58000,
+      "url": "https://www.ruten.com.tw/item/show?22531394908084",
+      "reason": "屬於別的 variant（含「標準全配」）"
+    },
+    {
+      "product_id": "N2-800-full",
+      "platform": "ruten",
+      "title": "【PChome 24h購物】音圓 S-2001 N2-800 超值全配 內建2支多頻率無線麥克風 4TB移動型攜帶式卡拉OK伴唱機 R99N",
+      "price": 60800,
+      "url": "https://www.ruten.com.tw/item/show?22531389060470",
+      "reason": "版名無法確定對應 variant（超值全配），需人工判斷"
+    },
+    {
+      "product_id": "N2-800-full",
+      "platform": "ruten",
+      "title": "【PChome 24h購物】IN-YUAN 音圓 行動點歌機 行動KTV N2-800 R99N",
+      "price": 62000,
+      "url": "https://www.ruten.com.tw/item/show?22544299376463",
+      "reason": "未含 variant 關鍵字（需含任一：大全配 / 豪華全配）"
+    },
+    {
+      "product_id": "N2-800-full",
+      "platform": "ruten",
+      "title": "【PChome 24h購物】音圓 N2-800 4TB行動點歌伴唱機(YouTube影音點播/音響設備) 不含鋰電池 R99N",
+      "price": 62000,
+      "url": "https://www.ruten.com.tw/item/show?22538953175437",
+      "reason": "組合包/配件（含「音響設備」）"
+    },
+    {
+      "product_id": "N2-800-full",
+      "platform": "ruten",
+      "title": "視紀音響 音圓 N2-800 全配版 移動式 點歌機 YT點歌 2支無線麥克風 腳架 包包 遙控器",
+      "price": 62000,
+      "url": "https://www.ruten.com.tw/item/show?22536772503080",
+      "reason": "未含 variant 關鍵字（需含任一：大全配 / 豪華全配）"
+    },
+    {
+      "product_id": "N2-800-full",
+      "platform": "ruten",
+      "title": "高傳真音響【N2-800】音圓超值全配移動攜帶式點歌機 送腳架+防塵包",
+      "price": 62000,
+      "url": "https://www.ruten.com.tw/item/show?42530309574024",
+      "reason": "版名無法確定對應 variant（超值全配），需人工判斷"
+    },
+    {
+      "product_id": "N2-800-full",
+      "platform": "ruten",
+      "title": "高傳真音響【N2-800】音圓超值全配移動攜帶式點歌機 送腳架+防塵包",
+      "price": 62000,
+      "url": "https://www.ruten.com.tw/item/show?22530299719133",
+      "reason": "版名無法確定對應 variant（超值全配），需人工判斷"
+    },
+    {
+      "product_id": "N2-800-full",
+      "platform": "ruten",
+      "title": "【PChome 24h購物】音圓STAR-55 鏡面美型卡拉OK點歌機 4TB+金慧唱 MB-800 1對2無線麥克風(黑/白二選一) R99N",
+      "price": 63698,
+      "url": "https://www.ruten.com.tw/item/show?22622777601855",
+      "reason": "型號不符"
+    },
+    {
+      "product_id": "N2-800-full",
+      "platform": "ruten",
+      "title": "【PChome 24h購物】音圓 S-2001 N2-800 無敵全配 含DW攜帶式無線麥克風 4TB移動型攜帶式卡拉OK伴唱機 R99N",
+      "price": 69500,
+      "url": "https://www.ruten.com.tw/item/show?22531392098330",
+      "reason": "未含 variant 關鍵字（需含任一：大全配 / 豪華全配）"
+    },
+    {
+      "product_id": "N2-800-full",
+      "platform": "ruten",
+      "title": "【PChome 24h購物】音圓 S-2001 N2-800 無敵全配 含JBL PARTYBOX MIC攜帶式無線麥克風 4TB移動型攜帶式卡拉OK伴唱機 R99N",
+      "price": 71500,
+      "url": "https://www.ruten.com.tw/item/show?22531392506019",
+      "reason": "組合包/配件（含「JBL」）"
+    },
+    {
+      "product_id": "N2-800-full",
+      "platform": "ruten",
+      "title": "【PChome 24h購物】音圓 S-2001 N2-800 無敵全配 含JSONG攜帶式無線麥克風 4TB移動型攜帶式卡拉OK伴唱機 R99N",
+      "price": 71500,
+      "url": "https://www.ruten.com.tw/item/show?22531388361192",
+      "reason": "未含 variant 關鍵字（需含任一：大全配 / 豪華全配）"
+    },
+    {
+      "product_id": "N2-800-full",
+      "platform": "ruten",
+      "title": "【PChome 24h購物】音圓 S-2001 N2-800 無敵全配 含KONEKO攜帶式無線麥克風 4TB移動型攜帶式卡拉OK伴唱機 R99N",
+      "price": 72500,
+      "url": "https://www.ruten.com.tw/item/show?22531389202108",
+      "reason": "未含 variant 關鍵字（需含任一：大全配 / 豪華全配）"
+    },
+    {
+      "product_id": "N2-800-full",
+      "platform": "ruten",
+      "title": "【PChome 24h購物】音圓 S-2001 N2-800 無敵全配 含JBL攜帶式無線麥克風 4TB移動型攜帶式卡拉OK伴唱機 R99N",
+      "price": 72500,
+      "url": "https://www.ruten.com.tw/item/show?22531388708513",
+      "reason": "組合包/配件（含「JBL」）"
+    },
+    {
+      "product_id": "N2-800-full",
+      "platform": "ruten",
+      "title": "【PChome 24h購物】音圓 S-2001 N2-800 無敵全配 含BMB WH-210攜帶式無線麥克風 4TB移動型攜帶式卡拉OK伴唱機 R99N",
+      "price": 76500,
+      "url": "https://www.ruten.com.tw/item/show?22531390690628",
+      "reason": "未含 variant 關鍵字（需含任一：大全配 / 豪華全配）"
+    },
+    {
+      "product_id": "N2-800-std",
+      "platform": "ruten",
+      "title": "【PChome 24h購物】音圓原廠配件 PARTY7000 N2-800 移動式伴唱機專用三腳架(含收納提袋) R99N",
+      "price": 1600,
+      "url": "https://www.ruten.com.tw/item/show?22618598284836",
+      "reason": "標題主型號是別款（PARTY7000），本款僅在後面提及"
+    },
+    {
+      "product_id": "N2-800-std",
+      "platform": "ruten",
+      "title": "【PChome 24h購物】音圓原廠配件 PARTY7000 N2-800專用攜行保護收納揹袋背包 R99N",
+      "price": 2900,
+      "url": "https://www.ruten.com.tw/item/show?22618598289099",
+      "reason": "標題主型號是別款（PARTY7000），本款僅在後面提及"
+    },
+    {
+      "product_id": "N2-800-std",
+      "platform": "ruten",
+      "title": "【PChome 24h購物】音圓原廠配件 PARTY7000 N2-800 專用抽取式鋰電池 手掌大小攜帶方便抽取式換電快速 R99N",
+      "price": 3900,
+      "url": "https://www.ruten.com.tw/item/show?22618599440000",
+      "reason": "標題主型號是別款（PARTY7000），本款僅在後面提及"
+    },
+    {
+      "product_id": "N2-800-std",
+      "platform": "ruten",
+      "title": "【PChome 24h購物】音圓 N2-800 行動點歌機專用鋰電池 R99N",
+      "price": 4500,
+      "url": "https://www.ruten.com.tw/item/show?22538953175325",
+      "reason": "未含 variant 關鍵字（需含任一：標配 / 標準全配）"
+    },
+    {
+      "product_id": "N2-800-std",
+      "platform": "ruten",
+      "title": "【PChome 24h購物】Ya-ko SUB-880 八吋專業主動式喇叭(音圓PARTY-7000 / N2-800 專用版) R99N",
+      "price": 13500,
+      "url": "https://www.ruten.com.tw/item/show?22633388835630",
+      "reason": "標題主型號是別款（PARTY7000），本款僅在後面提及"
+    },
+    {
+      "product_id": "N2-800-std",
+      "platform": "ruten",
+      "title": "永悅音響 Ya-ko SUB-880 八吋主動式喇叭(音圓PARTY-7000/N2-800專用版)",
+      "price": 13500,
+      "url": "https://www.ruten.com.tw/item/show?22633357936010",
+      "reason": "標題主型號是別款（PARTY7000），本款僅在後面提及"
+    },
+    {
+      "product_id": "N2-800-std",
+      "platform": "ruten",
+      "title": "【PChome 24h購物】音圓STAR-15 鏡面美型卡拉OK點歌機 4TB+金慧唱 MB-800 1對2無線麥克風(黑/白二選一) R99N",
+      "price": 50698,
+      "url": "https://www.ruten.com.tw/item/show?22622777601529",
+      "reason": "型號不符"
+    },
+    {
+      "product_id": "N2-800-std",
+      "platform": "ruten",
+      "title": "音圓  N2-800 移動式 點歌機 YouTube點歌 2支無線麥克風 腳架 包包 遙控器 視紀音響 公司貨標配/全配",
+      "price": 52000,
+      "url": "https://www.ruten.com.tw/item/show?22551742364775",
+      "reason": "多規格價格區間，無法對應單一 variant"
+    },
+    {
+      "product_id": "N2-800-std",
+      "platform": "ruten",
+      "title": "【PChome 24h購物】音圓STAR-25 鏡面美型卡拉OK點歌機 4TB+金慧唱 MB-800 1對2無線麥克風(黑/白二選一) R99N",
+      "price": 54798,
+      "url": "https://www.ruten.com.tw/item/show?22622777601462",
+      "reason": "型號不符"
+    },
+    {
+      "product_id": "N2-800-std",
+      "platform": "ruten",
+      "title": "付現另洽全新音圓PARTY-7000*N2-800*標配含硬碟+無線麥克風2支伴唱機點歌機",
+      "price": 55000,
+      "url": "https://www.ruten.com.tw/item/show?22647189835498",
+      "reason": "多規格價格區間，無法對應單一 variant"
+    },
+    {
+      "product_id": "N2-800-std",
+      "platform": "ruten",
+      "title": "鈞釩音響~音圓攜帶式卡拉OK N2-800 含二支麥克風.送~腳架+防潑水提袋限家用",
+      "price": 55000,
+      "url": "https://www.ruten.com.tw/item/show?22602927228800",
+      "reason": "未含 variant 關鍵字（需含任一：標配 / 標準全配）"
+    },
+    {
+      "product_id": "N2-800-std",
+      "platform": "ruten",
+      "title": "【綦勝音響批發】音圓 N2-800 攜帶式卡拉OK伴唱機 S-2001 內建4TB [另有PARTY-7000可參考",
+      "price": 55000,
+      "url": "https://www.ruten.com.tw/item/show?22518418238262",
+      "reason": "未含 variant 關鍵字（需含任一：標配 / 標準全配）"
+    },
+    {
+      "product_id": "N2-800-std",
+      "platform": "ruten",
+      "title": "【PChome 24h購物】音圓 N2-800 手提式行動伴唱點歌機4TB 移動式KTV R99N",
+      "price": 58000,
+      "url": "https://www.ruten.com.tw/item/show?22631237707066",
+      "reason": "未含 variant 關鍵字（需含任一：標配 / 標準全配）"
+    },
+    {
+      "product_id": "N2-800-std",
+      "platform": "ruten",
+      "title": "大禾音響 音圓N2-800 行動點歌機 行動KTV",
+      "price": 58000,
+      "url": "https://www.ruten.com.tw/item/show?22621751297318",
+      "reason": "未含 variant 關鍵字（需含任一：標配 / 標準全配）"
+    },
+    {
+      "product_id": "N2-800-std",
+      "platform": "ruten",
+      "title": "【PChome 24h購物】音圓 S-2001 N2-800 超值全配 內建2支多頻率無線麥克風 4TB移動型攜帶式卡拉OK伴唱機 R99N",
+      "price": 60800,
+      "url": "https://www.ruten.com.tw/item/show?22531389060470",
+      "reason": "版名無法確定對應 variant（超值全配），需人工判斷"
+    },
+    {
+      "product_id": "N2-800-std",
+      "platform": "ruten",
+      "title": "【PChome 24h購物】IN-YUAN 音圓 行動點歌機 行動KTV N2-800 R99N",
+      "price": 62000,
+      "url": "https://www.ruten.com.tw/item/show?22544299376463",
+      "reason": "未含 variant 關鍵字（需含任一：標配 / 標準全配）"
+    },
+    {
+      "product_id": "N2-800-std",
+      "platform": "ruten",
+      "title": "【PChome 24h購物】音圓 N2-800 4TB行動點歌伴唱機(YouTube影音點播/音響設備) 不含鋰電池 R99N",
+      "price": 62000,
+      "url": "https://www.ruten.com.tw/item/show?22538953175437",
+      "reason": "組合包/配件（含「音響設備」）"
+    },
+    {
+      "product_id": "N2-800-std",
+      "platform": "ruten",
+      "title": "視紀音響 音圓 N2-800 全配版 移動式 點歌機 YT點歌 2支無線麥克風 腳架 包包 遙控器",
+      "price": 62000,
+      "url": "https://www.ruten.com.tw/item/show?22536772503080",
+      "reason": "未含 variant 關鍵字（需含任一：標配 / 標準全配）"
+    },
+    {
+      "product_id": "N2-800-std",
+      "platform": "ruten",
+      "title": "高傳真音響【N2-800】音圓超值全配移動攜帶式點歌機 送腳架+防塵包",
+      "price": 62000,
+      "url": "https://www.ruten.com.tw/item/show?42530309574024",
+      "reason": "版名無法確定對應 variant（超值全配），需人工判斷"
+    },
+    {
+      "product_id": "N2-800-std",
+      "platform": "ruten",
+      "title": "高傳真音響【N2-800】音圓超值全配移動攜帶式點歌機 送腳架+防塵包",
+      "price": 62000,
+      "url": "https://www.ruten.com.tw/item/show?22530299719133",
+      "reason": "版名無法確定對應 variant（超值全配），需人工判斷"
+    },
+    {
+      "product_id": "N2-800-std",
+      "platform": "ruten",
+      "title": "【PChome 24h購物】音圓STAR-55 鏡面美型卡拉OK點歌機 4TB+金慧唱 MB-800 1對2無線麥克風(黑/白二選一) R99N",
+      "price": 63698,
+      "url": "https://www.ruten.com.tw/item/show?22622777601855",
+      "reason": "型號不符"
+    },
+    {
+      "product_id": "N2-800-std",
+      "platform": "ruten",
+      "title": "【PChome 24h購物】音圓 S-2001 N2-800 豪華全配B 內建2支多頻率無線麥克風 4TB移動型攜帶式卡拉OK伴唱機 R99N",
+      "price": 67200,
+      "url": "https://www.ruten.com.tw/item/show?22531393618025",
+      "reason": "屬於別的 variant（含「豪華全配」）"
+    },
+    {
+      "product_id": "N2-800-std",
+      "platform": "ruten",
+      "title": "【PChome 24h購物】音圓 S-2001 N2-800 豪華全配A 內建2支多頻率無線麥克風 4TB移動型攜帶式卡拉OK伴唱機 R99N",
+      "price": 68500,
+      "url": "https://www.ruten.com.tw/item/show?22531391232867",
+      "reason": "屬於別的 variant（含「豪華全配」）"
+    },
+    {
+      "product_id": "N2-800-std",
+      "platform": "ruten",
+      "title": "【PChome 24h購物】音圓 S-2001 N2-800 無敵全配 含DW攜帶式無線麥克風 4TB移動型攜帶式卡拉OK伴唱機 R99N",
+      "price": 69500,
+      "url": "https://www.ruten.com.tw/item/show?22531392098330",
+      "reason": "未含 variant 關鍵字（需含任一：標配 / 標準全配）"
+    },
+    {
+      "product_id": "N2-800-std",
+      "platform": "ruten",
+      "title": "【PChome 24h購物】音圓 S-2001 N2-800 無敵全配 含JBL PARTYBOX MIC攜帶式無線麥克風 4TB移動型攜帶式卡拉OK伴唱機 R99N",
+      "price": 71500,
+      "url": "https://www.ruten.com.tw/item/show?22531392506019",
+      "reason": "組合包/配件（含「JBL」）"
+    },
+    {
+      "product_id": "N2-800-std",
+      "platform": "ruten",
+      "title": "【PChome 24h購物】音圓 S-2001 N2-800 無敵全配 含JSONG攜帶式無線麥克風 4TB移動型攜帶式卡拉OK伴唱機 R99N",
+      "price": 71500,
+      "url": "https://www.ruten.com.tw/item/show?22531388361192",
+      "reason": "未含 variant 關鍵字（需含任一：標配 / 標準全配）"
+    },
+    {
+      "product_id": "N2-800-std",
+      "platform": "ruten",
+      "title": "【PChome 24h購物】音圓 S-2001 N2-800 無敵全配 含KONEKO攜帶式無線麥克風 4TB移動型攜帶式卡拉OK伴唱機 R99N",
+      "price": 72500,
+      "url": "https://www.ruten.com.tw/item/show?22531389202108",
+      "reason": "未含 variant 關鍵字（需含任一：標配 / 標準全配）"
+    },
+    {
+      "product_id": "N2-800-std",
+      "platform": "ruten",
+      "title": "【PChome 24h購物】音圓 S-2001 N2-800 無敵全配 含JBL攜帶式無線麥克風 4TB移動型攜帶式卡拉OK伴唱機 R99N",
+      "price": 72500,
+      "url": "https://www.ruten.com.tw/item/show?22531388708513",
+      "reason": "組合包/配件（含「JBL」）"
+    },
+    {
+      "product_id": "N2-800-std",
+      "platform": "ruten",
+      "title": "【PChome 24h購物】音圓 S-2001 N2-800 無敵全配 含BMB WH-210攜帶式無線麥克風 4TB移動型攜帶式卡拉OK伴唱機 R99N",
+      "price": 76500,
+      "url": "https://www.ruten.com.tw/item/show?22531390690628",
+      "reason": "未含 variant 關鍵字（需含任一：標配 / 標準全配）"
+    },
+    {
+      "product_id": "S2001-STAR55-single",
+      "platform": "ruten",
+      "title": "【PChome 24h購物】音圓S-2001 STAR-55 4TB +21.5吋觸控螢幕 智慧電腦伴唱機 專業MIDI+KTV原聲原影+MP3人聲教唱 R99N",
+      "price": 58890,
+      "url": "https://www.ruten.com.tw/item/show?22535734365881",
+      "reason": "屬於別的 variant（含「觸控」）"
+    },
+    {
+      "product_id": "S2001-STAR55-single",
+      "platform": "ruten",
+      "title": "【綦勝音響批發】音圓 PARTY-7000 攜帶式卡拉OK伴唱機 S-2001 內建4TB [另有STAR-55可參考",
+      "price": 59000,
+      "url": "https://www.ruten.com.tw/item/show?22518418220106",
+      "reason": "標題主型號是別款（PARTY7000），本款僅在後面提及"
+    },
+    {
+      "product_id": "S2001-STAR55-touch",
+      "platform": "ruten",
+      "title": "音圓 STAR-55 (S-2001) 旗艦伴唱機 (4TB) YT消音 錄音錄影 4k畫質 WIFI連網 公司貨保固",
+      "price": 49900,
+      "url": "https://www.ruten.com.tw/item/show?22604047733682",
+      "reason": "未含 variant 關鍵字（需含任一：觸控）"
+    },
+    {
+      "product_id": "S2001-STAR55-touch",
+      "platform": "ruten",
+      "title": "【PChome 24h購物】音圓S-2001 STAR-55 4TB 智慧電腦伴唱機 可語音點歌 WIFI 專業MIDI+KTV原聲原影+真實MP3人聲教唱 R99N",
+      "price": 50900,
+      "url": "https://www.ruten.com.tw/item/show?22535734172797",
+      "reason": "未含 variant 關鍵字（需含任一：觸控）"
+    },
+    {
+      "product_id": "S2001-STAR55-touch",
+      "platform": "ruten",
+      "title": "【綦勝音響批發】音圓 PARTY-7000 攜帶式卡拉OK伴唱機 S-2001 內建4TB [另有STAR-55可參考",
+      "price": 59000,
+      "url": "https://www.ruten.com.tw/item/show?22518418220106",
+      "reason": "標題主型號是別款（PARTY7000），本款僅在後面提及"
+    },
+    {
+      "product_id": "N2-350-single",
+      "platform": "ruten",
+      "title": "音圓電腦伴唱機 N2-150內建WIFI~4000G硬碟~鍵盤式遙控器~另有N2-350~N2-550~ 美華",
+      "price": 37000,
+      "url": "https://www.ruten.com.tw/item/show?22035198448365",
+      "reason": "標題主型號是別款（N2150），本款僅在後面提及"
+    },
+    {
+      "product_id": "N2-350-single",
+      "platform": "ruten",
+      "title": "音圓 Inyuan S-2001 N2-350 | 全新公司貨 | B&W喇叭 | 卡拉OK伴唱機 |另售N2-550",
+      "price": 47900,
+      "url": "https://www.ruten.com.tw/item/show?22338732392622",
+      "reason": "組合包/配件（含「喇叭」）"
+    },
+    {
+      "product_id": "N2-350-single",
+      "platform": "ruten",
+      "title": "音圓N2-550點歌機~4000G~自唱自錄出唱片錄聲錄影~支援4K~另有N2-150~N2-350~NS-100 美華",
+      "price": 49000,
+      "url": "https://www.ruten.com.tw/item/show?22035208251651",
+      "reason": "標題主型號是別款（N2550），本款僅在後面提及"
+    },
+    {
+      "product_id": "N2-350-single",
+      "platform": "ruten",
+      "title": "【音圓超值音響組】音圓N2-150/350/550 點歌機+擴大機+喇叭+麥克風= 絕對超值!! - 桃園承巨音響",
+      "price": 58000,
+      "url": "https://www.ruten.com.tw/item/show?22119429010854",
+      "reason": "型號不符"
+    },
+    {
+      "product_id": "N2-350-single",
+      "platform": "ruten",
+      "title": "【PChome 24h購物】音圓歡唱劇院超值組合 N2-350+NaGaSaKi BB-1+ROCKIT OK-600+JCT J-9953 R99N",
+      "price": 80500,
+      "url": "https://www.ruten.com.tw/item/show?22544298141541",
+      "reason": "組合包/配件（含「歡唱劇院」）"
+    },
+    {
+      "product_id": "N2-350-single",
+      "platform": "ruten",
+      "title": "【PChome 24h購物】音圓歡唱劇院超值組合 N2-350+NaGaSaKi BB-1+ROCKIT OK-600 2組+JCT J-9953 R99N",
+      "price": 85500,
+      "url": "https://www.ruten.com.tw/item/show?22544299085718",
+      "reason": "組合包/配件（含「歡唱劇院」）"
+    },
+    {
+      "product_id": "N2-350-single",
+      "platform": "ruten",
+      "title": "【PChome 24h購物】音圓歡唱劇院超值組合 N2-350+Ten Sonic SK-508RM+Pianor AK-605+JCT J-9953 R99N",
+      "price": 87500,
+      "url": "https://www.ruten.com.tw/item/show?22544299120785",
+      "reason": "組合包/配件（含「歡唱劇院」）"
+    },
+    {
+      "product_id": "N2-350-single",
+      "platform": "ruten",
+      "title": "【PChome 24h購物】音圓歡唱劇院超值組合 N2-350+NaGaSaKi BB-1+Pianor PA-983+ROCKIT OK-600+J-9953 R99N",
+      "price": 95500,
+      "url": "https://www.ruten.com.tw/item/show?22544297970393",
+      "reason": "組合包/配件（含「歡唱劇院」）"
+    },
+    {
+      "product_id": "N2-350-single",
+      "platform": "ruten",
+      "title": "【PChome 24h購物】音圓歡唱劇院超值組合 N2-350+IZZARD HA-500+ENSING ESP-503+JCT J-8100 R99N",
+      "price": 105500,
+      "url": "https://www.ruten.com.tw/item/show?22544298573067",
+      "reason": "組合包/配件（含「歡唱劇院」）"
+    },
+    {
+      "product_id": "N2-350-single",
+      "platform": "ruten",
+      "title": "【PChome 24h購物】音圓歡唱劇院超值組合 N2-350+ENSING Pro1含無線麥克風+TDF K-105 R99N",
+      "price": 109400,
+      "url": "https://www.ruten.com.tw/item/show?22618589964189",
+      "reason": "組合包/配件（含「歡唱劇院」）"
+    },
+    {
+      "product_id": "N2-350-single",
+      "platform": "ruten",
+      "title": "【PChome 24h購物】音圓歡唱劇院超值組合 N2-350+JBL BEYOND 3+TDF K-105+JBL VM-300 R99N",
+      "price": 138500,
+      "url": "https://www.ruten.com.tw/item/show?22544298951663",
+      "reason": "組合包/配件（含「JBL」）"
+    },
+    {
+      "product_id": "N2-350-single",
+      "platform": "ruten",
+      "title": "【PChome 24h購物】音圓歡唱劇院超值組合 N2-350+OKAUDIO DB-9AN+OK-503+TDF M-6+JCT J-8100 R99N",
+      "price": 146500,
+      "url": "https://www.ruten.com.tw/item/show?22544299101649",
+      "reason": "組合包/配件（含「歡唱劇院」）"
+    },
+    {
+      "product_id": "N2-350-single",
+      "platform": "ruten",
+      "title": "【PChome 24h購物】音圓歡唱劇院超值組合 N2-350+NaGaSaKi DSP-X1BT+BMB CSD-2000+JBL VM-300 R99N",
+      "price": 147300,
+      "url": "https://www.ruten.com.tw/item/show?22544299332094",
+      "reason": "組合包/配件（含「JBL」）"
+    },
+    {
+      "product_id": "N2-350-single",
+      "platform": "ruten",
+      "title": "【PChome 24h購物】音圓歡唱劇院超值組合 N2-350+NaGaSaKi DSP-X1BT+JBL MK12+JBL MK10+YAKO AD-100 R99N",
+      "price": 164500,
+      "url": "https://www.ruten.com.tw/item/show?22544299227772",
+      "reason": "組合包/配件（含「JBL」）"
+    },
+    {
+      "product_id": "N2-350-single",
+      "platform": "ruten",
+      "title": "【PChome 24h購物】音圓歡唱劇院超值組合 N2-350+NaGaSaKi DSP-X1BT+JBL Pasion12+JBL Pasion6+12SP+JCT J-8100 R99N",
+      "price": 164500,
+      "url": "https://www.ruten.com.tw/item/show?22544298585723",
+      "reason": "組合包/配件（含「JBL」）"
+    },
+    {
+      "product_id": "N2-350-single",
+      "platform": "ruten",
+      "title": "【PChome 24h購物】音圓歡唱劇院超值組合 N2-350+NaGaSaKi DSP-X1BT+TDF T-158+TDF PA-1004PRO+MACHI MU-3000 R99N",
+      "price": 165000,
+      "url": "https://www.ruten.com.tw/item/show?22544299444560",
+      "reason": "組合包/配件（含「歡唱劇院」）"
+    },
+    {
+      "product_id": "N2-350-single",
+      "platform": "ruten",
+      "title": "【PChome 24h購物】音圓歡唱劇院超值組合 N2-350+NaGaSaKi DSP-X1BT+JBL MK12+JBL MK10+JBL VM-300 R99N",
+      "price": 165500,
+      "url": "https://www.ruten.com.tw/item/show?22544299190579",
+      "reason": "組合包/配件（含「JBL」）"
+    },
+    {
+      "product_id": "N2-350-single",
+      "platform": "ruten",
+      "title": "【PChome 24h購物】音圓歡唱劇院超值組合 N2-350+NaGaSaKi DSP-X1BT+JBL Pasion12+JBL Pasion8+12SP+JCT J-8100 R99N",
+      "price": 171500,
+      "url": "https://www.ruten.com.tw/item/show?22544298281478",
+      "reason": "組合包/配件（含「JBL」）"
+    },
+    {
+      "product_id": "N2-350-single",
+      "platform": "ruten",
+      "title": "【PChome 24h購物】音圓歡唱劇院超值組合 N2-350+NaGaSaKi DSP-X1BT+JBL Pasion12+JBL Pasion6+12SP+JBL VM-300 R99N",
+      "price": 186000,
+      "url": "https://www.ruten.com.tw/item/show?22544298652144",
+      "reason": "組合包/配件（含「JBL」）"
+    },
+    {
+      "product_id": "N2-350-single",
+      "platform": "ruten",
+      "title": "【PChome 24h購物】音圓歡唱劇院超值組合 N2-350+NaGaSaKi DSP-X1BT+JBL Pasion12+JBL Pasion8+12SP+JBL VM-300 R99N",
+      "price": 193000,
+      "url": "https://www.ruten.com.tw/item/show?22544298091387",
+      "reason": "組合包/配件（含「JBL」）"
+    },
+    {
+      "product_id": "N2-350-single",
+      "platform": "ruten",
+      "title": "【PChome 24h購物】音圓歡唱劇院超值組合 N2-350+NaGaSaKi DSP-X1BT+JBL Ki512+JBL Ki510+12SP+YAKO AD-100 R99N",
+      "price": 200500,
+      "url": "https://www.ruten.com.tw/item/show?22544298181152",
+      "reason": "組合包/配件（含「JBL」）"
+    },
+    {
+      "product_id": "S2001-P268",
+      "platform": "ruten",
+      "title": "[ 新北新莊 名展音響] 音圓S-2001 P-268 VSCC車用點歌 簡譜、網頁/APP+YouTube點歌",
+      "price": 37500,
+      "url": "https://www.ruten.com.tw/item/show?22341910047395",
+      "reason": "未含 variant 關鍵字（需含任一：2TB / 迷你）"
+    },
+    {
+      "product_id": "S2001-P268",
+      "platform": "ruten",
+      "title": "【音圓】S-2001 P-268 4TB 迷你型伴唱點歌機(寬度僅18CM支援12V-24V/2A電源/音響設備)",
+      "price": 42000,
+      "url": "https://www.ruten.com.tw/item/show?22543231599229",
+      "reason": "組合包/配件（含「音響設備」）"
+    },
+    {
+      "product_id": "S2001-P268",
+      "platform": "ruten",
+      "title": "【PChome 24h購物】音圓S-2001 P-268 4TB 迷你型伴唱點歌機 寬度僅18CM支援12V-24V/2A電源 R99N",
+      "price": 42500,
+      "url": "https://www.ruten.com.tw/item/show?22531393986977",
+      "reason": "屬於別的 variant（含「4TB」）"
+    },
+    {
+      "product_id": "STAR15",
+      "platform": "ruten",
+      "title": "[ 新北新莊 名展音響] Inyuan音圓 STAR-15 Android平台 YouTube點歌 含接觸控顯示器+腳架",
+      "price": 39900,
+      "url": "https://www.ruten.com.tw/item/show?22610213821334",
+      "reason": "組合包（「+」後面接喇叭/擴大機/品牌加購品）"
+    },
+    {
+      "product_id": "STAR15",
+      "platform": "ruten",
+      "title": "視紀音響 音圓 STAR-15 專業型伴唱機 點歌機 可加購21.5吋 觸控螢幕",
+      "price": 39900,
+      "url": "https://www.ruten.com.tw/item/show?22536772535298",
+      "reason": "多規格價格區間，無法對應單一 variant"
+    },
+    {
+      "product_id": "STAR15",
+      "platform": "ruten",
+      "title": "鈞釩音響~音圓STAR-15 Android平台、法國Dream音源 可外接觸控顯示器(含4T硬碟原廠鍵盤)限家庭使用",
+      "price": 39900,
+      "url": "https://www.ruten.com.tw/item/show?22526005425430",
+      "reason": "屬於別的 variant（含「觸控」）"
+    },
+    {
+      "product_id": "STAR15",
+      "platform": "ruten",
+      "title": "【PChome 24h購物】音圓S-2001 STAR-15 4TB +21.5吋觸控螢幕 智慧電腦伴唱機 可語音點歌 專業MIDI+KTV原聲原影 R99N",
+      "price": 44900,
+      "url": "https://www.ruten.com.tw/item/show?22535734218518",
+      "reason": "屬於別的 variant（含「觸控」）"
+    },
+    {
+      "product_id": "STAR15",
+      "platform": "ruten",
+      "title": "【PChome 24h購物】音圓 STAR-15 鏡面美型卡拉OK點歌機 4TB+J-SONG J-711 1對2無線麥克風 R99N",
+      "price": 48898,
+      "url": "https://www.ruten.com.tw/item/show?22622777605523",
+      "reason": "組合包（「+」後面接喇叭/擴大機/品牌加購品）"
+    },
+    {
+      "product_id": "STAR15",
+      "platform": "ruten",
+      "title": "【PChome 24h購物】音圓 STAR-15 鏡面美型卡拉OK點歌機 4TB+EAGLE EWM-P66U 1對2無線麥克風 R99N",
+      "price": 49298,
+      "url": "https://www.ruten.com.tw/item/show?22622777598995",
+      "reason": "組合包（「+」後面接喇叭/擴大機/品牌加購品）"
+    },
+    {
+      "product_id": "STAR15",
+      "platform": "ruten",
+      "title": "【PChome 24h購物】音圓 STAR-15 鏡面美型卡拉OK點歌機 4TB+EAGLE EWM-P21V 雙頻道無線麥克風 R99N",
+      "price": 50098,
+      "url": "https://www.ruten.com.tw/item/show?22622777601259",
+      "reason": "組合包（「+」後面接喇叭/擴大機/品牌加購品）"
+    },
+    {
+      "product_id": "STAR15",
+      "platform": "ruten",
+      "title": "【PChome 24h購物】音圓 STAR-15 鏡面美型卡拉OK點歌機 4TB+BIBLE MB-72 一對二無線麥克風 R99N",
+      "price": 50098,
+      "url": "https://www.ruten.com.tw/item/show?22622777598478",
+      "reason": "組合包（「+」後面接喇叭/擴大機/品牌加購品）"
+    },
+    {
+      "product_id": "STAR15",
+      "platform": "ruten",
+      "title": "【PChome 24h購物】音圓 STAR-15 鏡面美型卡拉OK點歌機 4TB+Poise KM-100 雙頻道無線麥克風 R99N",
+      "price": 50598,
+      "url": "https://www.ruten.com.tw/item/show?22622778889449",
+      "reason": "組合包（「+」後面接喇叭/擴大機/品牌加購品）"
+    },
+    {
+      "product_id": "STAR15",
+      "platform": "ruten",
+      "title": "【PChome 24h購物】音圓 STAR-15 鏡面美型卡拉OK點歌機 4TB+TEV TR-102 1對2無線麥克風 R99N",
+      "price": 50698,
+      "url": "https://www.ruten.com.tw/item/show?22622778895008",
+      "reason": "組合包（「+」後面接喇叭/擴大機/品牌加購品）"
+    },
+    {
+      "product_id": "STAR15",
+      "platform": "ruten",
+      "title": "【PChome 24h購物】音圓STAR-15 鏡面美型卡拉OK點歌機 4TB+金慧唱 MB-800 1對2無線麥克風(黑/白二選一) R99N",
+      "price": 50698,
+      "url": "https://www.ruten.com.tw/item/show?22622777601529",
+      "reason": "組合包（「+」後面接喇叭/擴大機/品牌加購品）"
+    },
+    {
+      "product_id": "STAR15",
+      "platform": "ruten",
+      "title": "【PChome 24h購物】音圓 STAR-15 鏡面美型卡拉OK點歌機 4TB+TEV TR-9688 雙頻道無線麥克風 R99N",
+      "price": 51298,
+      "url": "https://www.ruten.com.tw/item/show?22622797970889",
+      "reason": "組合包（「+」後面接喇叭/擴大機/品牌加購品）"
+    },
+    {
+      "product_id": "STAR15",
+      "platform": "ruten",
+      "title": "【PChome 24h購物】音圓 STAR-15 鏡面美型卡拉OK點歌機 4TB+BMB WH-210 1對2無線麥克風 R99N",
+      "price": 51398,
+      "url": "https://www.ruten.com.tw/item/show?22622780155909",
+      "reason": "組合包（「+」後面接喇叭/擴大機/品牌加購品）"
+    },
+    {
+      "product_id": "STAR15",
+      "platform": "ruten",
+      "title": "【PChome 24h購物】音圓 STAR-15 鏡面美型卡拉OK點歌機 4TB+EAGLE EWM-H438U 雙頻道無線麥克風 R99N",
+      "price": 51398,
+      "url": "https://www.ruten.com.tw/item/show?22622777601394",
+      "reason": "組合包（「+」後面接喇叭/擴大機/品牌加購品）"
+    },
+    {
+      "product_id": "STAR15",
+      "platform": "ruten",
+      "title": "【PChome 24h購物】音圓 STAR-15 鏡面美型卡拉OK點歌機 4TB+EAGLE EWM-P205U 雙頻道無線麥克風 R99N",
+      "price": 51798,
+      "url": "https://www.ruten.com.tw/item/show?22622777601103",
+      "reason": "組合包（「+」後面接喇叭/擴大機/品牌加購品）"
+    },
+    {
+      "product_id": "STAR15",
+      "platform": "ruten",
+      "title": "【PChome 24h購物】音圓 STAR-15 鏡面美型卡拉OK點歌機 4TB+FPRO MI-312 雙頻道無線麥克風 R99N",
+      "price": 52898,
+      "url": "https://www.ruten.com.tw/item/show?22622803060225",
+      "reason": "組合包（「+」後面接喇叭/擴大機/品牌加購品）"
+    },
+    {
+      "product_id": "STAR15",
+      "platform": "ruten",
+      "title": "【PChome 24h購物】音圓 STAR-15 鏡面美型卡拉OK點歌機 4TB+TEV TR-5600 雙頻道無線麥克風 R99N",
+      "price": 52898,
+      "url": "https://www.ruten.com.tw/item/show?22622800179201",
+      "reason": "組合包（「+」後面接喇叭/擴大機/品牌加購品）"
+    },
+    {
+      "product_id": "STAR15",
+      "platform": "ruten",
+      "title": "【PChome 24h購物】音圓 STAR-15 鏡面美型卡拉OK點歌機 4TB+KAR MEN MU-600 雙頻道無線麥克風 R99N",
+      "price": 53598,
+      "url": "https://www.ruten.com.tw/item/show?22622797970373",
+      "reason": "組合包（「+」後面接喇叭/擴大機/品牌加購品）"
+    },
+    {
+      "product_id": "STAR15",
+      "platform": "ruten",
+      "title": "【PChome 24h購物】音圓 STAR-15 鏡面美型卡拉OK點歌機 4TB+AV MUSICAL SR-928PRO 專業無線麥克風 R99N",
+      "price": 53598,
+      "url": "https://www.ruten.com.tw/item/show?22622777914740",
+      "reason": "組合包（「+」後面接喇叭/擴大機/品牌加購品）"
+    },
+    {
+      "product_id": "STAR15",
+      "platform": "ruten",
+      "title": "【PChome 24h購物】音圓 STAR-15 鏡面美型卡拉OK點歌機 4TB+Do.Do.Audio SR-889PRO 專業無線麥克風 R99N",
+      "price": 53598,
+      "url": "https://www.ruten.com.tw/item/show?22622777597590",
+      "reason": "組合包（「+」後面接喇叭/擴大機/品牌加購品）"
+    },
+    {
+      "product_id": "STAR15",
+      "platform": "ruten",
+      "title": "【PChome 24h購物】音圓 STAR-15 鏡面美型卡拉OK點歌機 4TB+J-SONG J-768IIII 四頻道無線麥克風 R99N",
+      "price": 54098,
+      "url": "https://www.ruten.com.tw/item/show?22622803058693",
+      "reason": "組合包（「+」後面接喇叭/擴大機/品牌加購品）"
+    },
+    {
+      "product_id": "STAR15",
+      "platform": "ruten",
+      "title": "【PChome 24h購物】音圓 STAR-15 鏡面美型卡拉OK點歌機 4TB+BIBLE MB-2600 雙頻道無線麥克風 R99N",
+      "price": 54098,
+      "url": "https://www.ruten.com.tw/item/show?22622777914829",
+      "reason": "組合包（「+」後面接喇叭/擴大機/品牌加購品）"
+    },
+    {
+      "product_id": "STAR15",
+      "platform": "ruten",
+      "title": "【PChome 24h購物】音圓 STAR-15 鏡面美型卡拉OK點歌機 4TB+FPRO IF-U46 四頻道無線麥克風 R99N",
+      "price": 55198,
+      "url": "https://www.ruten.com.tw/item/show?22622777912681",
+      "reason": "組合包（「+」後面接喇叭/擴大機/品牌加購品）"
+    },
+    {
+      "product_id": "STAR15",
+      "platform": "ruten",
+      "title": "【PChome 24h購物】音圓 STAR-15 鏡面美型卡拉OK點歌機 4TB+MIPRO ACT-289 雙頻道無線麥克風 R99N",
+      "price": 55698,
+      "url": "https://www.ruten.com.tw/item/show?22622805870428",
+      "reason": "組合包/配件（含「MIPRO」）"
+    },
+    {
+      "product_id": "STAR15",
+      "platform": "ruten",
+      "title": "【PChome 24h購物】音圓 STAR-15 鏡面美型卡拉OK點歌機 4TB+Soundsea WM-680 四頻道無線麥克風 R99N",
+      "price": 55698,
+      "url": "https://www.ruten.com.tw/item/show?22622797970564",
+      "reason": "組合包（「+」後面接喇叭/擴大機/品牌加購品）"
+    },
+    {
+      "product_id": "S2001-STAR15-touch",
+      "platform": "ruten",
+      "title": "【PChome 24h購物】音圓S-2001 STAR-15 4TB 智慧電腦伴唱機 可語音點歌 WIFI 藍芽APP 專業MIDI+KTV原聲原影 R99N",
+      "price": 39900,
+      "url": "https://www.ruten.com.tw/item/show?22535734362888",
+      "reason": "未含 variant 關鍵字（需含任一：觸控）"
     }
   ],
   "errors": [
@@ -671,6 +4311,36 @@
       "platform": "yahoo",
       "stage": "no_match",
       "error": "搜尋結果無符合 variant 的商品（Yahoo 可能無上架此型號）"
+    },
+    {
+      "product_id": "PARTY7000-full",
+      "platform": "pchome",
+      "stage": "no_match",
+      "error": "搜尋結果無符合 variant 的商品（PChome 標題常不寫 variant，或搜尋 API 沒回該型號）"
+    },
+    {
+      "product_id": "PARTY7000-std",
+      "platform": "pchome",
+      "stage": "no_match",
+      "error": "搜尋結果無符合 variant 的商品（PChome 標題常不寫 variant，或搜尋 API 沒回該型號）"
+    },
+    {
+      "product_id": "N2-800-full",
+      "platform": "pchome",
+      "stage": "no_match",
+      "error": "搜尋結果無符合 variant 的商品（PChome 標題常不寫 variant，或搜尋 API 沒回該型號）"
+    },
+    {
+      "product_id": "N2-800-std",
+      "platform": "pchome",
+      "stage": "no_match",
+      "error": "搜尋結果無符合 variant 的商品（PChome 標題常不寫 variant，或搜尋 API 沒回該型號）"
+    },
+    {
+      "product_id": "S2001-P268",
+      "platform": "pchome",
+      "stage": "no_match",
+      "error": "搜尋結果無符合 variant 的商品（PChome 標題常不寫 variant，或搜尋 API 沒回該型號）"
     },
     {
       "product_id": "PARTY7000-full",
