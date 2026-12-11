@@ -1,16 +1,18 @@
 {
-  "check_interval": "每天 09:00 / 15:00 / 21:00 台灣時間",
+  "check_interval": "每天 09:00 / 14:00 台灣時間",
   "meta": {
     "brand": "音圓",
     "currency": "TWD",
-    "note": "min_price 是範例門檻，請依實際經銷最低價修改。variant 一定要分開。momo：Playwright 搜尋；Yahoo：requests 搜尋；蝦皮/酷澎：指定商品連結（shopee_urls/coupang_urls），新賣家需人工加連結。pchome/ruten 尚未實作。",
-    "updated": "2026-12-10"
+    "note": "min_price 是範例門檻，請依實際經銷最低價修改。variant 一定要分開。momo：Playwright 搜尋；Yahoo：requests 搜尋；蝦皮/酷澎：指定商品連結（shopee_urls/coupang_urls），新賣家需人工加連結。PChome：requests 搜尋 API；露天：requests + rtapi 兩段式（先拿 Id 再拿名稱/價格）。",
+    "updated": "2026-12-11"
   },
   "platforms": [
     "momo",
     "yahoo",
     "shopee",
-    "coupang"
+    "coupang",
+    "pchome",
+    "ruten"
   ],
   "products": [
     {
