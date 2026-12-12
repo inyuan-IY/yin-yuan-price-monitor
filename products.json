@@ -3,7 +3,7 @@
   "meta": {
     "brand": "音圓",
     "currency": "TWD",
-    "note": "min_price 是範例門檻，請依實際經銷最低價修改。variant 一定要分開。momo：Playwright 搜尋；Yahoo：requests 搜尋；蝦皮/酷澎：指定商品連結（shopee_urls/coupang_urls），新賣家需人工加連結。PChome：requests 搜尋 API；露天：requests + rtapi 兩段式（先拿 Id 再拿名稱/價格）。",
+    "note": "min_price 比照網路協議價（115年4月24日起，陳秋 2026-12-11 確認）：每款只有單一售價，不管 variant，低於網路協議價就違規。PARTY-7000 62000、STAR-55 50900、STAR-25 42900、N2-550 52000、N2-350 47500、P-268 40500。STAR-55／STAR-25 標準只送一本歌本；PARTY-7000 本身就含兩隻麥克風、一顆電池。已改：PARTY7000 大全配 69000→62000、STAR-55 含觸控 58890→50900。待確認：N2-800 大全配／標配、STAR-15 單機／含觸控，價格表裡沒有 N2-800 與 STAR-15，現行門檻仍是範例。variant 一定要分開。momo：Playwright 搜尋；Yahoo：requests 搜尋；蝦皮/酷澎：指定商品連結（shopee_urls/coupang_urls），新賣家需人工加連結。PChome：requests 搜尋 API；露天：requests + rtapi 兩段式（先拿 Id 再拿名稱/價格）。",
     "updated": "2026-12-11"
   },
   "platforms": [
@@ -21,7 +21,7 @@
         "音圓 PARTY7000",
         "PARTY7000 大全配"
       ],
-      "min_price": 69000,
+      "min_price": 62000,
       "model": "PARTY7000",
       "name": "PARTY7000 旗艦版 移動攜帶式點歌機 大全配",
       "official_price": 79900,
@@ -165,7 +165,7 @@
       "keywords": [
         "音圓 S2001 STAR-55 觸控"
       ],
-      "min_price": 58890,
+      "min_price": 50900,
       "model": "S2001 STAR-55",
       "name": "S2001 STAR-55 鏡面美型卡拉OK點歌伴唱機 含觸控螢幕",
       "official_price": 67000,
