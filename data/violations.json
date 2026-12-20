@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-19T19:43:59+08:00",
+  "generated_at": "2026-12-20T14:02:08+08:00",
   "summary": {
     "total_checked": 10,
     "violations": 5,
@@ -33,7 +33,7 @@
       "diff": -1000,
       "diff_percent": -2.0,
       "url": "https://www.ruten.com.tw/item/show?22604047733682",
-      "found_at": "2026-12-19T19:38:54+08:00",
+      "found_at": "2026-12-20T13:57:22+08:00",
       "status": "violation",
       "note": "標題無 variant 字樣，依無觸控推定為單機版，請點連結人工確認"
     },
@@ -48,7 +48,7 @@
       "diff": -3000,
       "diff_percent": -6.3,
       "url": "https://www.ruten.com.tw/item/show?22203831766910",
-      "found_at": "2026-12-19T19:38:58+08:00",
+      "found_at": "2026-12-20T13:57:25+08:00",
       "status": "violation",
       "note": "標題無 variant 字樣，依無觸控推定為單機版，請點連結人工確認"
     },
@@ -63,7 +63,7 @@
       "diff": -3000,
       "diff_percent": -6.3,
       "url": "https://www.ruten.com.tw/item/show?22107911949386",
-      "found_at": "2026-12-19T19:38:58+08:00",
+      "found_at": "2026-12-20T13:57:25+08:00",
       "status": "violation",
       "note": "標題無 variant 字樣，依無觸控推定為單機版，請點連結人工確認"
     },
@@ -78,7 +78,7 @@
       "diff": -3000,
       "diff_percent": -6.3,
       "url": "https://www.ruten.com.tw/item/show?22034191154439",
-      "found_at": "2026-12-19T19:38:58+08:00",
+      "found_at": "2026-12-20T13:57:25+08:00",
       "status": "violation",
       "note": "標題無 variant 字樣，依無觸控推定為單機版，請點連結人工確認"
     },
@@ -93,7 +93,7 @@
       "diff": -600,
       "diff_percent": -1.3,
       "url": "https://www.ruten.com.tw/item/show?22145018019384",
-      "found_at": "2026-12-19T19:38:58+08:00",
+      "found_at": "2026-12-20T13:57:25+08:00",
       "status": "violation",
       "note": "標題無 variant 字樣，依無觸控推定為單機版，請點連結人工確認"
     }
@@ -110,7 +110,7 @@
       "diff": 10500,
       "diff_percent": 16.9,
       "url": "https://tw.buy.yahoo.com/gdsale/音圓S2001-PARTY-7000-豪華全配A版-4TB硬碟-手提攜帶式機種-卡拉OK點歌專業型伴-11716208.html",
-      "found_at": "2026-12-19T19:37:36+08:00",
+      "found_at": "2026-12-20T13:56:09+08:00",
       "status": "ok",
       "note": "Yahoo 版名為推測對照（豪華全配≈大全配、標準全配≈標配），請點連結人工確認"
     },
@@ -125,7 +125,7 @@
       "diff": 9200,
       "diff_percent": 14.8,
       "url": "https://tw.buy.yahoo.com/gdsale/音圓S2001-PARTY-7000-豪華全配B版-4TB硬碟-手提攜帶式機種-卡拉OK點歌專業型伴-11716171.html",
-      "found_at": "2026-12-19T19:37:36+08:00",
+      "found_at": "2026-12-20T13:56:09+08:00",
       "status": "ok",
       "note": "Yahoo 版名為推測對照（豪華全配≈大全配、標準全配≈標配），請點連結人工確認"
     },
@@ -140,7 +140,7 @@
       "diff": 0,
       "diff_percent": 0.0,
       "url": "https://tw.buy.yahoo.com/gdsale/音圓S2001-PARTY-7000-標準全配-4TB硬碟-手提攜帶式機種-卡拉OK點歌專業型伴唱機-11716247.html",
-      "found_at": "2026-12-19T19:37:41+08:00",
+      "found_at": "2026-12-20T13:56:14+08:00",
       "status": "ok",
       "note": "Yahoo 版名為推測對照（豪華全配≈大全配、標準全配≈標配），請點連結人工確認"
     },
@@ -155,7 +155,7 @@
       "diff": 1300,
       "diff_percent": 2.0,
       "url": "https://tw.buy.yahoo.com/gdsale/音圓S2001-N2-800-豪華全配A版-4TB硬碟-手提攜帶式機種-卡拉OK點歌專業型伴唱機-搭-11716230.html",
-      "found_at": "2026-12-19T19:37:45+08:00",
+      "found_at": "2026-12-20T13:56:19+08:00",
       "status": "ok",
       "note": "Yahoo 版名為推測對照（豪華全配≈大全配、標準全配≈標配），請點連結人工確認"
     },
@@ -170,7 +170,7 @@
       "diff": 0,
       "diff_percent": 0.0,
       "url": "https://tw.buy.yahoo.com/gdsale/音圓S2001-N2-800-豪華全配B版-4TB硬碟-手提攜帶式機種-卡拉OK點歌專業型伴唱機-搭-11716213.html",
-      "found_at": "2026-12-19T19:37:45+08:00",
+      "found_at": "2026-12-20T13:56:19+08:00",
       "status": "ok",
       "note": "Yahoo 版名為推測對照（豪華全配≈大全配、標準全配≈標配），請點連結人工確認"
     },
@@ -185,7 +185,7 @@
       "diff": 0,
       "diff_percent": 0.0,
       "url": "https://tw.buy.yahoo.com/gdsale/音圓S2001-N2-800-標準全配-4TB硬碟-手提攜帶式機種-卡拉OK點歌專業型伴唱機-搭配經-11716215.html",
-      "found_at": "2026-12-19T19:37:48+08:00",
+      "found_at": "2026-12-20T13:56:21+08:00",
       "status": "ok",
       "note": "Yahoo 版名為推測對照（豪華全配≈大全配、標準全配≈標配），請點連結人工確認"
     },
@@ -200,7 +200,7 @@
       "diff": 0,
       "diff_percent": 0.0,
       "url": "https://tw.buy.yahoo.com/gdsale/音圓S2001-STAR-55-4TB硬碟旗艦型機種-鏡面美型卡拉OK點歌專業型伴唱機-26cm小巧-11716180.html",
-      "found_at": "2026-12-19T19:37:52+08:00",
+      "found_at": "2026-12-20T13:56:25+08:00",
       "status": "ok",
       "note": "標題無 variant 字樣，依無觸控/無全配推定為單機版，請點連結人工確認"
     },
@@ -215,7 +215,7 @@
       "diff": 7990,
       "diff_percent": 15.7,
       "url": "https://tw.buy.yahoo.com/gdsale/音圓S2001-STAR-55-4TB硬碟旗艦型機種-含大型點歌觸控螢幕-桌上型短支架-卡拉OK點歌-11716246.html",
-      "found_at": "2026-12-19T19:37:56+08:00",
+      "found_at": "2026-12-20T13:56:28+08:00",
       "status": "ok",
       "note": "Yahoo 版名為推測對照（豪華全配≈大全配、標準全配≈標配），請點連結人工確認"
     },
@@ -230,7 +230,7 @@
       "diff": 7990,
       "diff_percent": 15.7,
       "url": "https://tw.buy.yahoo.com/gdsale/音圓S2001-STAR-55-4TB硬碟旗艦型機種-含大型點歌觸控螢幕-落地長支架-卡拉OK點歌專-11716227.html",
-      "found_at": "2026-12-19T19:37:56+08:00",
+      "found_at": "2026-12-20T13:56:28+08:00",
       "status": "ok",
       "note": "Yahoo 版名為推測對照（豪華全配≈大全配、標準全配≈標配），請點連結人工確認"
     },
@@ -245,7 +245,7 @@
       "diff": 0,
       "diff_percent": 0.0,
       "url": "https://tw.buy.yahoo.com/gdsale/音圓S2001-P-268-2TB硬碟迷你型機種-卡拉OK點歌專業型伴唱機-簡譜-網頁APP-You-11716240.html",
-      "found_at": "2026-12-19T19:38:05+08:00",
+      "found_at": "2026-12-20T13:56:36+08:00",
       "status": "ok",
       "note": "Yahoo 版名為推測對照（豪華全配≈大全配、標準全配≈標配），請點連結人工確認"
     },
@@ -260,7 +260,7 @@
       "diff": 0,
       "diff_percent": 0.0,
       "url": "https://tw.buy.yahoo.com/gdsale/音圓S2001-STAR-15-4TB硬碟超值型機種-鏡面美型卡拉OK點歌專業型伴唱機-26cm小巧-11716178.html",
-      "found_at": "2026-12-19T19:38:09+08:00",
+      "found_at": "2026-12-20T13:56:40+08:00",
       "status": "ok",
       "note": "標題無 variant 字樣，依無觸控推定為無觸控版，請點連結人工確認"
     },
@@ -275,7 +275,7 @@
       "diff": 0,
       "diff_percent": 0.0,
       "url": "https://tw.buy.yahoo.com/gdsale/音圓S2001-STAR-15-4TB硬碟超值型機種-含大型點歌觸控螢幕-點歌唱歌不干擾-桌上型短支-11716334.html",
-      "found_at": "2026-12-19T19:38:13+08:00",
+      "found_at": "2026-12-20T13:56:45+08:00",
       "status": "ok",
       "note": "Yahoo 版名為推測對照（豪華全配≈大全配、標準全配≈標配），請點連結人工確認"
     },
@@ -290,7 +290,7 @@
       "diff": 0,
       "diff_percent": 0.0,
       "url": "https://tw.buy.yahoo.com/gdsale/音圓S2001-STAR-15-4TB硬碟超值型機種-含大型點歌觸控螢幕-點歌唱歌不干擾-落地長支架-11716176.html",
-      "found_at": "2026-12-19T19:38:13+08:00",
+      "found_at": "2026-12-20T13:56:45+08:00",
       "status": "ok",
       "note": "Yahoo 版名為推測對照（豪華全配≈大全配、標準全配≈標配），請點連結人工確認"
     },
@@ -305,7 +305,7 @@
       "diff": 9200,
       "diff_percent": 14.8,
       "url": "https://www.ruten.com.tw/item/show?22531392247460",
-      "found_at": "2026-12-19T19:38:45+08:00",
+      "found_at": "2026-12-20T13:57:15+08:00",
       "status": "ok",
       "note": "PChome/露天版名為推測對照（豪華全配≈大全配、標準全配≈標配），請點連結人工確認"
     },
@@ -320,7 +320,7 @@
       "diff": 10000,
       "diff_percent": 16.1,
       "url": "https://www.ruten.com.tw/item/show?22531389814590",
-      "found_at": "2026-12-19T19:38:45+08:00",
+      "found_at": "2026-12-20T13:57:15+08:00",
       "status": "ok",
       "note": "PChome/露天版名為推測對照（豪華全配≈大全配、標準全配≈標配），請點連結人工確認"
     },
@@ -335,7 +335,7 @@
       "diff": 0,
       "diff_percent": 0.0,
       "url": "https://www.ruten.com.tw/item/show?22531393022855",
-      "found_at": "2026-12-19T19:38:46+08:00",
+      "found_at": "2026-12-20T13:57:15+08:00",
       "status": "ok",
       "note": "PChome/露天版名為推測對照（豪華全配≈大全配、標準全配≈標配），請點連結人工確認"
     },
@@ -350,7 +350,7 @@
       "diff": 3000,
       "diff_percent": 4.7,
       "url": "https://www.ruten.com.tw/item/show?22531393618025",
-      "found_at": "2026-12-19T19:38:50+08:00",
+      "found_at": "2026-12-20T13:57:18+08:00",
       "status": "ok",
       "note": "PChome/露天版名為推測對照（豪華全配≈大全配、標準全配≈標配），請點連結人工確認"
     },
@@ -365,7 +365,7 @@
       "diff": 4300,
       "diff_percent": 6.7,
       "url": "https://www.ruten.com.tw/item/show?22531391232867",
-      "found_at": "2026-12-19T19:38:50+08:00",
+      "found_at": "2026-12-20T13:57:18+08:00",
       "status": "ok",
       "note": "PChome/露天版名為推測對照（豪華全配≈大全配、標準全配≈標配），請點連結人工確認"
     },
@@ -380,7 +380,7 @@
       "diff": 3000,
       "diff_percent": 5.5,
       "url": "https://www.ruten.com.tw/item/show?22531394908084",
-      "found_at": "2026-12-19T19:38:51+08:00",
+      "found_at": "2026-12-20T13:57:18+08:00",
       "status": "ok",
       "note": "PChome/露天版名為推測對照（豪華全配≈大全配、標準全配≈標配），請點連結人工確認"
     },
@@ -395,7 +395,7 @@
       "diff": 0,
       "diff_percent": 0.0,
       "url": "https://www.ruten.com.tw/item/show?22535734172797",
-      "found_at": "2026-12-19T19:38:54+08:00",
+      "found_at": "2026-12-20T13:57:22+08:00",
       "status": "ok",
       "note": "標題無 variant 字樣，依無觸控推定為單機版，請點連結人工確認"
     },
@@ -410,7 +410,7 @@
       "diff": 7990,
       "diff_percent": 15.7,
       "url": "https://www.ruten.com.tw/item/show?22535734365881",
-      "found_at": "2026-12-19T19:38:54+08:00",
+      "found_at": "2026-12-20T13:57:22+08:00",
       "status": "ok",
       "note": "PChome/露天版名為推測對照（豪華全配≈大全配、標準全配≈標配），請點連結人工確認"
     },
@@ -425,7 +425,7 @@
       "diff": 0,
       "diff_percent": 0.0,
       "url": "https://www.ruten.com.tw/item/show?22544298569376",
-      "found_at": "2026-12-19T19:38:58+08:00",
+      "found_at": "2026-12-20T13:57:25+08:00",
       "status": "ok",
       "note": "標題無 variant 字樣，依無觸控推定為單機版，請點連結人工確認"
     },
@@ -440,7 +440,7 @@
       "diff": 0,
       "diff_percent": 0.0,
       "url": "https://www.ruten.com.tw/item/show?22544298104809",
-      "found_at": "2026-12-19T19:38:58+08:00",
+      "found_at": "2026-12-20T13:57:25+08:00",
       "status": "ok",
       "note": "標題無 variant 字樣，依無觸控推定為單機版，請點連結人工確認"
     },
@@ -455,7 +455,7 @@
       "diff": 400,
       "diff_percent": 0.8,
       "url": "https://www.ruten.com.tw/item/show?21847054209136",
-      "found_at": "2026-12-19T19:38:58+08:00",
+      "found_at": "2026-12-20T13:57:25+08:00",
       "status": "ok",
       "note": "標題無 variant 字樣，依無觸控推定為單機版，請點連結人工確認"
     },
@@ -470,7 +470,7 @@
       "diff": 0,
       "diff_percent": 0.0,
       "url": "https://www.ruten.com.tw/item/show?22531388361114",
-      "found_at": "2026-12-19T19:39:03+08:00",
+      "found_at": "2026-12-20T13:57:28+08:00",
       "status": "ok",
       "note": "PChome/露天版名為推測對照（豪華全配≈大全配、標準全配≈標配），請點連結人工確認"
     },
@@ -485,7 +485,7 @@
       "diff": 0,
       "diff_percent": 0.0,
       "url": "https://www.ruten.com.tw/item/show?22535734362888",
-      "found_at": "2026-12-19T19:39:06+08:00",
+      "found_at": "2026-12-20T13:57:31+08:00",
       "status": "ok",
       "note": "標題無 variant 字樣，依無觸控推定為無觸控版，請點連結人工確認"
     },
@@ -500,7 +500,7 @@
       "diff": 0,
       "diff_percent": 0.0,
       "url": "https://www.ruten.com.tw/item/show?42530312031598",
-      "found_at": "2026-12-19T19:39:06+08:00",
+      "found_at": "2026-12-20T13:57:31+08:00",
       "status": "ok",
       "note": "標題無 variant 字樣，依無觸控推定為無觸控版，請點連結人工確認"
     },
@@ -515,7 +515,7 @@
       "diff": 0,
       "diff_percent": 0.0,
       "url": "https://www.ruten.com.tw/item/show?22530310448888",
-      "found_at": "2026-12-19T19:39:06+08:00",
+      "found_at": "2026-12-20T13:57:31+08:00",
       "status": "ok",
       "note": "標題無 variant 字樣，依無觸控推定為無觸控版，請點連結人工確認"
     },
@@ -530,7 +530,7 @@
       "diff": 7100,
       "diff_percent": 17.8,
       "url": "https://www.ruten.com.tw/item/show?22611258718621",
-      "found_at": "2026-12-19T19:39:06+08:00",
+      "found_at": "2026-12-20T13:57:31+08:00",
       "status": "ok",
       "note": "標題無 variant 字樣，依無觸控推定為無觸控版，請點連結人工確認"
     },
@@ -545,7 +545,7 @@
       "diff": 9100,
       "diff_percent": 22.8,
       "url": "https://www.ruten.com.tw/item/show?22611258718339",
-      "found_at": "2026-12-19T19:39:06+08:00",
+      "found_at": "2026-12-20T13:57:31+08:00",
       "status": "ok",
       "note": "標題無 variant 字樣，依無觸控推定為無觸控版，請點連結人工確認"
     },
@@ -560,7 +560,7 @@
       "diff": 0,
       "diff_percent": 0.0,
       "url": "https://www.ruten.com.tw/item/show?22535734218518",
-      "found_at": "2026-12-19T19:39:11+08:00",
+      "found_at": "2026-12-20T13:57:35+08:00",
       "status": "ok",
       "note": "PChome/露天版名為推測對照（豪華全配≈大全配、標準全配≈標配），請點連結人工確認"
     }
@@ -569,18 +569,18 @@
     {
       "product_id": "PARTY7000-full",
       "platform": "yahoo",
-      "title": "音圓S2001 PARTY-7000 標準全配 4TB硬碟 手提攜帶式機種 卡拉OK點歌專業型伴唱機 專為台灣唱腔量身打造的音響系統/音響設備",
-      "price": 62000,
-      "url": "https://tw.buy.yahoo.com/gdsale/音圓S2001-PARTY-7000-標準全配-4TB硬碟-手提攜帶式機種-卡拉OK點歌專業型伴唱機-11716247.html",
-      "reason": "屬於別的 variant（含「標準全配」）"
-    },
-    {
-      "product_id": "PARTY7000-full",
-      "platform": "yahoo",
       "title": "音圓S2001 PARTY-7000 超值全配 4TB硬碟 手提攜帶式機種 卡拉OK點歌專業型伴唱機 專為台灣唱腔量身打造的音響系統/音響設備",
       "price": 64800,
       "url": "https://tw.buy.yahoo.com/gdsale/音圓S2001-PARTY-7000-超值全配-4TB硬碟-手提攜帶式機種-卡拉OK點歌專業型伴唱機-11716245.html",
       "reason": "版名無法確定對應 variant（超值全配），需人工判斷"
+    },
+    {
+      "product_id": "PARTY7000-full",
+      "platform": "yahoo",
+      "title": "音圓S2001 PARTY-7000 標準全配 4TB硬碟 手提攜帶式機種 卡拉OK點歌專業型伴唱機 專為台灣唱腔量身打造的音響系統/音響設備",
+      "price": 62000,
+      "url": "https://tw.buy.yahoo.com/gdsale/音圓S2001-PARTY-7000-標準全配-4TB硬碟-手提攜帶式機種-卡拉OK點歌專業型伴唱機-11716247.html",
+      "reason": "屬於別的 variant（含「標準全配」）"
     },
     {
       "product_id": "PARTY7000-full",
@@ -817,9 +817,9 @@
     {
       "product_id": "N2-350-single",
       "platform": "yahoo",
-      "title": "音圓S2001 N2-800 無敵全配 4TB硬碟 手提攜帶式機種 卡拉OK點歌專業型伴唱機+BMB WH-210無線麥克風/音響設備",
-      "price": 71500,
-      "url": "https://tw.buy.yahoo.com/gdsale/音圓S2001-N2-800-無敵全配-4TB硬碟-手提攜帶式機種-卡拉OK點歌專業型伴唱機-BMB-11716238.html",
+      "title": "音圓S2001 N2-800 豪華全配B版 4TB硬碟 手提攜帶式機種 卡拉OK點歌專業型伴唱機 搭配經典N2平台操作/音響設備",
+      "price": 64200,
+      "url": "https://tw.buy.yahoo.com/gdsale/音圓S2001-N2-800-豪華全配B版-4TB硬碟-手提攜帶式機種-卡拉OK點歌專業型伴唱機-搭-11716213.html",
       "reason": "型號不符"
     },
     {
@@ -833,9 +833,9 @@
     {
       "product_id": "N2-350-single",
       "platform": "yahoo",
-      "title": "音圓S2001 N2-800 豪華全配B版 4TB硬碟 手提攜帶式機種 卡拉OK點歌專業型伴唱機 搭配經典N2平台操作/音響設備",
-      "price": 64200,
-      "url": "https://tw.buy.yahoo.com/gdsale/音圓S2001-N2-800-豪華全配B版-4TB硬碟-手提攜帶式機種-卡拉OK點歌專業型伴唱機-搭-11716213.html",
+      "title": "音圓S2001 N2-800 無敵全配 4TB硬碟 手提攜帶式機種 卡拉OK點歌專業型伴唱機+BMB WH-210無線麥克風/音響設備",
+      "price": 71500,
+      "url": "https://tw.buy.yahoo.com/gdsale/音圓S2001-N2-800-無敵全配-4TB硬碟-手提攜帶式機種-卡拉OK點歌專業型伴唱機-BMB-11716238.html",
       "reason": "型號不符"
     },
     {
@@ -945,6 +945,14 @@
     {
       "product_id": "STAR15",
       "platform": "yahoo",
+      "title": "音圓 超值一起購最划算STAR-15點歌機+MIPRO ACT-880 電容音頭無線麥克風",
+      "price": 51085,
+      "url": "https://tw.buy.yahoo.com/gdsale/音圓-超值一起購最划算STAR-15點歌機MIPR-11716929.html",
+      "reason": "組合包（含「一起購」）"
+    },
+    {
+      "product_id": "STAR15",
+      "platform": "yahoo",
       "title": "音圓 超值一起購最划算STAR-15點歌機+JCT J-9953 200頻無線麥克風",
       "price": 49018,
       "url": "https://tw.buy.yahoo.com/gdsale/音圓-超值一起購最划算STAR-15點歌機JCT-11717075.html",
@@ -953,17 +961,25 @@
     {
       "product_id": "STAR15",
       "platform": "yahoo",
-      "title": "音圓 超值一起購最划算STAR-15點歌機+YAKO AD-300U 低嘯叫無線麥克風",
+      "title": "音圓 超值一起購最划算STAR-15點歌機+YAKO AD-100X2 內建EQ模式無線麥克風",
       "price": 49089,
-      "url": "https://tw.buy.yahoo.com/gdsale/音圓-超值一起購最划算STAR-15點歌機YAKO-11716933.html",
+      "url": "https://tw.buy.yahoo.com/gdsale/音圓-超值一起購最划算STAR-15點歌機YAKO-11716924.html",
       "reason": "組合包（含「一起購」）"
     },
     {
       "product_id": "STAR15",
       "platform": "yahoo",
-      "title": "音圓 超值一起購最划算STAR-15點歌機+MIPRO ACT-880 電容音頭無線麥克風",
-      "price": 51085,
-      "url": "https://tw.buy.yahoo.com/gdsale/音圓-超值一起購最划算STAR-15點歌機MIPR-11716929.html",
+      "title": "音圓 超值一起購最划算STAR-15點歌機+J-SONG J-768II 獨立音量無線麥克風",
+      "price": 46844,
+      "url": "https://tw.buy.yahoo.com/gdsale/音圓-超值一起購最划算STAR-15點歌機J-SO-11717077.html",
+      "reason": "組合包（含「一起購」）"
+    },
+    {
+      "product_id": "STAR15",
+      "platform": "yahoo",
+      "title": "音圓 超值一起購最划算STAR-15點歌機+YAKO AD-300U 低嘯叫無線麥克風",
+      "price": 49089,
+      "url": "https://tw.buy.yahoo.com/gdsale/音圓-超值一起購最划算STAR-15點歌機YAKO-11716933.html",
       "reason": "組合包（含「一起購」）"
     },
     {
@@ -988,22 +1004,6 @@
       "title": "音圓 超值一起購最划算STAR-15點歌機+JBL UHF攜帶式無線麥克風",
       "price": 42187,
       "url": "https://tw.buy.yahoo.com/gdsale/音圓-超值一起購最划算STAR-15點歌機JBL-11717079.html",
-      "reason": "組合包（含「一起購」）"
-    },
-    {
-      "product_id": "STAR15",
-      "platform": "yahoo",
-      "title": "音圓 超值一起購最划算STAR-15點歌機+YAKO AD-100X2 內建EQ模式無線麥克風",
-      "price": 49089,
-      "url": "https://tw.buy.yahoo.com/gdsale/音圓-超值一起購最划算STAR-15點歌機YAKO-11716924.html",
-      "reason": "組合包（含「一起購」）"
-    },
-    {
-      "product_id": "STAR15",
-      "platform": "yahoo",
-      "title": "音圓 超值一起購最划算STAR-15點歌機+J-SONG J-768II 獨立音量無線麥克風",
-      "price": 46844,
-      "url": "https://tw.buy.yahoo.com/gdsale/音圓-超值一起購最划算STAR-15點歌機J-SO-11717077.html",
       "reason": "組合包（含「一起購」）"
     },
     {
